@@ -66,21 +66,9 @@ A **RST** ends a connection immediately, and where it comes from tells you what 
 - RST in the middle of an established connection: the application crashed, the firewall or an IPS reset it, or a middlebox lost state.
 - No response at all: a firewall is dropping silently. "Filtered" in nmap terms.
 
-### What a half-open scan looks like on the wire
+### Half-open scans
 
-A **SYN scan** (`nmap -sS`, the default when running as root) never completes the handshake:
-
-```text
-Probe:   Client -> Target   SYN, seq=random, dst port 22
-Open:    Target -> Client   SYN, ACK          <- port is open
-         Client -> Target   RST               <- tear down before it completes
-Closed:  Target -> Client   RST, ACK          <- nothing listening
-Filtered: no response (or ICMP unreachable)
-```
-
-Because the handshake never completes, the application never sees a connection and often never logs one - only the kernel's SYN handling is involved. That is why it is called "half-open" or "stealth". It is not invisible: firewalls, IDS, and NetFlow all see the SYN, and a host receiving thousands of SYNs from one source is obvious. Modern defenders detect scans by breadth (many destinations, few ports or many ports, few destinations) rather than by packet flags.
-
-A **TCP connect scan** (`-sT`) uses the operating system's `connect()`, so it completes the handshake and appears in application logs. Use it when you do not have raw socket privileges; accept that it is noisier.
+A SYN scan sends SYN and never completes the handshake, so applications rarely log it. The packet-by-packet view and the scan types are in the table under "Scan types by packet and expected response" below.
 
 ### TLS 1.3 handshake, in order
 
