@@ -389,9 +389,9 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 - [ ] [Directory Traversal](./06-offensive-security-part-1-attacks-and-web.md)
 - [ ] [Common Attacks](./06-offensive-security-part-1-attacks-and-web.md)
 
-### Web Based Attacks And Owasp10
+### Web Based Attacks and OWASP Top 10
 
-- [ ] [Web Based Attacks and OWASP10](./06-offensive-security-part-1-attacks-and-web.md)
+- [ ] [Web Based Attacks and OWASP Top 10](./06-offensive-security-part-1-attacks-and-web.md)
 
 ### Privilege Escalation
 
@@ -409,7 +409,7 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 
 - [ ] [LOLBAS](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
 - [ ] [GTFOBINS](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
-- [ ] [WADCOMS](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
+- [ ] [WADComs](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
 - [ ] [Using tools for Unintended Purposes](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
 
 

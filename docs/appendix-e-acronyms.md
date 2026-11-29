@@ -2,7 +2,7 @@
 
 [Guide home](../README.md) · [Previous: Appendix D - Detection Query Syntax](./appendix-d-query-syntax.md) · [Glossary](./appendix-c-glossary.md)
 
-Every acronym that appears in the guide, expanded. For what a term means, see the [glossary](./appendix-c-glossary.md). Where one acronym has two meanings in different fields, both are listed.
+Every acronym used as a term in the guide, expanded. For what a term means, see the [glossary](./appendix-c-glossary.md). Where one acronym has two meanings in different fields, both are listed. Registry paths, command flags, and sample hostnames are not acronyms and are not listed.
 
 ---
 
@@ -22,6 +22,7 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | A10 | OWASP Top 10 (2025) category A10: Mishandling of Exceptional Conditions |
 | AAA | Authentication, Authorization, and Accounting |
 | AAAA | IPv6 address DNS record |
+| ABAC | Attribute-Based Access Control |
 | AC | Attack Complexity (CVSS metric) |
 | ACE | Access Control Entry |
 | ACK | Acknowledgment (TCP flag) |
@@ -73,6 +74,7 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | BSS | Block Started by Symbol (ELF section for zeroed globals) |
 | BSSID | Basic Service Set Identifier (access point MAC address) |
 | BTL1 | Blue Team Level 1 (certification) |
+| BYOD | Bring Your Own Device |
 
 ## C
 
@@ -81,9 +83,11 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | C2 | Command and Control |
 | C&C | Command and Control (same as C2) |
 | CA | Certificate Authority |
+| CAA | Certification Authority Authorization (DNS record) |
 | CAM | Content-Addressable Memory (switch MAC table) |
 | CBC | Cipher Block Chaining |
 | CCIE | Cisco Certified Internetwork Expert |
+| CCMP | Counter Mode with Cipher Block Chaining Message Authentication Code Protocol (Wi-Fi cipher) |
 | CCNA | Cisco Certified Network Associate |
 | CCNP | Cisco Certified Network Professional |
 | CCSP | Certified Cloud Security Professional ((ISC)2); also Cisco Certified Security Professional |
@@ -103,6 +107,8 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | CISM | Certified Information Security Manager |
 | CISSP | Certified Information Systems Security Professional |
 | CLI | Command-Line Interface |
+| CLM | Constrained Language Mode (PowerShell) |
+| CN | Common Name (X.509 certificate field) |
 | CNAME | Canonical Name (DNS record) |
 | CORS | Cross-Origin Resource Sharing |
 | CPE | Continuing Professional Education (credit) |
@@ -181,6 +187,7 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | ECDH | Elliptic Curve Diffie-Hellman |
 | ECDHE | Elliptic Curve Diffie-Hellman Ephemeral |
 | ECDSA | Elliptic Curve Digital Signature Algorithm |
+| ECE | EC-Council Continuing Education (credit) |
 | ECH | Encrypted Client Hello |
 | ECS | Elastic Common Schema |
 | EDR | Endpoint Detection and Response |
@@ -220,6 +227,7 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | GCFA | GIAC Certified Forensic Analyst |
 | GCM | Galois/Counter Mode |
 | GCP | Google Cloud Platform |
+| GDPR | General Data Protection Regulation (EU) |
 | GDB | GNU Debugger |
 | GHASH | Galois Hash (authentication function inside GCM) |
 | GHz | Gigahertz |
@@ -234,6 +242,7 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | GRC | Governance, Risk, and Compliance |
 | GREM | GIAC Reverse Engineering Malware certification |
 | GSEC | GIAC Security Essentials |
+| GTFOBins | Get The F*** Out Binaries (Unix privilege-escalation catalogue) |
 | GTK | Group Temporal Key (Wi-Fi group key) |
 | GUI | Graphical User Interface |
 | GWAPT | GIAC Web Application Penetration Tester |
@@ -247,8 +256,11 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | HDMI | High-Definition Multimedia Interface |
 | HID | Human Interface Device |
 | HIDS | Host-based Intrusion Detection System |
+| HIPAA | Health Insurance Portability and Accountability Act (US) |
 | HIPS | Host-based Intrusion Prevention System |
+| HKCU | HKEY_CURRENT_USER (registry hive root) |
 | HKLM | HKEY_LOCAL_MACHINE (registry hive root) |
+| HMAC | Hash-based Message Authentication Code |
 | HMI | Human-Machine Interface |
 | HR | Human Resources |
 | HSM | Hardware Security Module |
@@ -270,6 +282,7 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | IANA | Internet Assigned Numbers Authority |
 | ICMP | Internet Control Message Protocol |
 | ICS | Industrial Control Systems |
+| ICV | Integrity Check Value (IPsec) |
 | ID | Identifier |
 | IDA | Interactive Disassembler |
 | IdP | Identity Provider |
@@ -277,9 +290,11 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | IDS | Intrusion Detection System |
 | IEC | International Electrotechnical Commission |
 | IEX | Invoke-Expression (PowerShell) |
+| IFS | Internal Field Separator (shell) |
 | IG1 | CIS Controls Implementation Group 1 |
 | IG2 | CIS Controls Implementation Group 2 |
 | IG3 | CIS Controls Implementation Group 3 |
+| IHL | Internet Header Length (IPv4) |
 | IMAP | Internet Message Access Protocol |
 | IMDSv2 | Instance Metadata Service version 2 |
 | IMG | Disk image file (ISO, IMG) |
@@ -377,6 +392,7 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | Mbps | Megabits per second |
 | MBR | Master Boot Record |
 | MD5 | Message-Digest algorithm 5 |
+| MDM | Mobile Device Management |
 | MFA | Multi-Factor Authentication |
 | MFP | Management Frame Protection (same feature as PMF) |
 | MFT | Master File Table (NTFS) |
@@ -474,6 +490,7 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | PKI | Public Key Infrastructure |
 | PMF | Protected Management Frames (WPA2/WPA3 feature) |
 | PMK | Pairwise Master Key (Wi-Fi) |
+| PMKID | Pairwise Master Key Identifier (Wi-Fi) |
 | PoC | Proof of Concept |
 | POP3 | Post Office Protocol, version 3 |
 | POSIX | Portable Operating System Interface |
@@ -486,6 +503,8 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | PSS | Probabilistic Signature Scheme (RSA-PSS) |
 | PSU | Power Supply Unit |
 | PTK | Pairwise Transient Key (Wi-Fi) |
+| PTR | Pointer (DNS reverse-lookup record) |
+| PXE | Preboot Execution Environment |
 
 ## R
 
@@ -506,6 +525,7 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | RJ45 | Registered Jack 45 (Ethernet connector) |
 | RMF | Risk Management Framework |
 | RoE | Rules of Engagement |
+| RPKI | Resource Public Key Infrastructure |
 | RPO | Recovery Point Objective |
 | RSA | Rivest-Shamir-Adleman (public-key algorithm) |
 | RST | Reset (TCP flag) |
@@ -520,6 +540,7 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | S/MIME | Secure/Multipurpose Internet Mail Extensions |
 | S3 | Simple Storage Service (AWS) |
 | SaaS | Software as a Service |
+| SACK | Selective Acknowledgment (TCP option) |
 | SAE | Simultaneous Authentication of Equals (WPA3 handshake) |
 | SAM | Security Account Manager (Windows) |
 | SAML | Security Assertion Markup Language |
@@ -558,17 +579,20 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | SNI | Server Name Indication (TLS) |
 | SNMP | Simple Network Management Protocol |
 | SNonce | Supplicant nonce (Wi-Fi 4-way handshake) |
+| SOA | Start of Authority (DNS record) |
 | SOAR | Security Orchestration, Automation, and Response |
 | SOC | Security Operations Center |
 | SP | Special Publication (NIST SP 800-series documents) |
 | SPAN | Switched Port Analyzer (port mirroring) |
 | SPDX | Software Package Data Exchange |
 | SPF | Sender Policy Framework |
+| SPI | Security Parameter Index (IPsec); also Stateful Packet Inspection |
 | SPL | Search Processing Language (Splunk) |
 | SPN | Service Principal Name (Kerberos) |
 | SQL | Structured Query Language |
 | SQLi | SQL Injection |
 | SRTP | Secure Real-time Transport Protocol |
+| SRV | Service (DNS record) |
 | SSCP | (ISC)2 System Security Certified Practitioner |
 | SSD | Solid-State Drive |
 | SSH | Secure Shell |
@@ -579,6 +603,8 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | SSVC | Stakeholder-Specific Vulnerability Categorization |
 | STAR | Situation, Task, Action, Result (interview story format) |
 | STARTTLS | Command that upgrades a plaintext connection to TLS |
+| STRIDE | Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege (threat model) |
+| STS | Security Token Service (AWS) |
 | SUID | Set User ID |
 | SVG | Scalable Vector Graphics |
 | SY0 | CompTIA Security+ exam code (SY0-701) |
@@ -631,6 +657,7 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | USN | Update Sequence Number (NTFS change journal) |
 | UTC | Coordinated Universal Time |
 | UTF | Unicode Transformation Format |
+| UTM | Unified Threat Management (security appliance); also Universal Turing Machine (macOS virtualization app) |
 | UUID | Universally Unique Identifier |
 
 ## V
@@ -656,6 +683,7 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 
 | Acronym | Expansion |
 | --- | --- |
+| WADComs | Windows Active Directory Commands (project) |
 | WAF | Web Application Firewall |
 | WAN | Wide Area Network |
 | WDAC | Windows Defender Application Control |

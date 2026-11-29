@@ -29,6 +29,8 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 
 ## C
 
+- **CAA** - Certification Authority Authorization; a DNS record that names which CAs may issue certificates for a domain. [03](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md)
+- **CCMP** - The AES-based cipher used by WPA2, replacing the broken TKIP. [07](./07-defensive-security-part-1-detection-and-hardening.md)
 - **CIDR** - Classless Inter-Domain Routing; compact subnet notation such as `/24`. [03](./03-networking-knowledge-part-1-models-and-addressing.md)
 - **CIA triad** - Confidentiality, Integrity, Availability. [05](./05-security-foundations-part-1-principles-and-identity.md)
 - **CIS Controls / Benchmarks** - Prioritized controls and product hardening guidance. [05](./05-security-foundations-part-2-governance.md)
@@ -68,6 +70,7 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 
 ## G
 
+- **GDPR** - General Data Protection Regulation; EU law on personal-data processing and breach notification. [05](./05-security-foundations-part-2-governance.md)
 - **GOT** - Global Offset Table; ELF table holding resolved addresses of shared-library functions. [09](./09-programming-for-security-part-2-powershell-js-go-c.md)
 - **GTFOBins** - Catalogue of Unix binaries abusable for unintended purposes. [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
 - **GRC** - Governance, Risk, and Compliance. [05](./05-security-foundations-part-2-governance.md)
@@ -76,6 +79,8 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 
 - **Hashing** - One-way function producing a fixed-length digest. [05](./05-security-foundations-part-3-cryptography.md)
 - **HIDS / HIPS** - Host-based intrusion detection / prevention. [07](./07-defensive-security-part-1-detection-and-hardening.md)
+- **HIPAA** - Health Insurance Portability and Accountability Act; US law protecting health information. [05](./05-security-foundations-part-2-governance.md)
+- **HMAC** - Hash-based Message Authentication Code; a keyed hash that proves integrity and origin. [05](./05-security-foundations-part-3-cryptography.md)
 - **Honeypot** - Decoy system designed to attract attackers and reveal techniques. [07](./07-defensive-security-part-1-detection-and-hardening.md)
 - **Hypervisor** - Software that runs and isolates virtual machines on one host. [02](./02-operating-systems-and-virtualization.md)
 
@@ -116,6 +121,7 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 - **Macro** - A script embedded in an office document that runs when the file opens. [01](./01-fundamental-it-skills.md)
 - **Malware** - Software designed to harm, spy, or gain unauthorized control. [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
 - **MBR** - Master Boot Record; the old partition table and boot code at the start of a disk. [02](./02-operating-systems-and-virtualization.md)
+- **MDM** - Mobile Device Management; central control of mobile devices, apps, and policy. [05](./05-security-foundations-part-1-principles-and-identity.md)
 - **MFA / 2FA** - Multi-factor / two-factor authentication. [05](./05-security-foundations-part-1-principles-and-identity.md)
 - **MITM** - Man-in-the-Middle; attacker relays or intercepts communications. [06](./06-offensive-security-part-1-attacks-and-web.md)
 - **MTU** - Maximum transmission unit; IPv4 routers fragment packets above it, and IPv6 routers drop them instead. [03](./03-networking-knowledge-part-1-models-and-addressing.md)
@@ -145,7 +151,9 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 - **PKCE** - Proof Key for Code Exchange; protects OAuth authorization codes from interception. [05](./05-security-foundations-part-1-principles-and-identity.md)
 - **PKI** - Public Key Infrastructure; CAs issue and manage certificates. [05](./05-security-foundations-part-3-cryptography.md)
 - **PMF** - Protected Management Frames; signs Wi-Fi management frames so attackers cannot forge deauthentication. [03](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md)
+- **PMKID** - Pairwise Master Key Identifier; a Wi-Fi handshake value that can be captured and attacked offline. [07](./07-defensive-security-part-1-detection-and-hardening.md)
 - **Privilege escalation** - Moving from lower to higher access rights. [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
+- **PXE** - Preboot Execution Environment; booting a host from the network. [03](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md)
 
 ## R
 
@@ -155,6 +163,7 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 - **Recon** - Reconnaissance; gathering information before an attack. [06](./06-offensive-security-part-1-attacks-and-web.md)
 - **Rules of engagement** - Written scope, limits, and authorization for a penetration test. [06](./06-offensive-security-part-1-attacks-and-web.md)
 - **Residual risk** - Risk remaining after controls are applied. [05](./05-security-foundations-part-2-governance.md)
+- **RPKI** - Resource Public Key Infrastructure; signs statements about which AS owns which IP prefixes. [03](./03-networking-knowledge-part-2-topologies-and-devices.md)
 - **RPO / RTO** - Recovery Point Objective / Recovery Time Objective. [05](./05-security-foundations-part-2-governance.md)
 - **Router** - Layer 3 device that forwards packets between networks. [03](./03-networking-knowledge-part-2-topologies-and-devices.md)
 
@@ -168,6 +177,7 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 - **Sigma** - Vendor-neutral detection rule format, converted to each SIEM's query language. [07](./07-defensive-security-part-2-logs-siem-and-detection.md)
 - **SMEP** - Supervisor Mode Execution Prevention; stops the kernel from running code in user-space memory. [02](./02-operating-systems-and-virtualization.md)
 - **Social engineering** - Manipulating people to divulge information or perform actions. [06](./06-offensive-security-part-1-attacks-and-web.md)
+- **SPI** - Security Parameter Index (the IPsec identifier for a security association); also Stateful Packet Inspection. [03](./03-networking-knowledge-part-2-topologies-and-devices.md)
 - **Spoofing** - Faking identity (IP, ARP, DNS, email). [06](./06-offensive-security-part-1-attacks-and-web.md)
 - **SQLi** - SQL Injection; injecting SQL through untrusted input. [06](./06-offensive-security-part-1-attacks-and-web.md)
 - **SSRF** - Server-Side Request Forgery; attacker controls server-side destinations. [06](./06-offensive-security-part-1-attacks-and-web.md)
@@ -186,12 +196,13 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 
 - **UAC** - User Account Control; the Windows mechanism that limits administrator rights until elevation. [02](./02-operating-systems-and-virtualization.md)
 - **UDP** - Connectionless transport protocol; no handshake, no retransmission. [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md)
-- **VLAN** - Virtual LAN; logical broadcast domain on a physical switch. [03](./03-networking-knowledge-part-4-vlan-nat-and-ports.md)
-- **VMX** - Virtual Machine Extensions; the Intel VT-x instruction set that hypervisors use. [02](./02-operating-systems-and-virtualization.md)
-- **VPN** - Encrypted tunnel over an untrusted network. [03](./03-networking-knowledge-part-2-topologies-and-devices.md)
+- **UTM** - Unified Threat Management; one appliance combining firewall, IDS/IPS, and related filters. [07](./07-defensive-security-part-1-detection-and-hardening.md)
 
 ## V
 
+- **VLAN** - Virtual LAN; logical broadcast domain on a physical switch. [03](./03-networking-knowledge-part-4-vlan-nat-and-ports.md)
+- **VMX** - Virtual Machine Extensions; the Intel VT-x instruction set that hypervisors use. [02](./02-operating-systems-and-virtualization.md)
+- **VPN** - Encrypted tunnel over an untrusted network. [03](./03-networking-knowledge-part-2-topologies-and-devices.md)
 - **Vulnerability** - A weakness that a threat can exploit. [05](./05-security-foundations-part-2-governance.md)
 - **Vulnerability management** - Discover → scan → prioritize → remediate → verify cycle. [07](./07-defensive-security-part-4-hunting-forensics-malware.md)
 
