@@ -92,7 +92,6 @@ jobs:
             --from markdown \
             --pdf-engine=xelatex \
             --toc \
-            --number-sections \
             -V mainfont="DejaVu Serif" \
             -V monofont="DejaVu Sans Mono" \
             -V geometry:margin=2cm \
