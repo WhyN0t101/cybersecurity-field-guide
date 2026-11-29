@@ -18,6 +18,9 @@ Open an issue first for large changes (new chapters, restructuring). Small fixes
 
 - **Explain mechanism, then name the term.** Say what happens, then give the word for it.
 - **One idea per sentence** where you can. Define jargon at its first use, or link to [Appendix C](./docs/appendix-c-glossary.md).
+- **Expand every acronym at its first use in each file.** Write `KASLR (Kernel Address Space Layout Randomization)` the first time it appears in that file, even if another chapter already explains it. A reader can start at any chapter.
+- **Explain a term before you use it.** If a term needs a later chapter, add a one-line gloss here and link to where it is taught in full. Do not rely on the reader having read earlier chapters.
+- **Every acronym goes in [Appendix E](./docs/appendix-e-acronyms.md).** Every concept term (a mechanism, protocol, or attack name) goes in [Appendix C](./docs/appendix-c-glossary.md), with a link to its main explanation.
 - **Show numbers.** A worked example beats an adjective. Check your arithmetic.
 - **Name the version.** Product, OS build, standard edition, and the date you checked it.
 - **No live attack targets.** Examples use lab hosts, documentation ranges (`192.0.2.0/24`, `example.com`), or intentionally vulnerable apps.
@@ -25,16 +28,17 @@ Open an issue first for large changes (new chapters, restructuring). Small fixes
 
 ## Structure rules
 
-- Chapters follow the shape in the [README](./README.md#how-a-chapter-works): why it matters, concepts, optional labs, common mistakes, checklist.
+- Chapters follow the shape in the [README](./README.md): why it matters, concepts, optional labs, common mistakes, checklist.
 - A chapter over roughly 4,000 words is split into parts. The chapter page keeps the introduction, labs, common mistakes, and checklist, and links to the parts in order. Keep the chapter's file name for the hub so existing links still work.
-- Anchors must be explicit (`<a id="..."></a>`) where other files link to a heading whose text may change.
+- Link to files, not headings. Heading anchors (`file.md#section`) do not resolve the same way in GitHub and Obsidian, so links point to the file only. Name the section in the link text instead, e.g. `[02, permissions](./02-operating-systems-and-virtualization.md)`.
 - Diagrams use mermaid in fenced blocks. Prefer a table when rows and columns say it better.
 - Add a checklist item to the chapter's checklist and to [topic-index.md](./docs/topic-index.md) when you add a topic.
+- **Adding a topic means adding its terms.** Before a new topic is merged, its acronyms and concept terms are in Appendix E and Appendix C, and its first mention in each file is expanded or glossed. A topic that introduces terms without these is incomplete, even if the explanation is correct.
 
 ## Before you open a pull request
 
 1. Run the link checker: `python tools/check_links.py`. It must report `broken: 0`.
-2. Re-read the section aloud. If you stumble, rewrite it.
+2. Re-read the section aloud. If you stumble, rewrite it. Check that each new acronym is expanded at its first use in the file and listed in Appendix E.
 3. If you changed a factual claim, note the source and the date you checked it in the pull request description.
 4. Add a line to [CHANGELOG.md](./CHANGELOG.md) under "Unreleased".
 
