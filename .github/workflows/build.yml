@@ -86,6 +86,13 @@ jobs:
           # Explicit anchor tags print as text in PDF; drop them.
           sed -i -E '/^<a id="[^"]*"><\/a>$/d' build/guide.md
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Render Mermaid diagrams
+        run: python tools/render_mermaid.py build/guide.md build/diagrams
+
       - name: Build PDF
         run: |
           pandoc build/guide.md \
