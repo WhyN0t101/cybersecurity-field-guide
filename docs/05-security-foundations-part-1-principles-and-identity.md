@@ -105,11 +105,7 @@ IDOR and BOLA (one flaw, two names) are worked through in [06](./06-offensive-se
 
 **Gotchas:** a role stored in a token keeps working after the role is removed, until the token expires. And "the frontend only shows their own data" is a rendering choice, not a control.
 
-Common failure patterns:
-
-- Broken authentication: weak passwords, session fixation, credential stuffing ([06](./06-offensive-security-part-1-attacks-and-web.md)).
-- Broken authorization: IDOR/BOLA, missing function-level checks, mass assignment.
-- Confusing identity with access: a valid user is not automatically an authorized one.
+Confusing identity with access is the common thread: a valid user is not automatically an authorized one. Attack patterns are in [06](./06-offensive-security-part-1-attacks-and-web.md).
 
 ### Kerberos, LDAP, SSO, RADIUS, local auth
 
