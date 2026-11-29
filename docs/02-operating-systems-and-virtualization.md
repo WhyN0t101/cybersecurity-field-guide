@@ -151,7 +151,7 @@ log show --last 1h --predicate 'eventMessage contains "sudo"'
 ls -la ~/Library/LaunchAgents
 ```
 
-**Differences from Linux.** macOS is Darwin: the XNU kernel (Mach plus BSD). Commands behave like FreeBSD, not GNU (GNU's Not Unix). There is no `/proc`; use `ps`, `lsof`, and `log`. `dscl` is the account source of truth, not `/etc/passwd`.
+**Differences from Linux.** macOS is Darwin: the XNU (X is Not Unix) kernel (Mach plus BSD). Commands behave like FreeBSD, not GNU (GNU's Not Unix). There is no `/proc`; use `ps`, `lsof`, and `log`. `dscl` is the account source of truth, not `/etc/passwd`.
 
 **launchd** replaces `init`, `cron`, and `inetd`. Where a job's plist lives decides what it can do:
 
@@ -194,7 +194,7 @@ Modern PCs use **GPT** rather than the old MBR (Master Boot Record): over 2 TB p
 
 ### UEFI versus BIOS, and Secure Boot
 
-**Legacy BIOS** reads the first 512 bytes of the disk and executes whatever is there, with no concept of signatures. **UEFI** is a small operating system that understands GPT, FAT32, network boot, and signature verification, and stores boot entries in NVRAM. **Secure Boot** verifies each boot component against a database before running it. The keys are **PK** (platform key, the root of trust), **KEK** (key exchange keys), **db** (allowed signatures), and **dbx** (revoked signatures). Firmware verifies the bootloader against `db`, the bootloader verifies the kernel, and so on. To boot a self-signed kernel or driver you either enroll your own key (`mokutil` on many distributions) or disable Secure Boot, and disabling it removes the boot-chain guarantee for every OS on the machine. Secure Boot stops bootkits and evil-maid attacks; it does not check your applications.
+**Legacy BIOS** reads the first 512 bytes of the disk and executes whatever is there, with no concept of signatures. **UEFI** is a small operating system that understands GPT, FAT32, network boot, and signature verification, and stores boot entries in NVRAM. **Secure Boot** verifies each boot component against a database before running it. The keys are **PK** (platform key, the root of trust), **KEK (Key Exchange Key)** (key exchange keys), **db** (allowed signatures), and **dbx** (revoked signatures). Firmware verifies the bootloader against `db`, the bootloader verifies the kernel, and so on. To boot a self-signed kernel or driver you either enroll your own key (`mokutil` on many distributions) or disable Secure Boot, and disabling it removes the boot-chain guarantee for every OS on the machine. Secure Boot stops bootkits and evil-maid attacks; it does not check your applications.
 
 ### Time synchronization
 
@@ -310,7 +310,7 @@ and gets a root shell, because `/bin/sh -p` preserves the effective UID instead 
 
 ### Windows: ACL ordering and effective access
 
-Every Windows object has a security descriptor with a **DACL** of **ACEs**, each granting or denying rights (`Read`, `Write`, `Execute`, `Delete`, `ChangePermissions`, `TakeOwnership`, `FullControl`) to a SID. Evaluation order is explicit deny, explicit allow, inherited deny, inherited allow; the first matching ACE for a requested right decides it. Walk through a real `icacls` output:
+Every Windows object has a security descriptor with a **DACL** of **ACEs**, each granting or denying rights (`Read`, `Write`, `Execute`, `Delete`, `ChangePermissions`, `TakeOwnership`, `FullControl`) to a SID (Security Identifier). Evaluation order is explicit deny, explicit allow, inherited deny, inherited allow; the first matching ACE for a requested right decides it. Walk through a real `icacls` output:
 
 ```text
 C:\Shared\payroll.txt CONTOSO\alice:(R)
@@ -424,7 +424,7 @@ flowchart TB
 
 ### How hardware-assisted virtualization works
 
-Without hardware support a hypervisor had to **trap and emulate**: run the guest at reduced privilege and intercept every sensitive instruction in software, which was slow and incomplete. Intel VT-x and AMD-V added an execution mode below ring 0, often called **ring -1**. The hypervisor runs in **VMX root mode**; guests run in **VMX non-root mode** with their own rings 0-3 intact. The guest kernel still believes it is in ring 0, but a configured set of events causes a **VM exit** to the hypervisor, which emulates the operation and resumes the guest. Exits happen on operations the guest must not perform directly: writing certain control registers, executing `HLT`, accessing I/O ports, and interrupts or page faults the hypervisor wants to see.
+Without hardware support a hypervisor had to **trap and emulate**: run the guest at reduced privilege and intercept every sensitive instruction in software, which was slow and incomplete. Intel VT-x and AMD-V added an execution mode below ring 0, often called **ring -1**. The hypervisor runs in **VMX (Virtual Machine Extensions) root mode**; guests run in **VMX non-root mode** with their own rings 0-3 intact. The guest kernel still believes it is in ring 0, but a configured set of events causes a **VM exit** to the hypervisor, which emulates the operation and resumes the guest. Exits happen on operations the guest must not perform directly: writing certain control registers, executing `HLT`, accessing I/O ports, and interrupts or page faults the hypervisor wants to see.
 
 Two accelerators make it practical. **Extended Page Tables (EPT)** on Intel and **Nested Page Tables (NPT)** on AMD translate guest-virtual to guest-physical to host-physical in hardware instead of through shadow page tables. **VT-d / AMD-Vi** (an IOMMU (Input-Output Memory Management Unit)) remaps DMA so devices can be assigned to a guest safely. The security consequence: the hypervisor is now part of the trusted computing base, and a hypervisor escape is worse than a guest compromise because it crosses the boundary that was supposed to contain the guest.
 
@@ -533,7 +533,7 @@ Then on Windows: create a folder, remove inheritance, deny a user, and verify wi
 
 **Deliverable:** explain why each result happened.
 
-**What good looks like:** your explanation names the specific bits or ACEs involved ("other has no read bit, so the open fails with EACCES" rather than "permissions were wrong"), and on Windows you can predict the result before running the command.
+**What good looks like:** your explanation names the specific bits or ACEs involved ("other has no read bit, so the open fails with EACCES (Permission denied)" rather than "permissions were wrong"), and on Windows you can predict the result before running the command.
 
 ### Lab 2.3 - Command relay
 

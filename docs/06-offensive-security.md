@@ -131,7 +131,7 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [OWASP API Security Top 10](https://owasp.org/API-Security/)
 - [OWASP Top 10 for LLM (Large Language Model) Applications](https://genai.owasp.org/llm-top-10/)
 - [MITRE (MITRE Corporation) ATLAS (AI threats)](https://atlas.mitre.org)
-- [MITRE ATT&CK](https://attack.mitre.org)
+- [MITRE (MITRE Corporation) ATT&CK](https://attack.mitre.org)
 - [LOLBAS project](https://lolbas-project.github.io)
 - [GTFOBins](https://gtfobins.github.io)
 - [BloodHound documentation](https://bloodhound.specterops.io)

@@ -179,7 +179,7 @@ GCP (Google Cloud Platform) is the most explicitly hierarchical: resources sit i
 
 A **role** bundles permissions: basic roles (`Owner`, `Editor`, `Viewer`) are very broad, so avoid them; predefined roles are service-specific; custom roles are yours. A **binding** is a role granted to a principal on a resource.
 
-**Service accounts** are machine identities. A downloaded service account key is a long-lived credential that works from anywhere. Prefer attached service accounts for GCP workloads and **Workload Identity Federation** for external ones. **VPC Service Controls** draw a perimeter around APIs, so even a credentialed caller cannot move data out of it.
+**Service accounts** are machine identities. A downloaded service account key is a long-lived credential that works from anywhere. Prefer attached service accounts for GCP (Google Cloud Platform) workloads and **Workload Identity Federation** for external ones. **VPC Service Controls** draw a perimeter around APIs, so even a credentialed caller cannot move data out of it.
 
 **Logging.** **Cloud Audit Logs** have four streams: Admin Activity (always on), Data Access (mostly opt-in), System Event, and Policy Denied (blocked calls, valuable for detection).
 

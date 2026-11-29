@@ -126,9 +126,9 @@ These two get confused because both are about "who can plug in".
 
 **NAC (Network Access Control)** decides based on *identity and posture*, usually via **802.1X**. The device runs a **supplicant** that authenticates to the switch or access point (the **authenticator**), which relays the credential to a **RADIUS (Remote Authentication Dial-In User Service) server** (the authentication server). Until authentication succeeds, the port is in a quarantine VLAN with access to nothing but the remediation server.
 
-The practical difference: with MAC-based control, a stolen laptop with a cloned MAC is inside. With 802.1X, the attacker needs the user's credential or certificate, and the RADIUS server can also check that the device is patched, running EDR, and domain-joined before granting the production VLAN. That posture check is the real value - it turns "is this device allowed?" into "is this device healthy?".
+The practical difference: with MAC-based control, a stolen laptop with a cloned MAC is inside. With 802.1X, the attacker needs the user's credential or certificate, and the RADIUS (Remote Authentication Dial-In User Service) server can also check that the device is patched, running EDR, and domain-joined before granting the production VLAN. That posture check is the real value - it turns "is this device allowed?" into "is this device healthy?".
 
-802.1X also has a fallback called **MAB (MAC Authentication Bypass)**, used for printers and cameras that cannot run a supplicant. It sends the MAC address to RADIUS as both username and password. This is convenient and it re-opens the spoofing hole, which is why MAB is normally restricted to specific ports in specific VLANs.
+802.1X also has a fallback called **MAB (MAC Authentication Bypass)**, used for printers and cameras that cannot run a supplicant. It sends the MAC address to RADIUS as both username and password. This is convenient and it re-opens the spoofing hole, which is why MAB (MAC Authentication Bypass) is normally restricted to specific ports in specific VLANs.
 
 **Port security** on a switch limits how many MAC addresses may appear on a port and what happens on violation: `protect` (silently drop), `restrict` (drop and log), or `shutdown` (err-disable the port). It stops MAC flooding attacks, where an attacker fills the switch's CAM table so it fails open and behaves like a hub, and it stops a user from daisy-chaining an unauthorized switch. The usual setting is one or two MACs per access port with `restrict`, because `shutdown` on a user port means a support ticket every time someone docks a laptop.
 
@@ -137,7 +137,7 @@ The practical difference: with MAC-based control, a stolen laptop with a cloned 
 **Group Policy Objects (GPOs)** are the mechanism Windows domains use to push configuration to every machine and user. From a hardening perspective a GPO is how you make a setting true everywhere at once, and how you prove it. Typical security GPOs:
 
 - Disable SMBv1, LLMNR (Link-Local Multicast Name Resolution), and NBT-NS (kills the name-resolution poisoning that enables relay attacks).
-- Remove local administrator rights from standard users; use **LAPS** so each machine has a unique local admin password instead of one shared password.
+- Remove local administrator rights from standard users; use **LAPS (Local Administrator Password Solution)** so each machine has a unique local admin password instead of one shared password.
 - Enforce Windows Defender Firewall on all profiles, with inbound deny by default.
 - Set audit policy so 4624, 4625, 4688, and 4720 actually get logged (a huge amount of "we have no logs" is really "auditing was off").
 - Restrict macros in Office documents downloaded from the internet.
@@ -164,7 +164,7 @@ The cadence matters as much as the patch. A vulnerability that is exploited with
 
 The protocol history (WEP, WPA, WPA2, WPA3) and the handshake are in [03 part 3](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md) (WPA2, WPA3 and 802.1X). The defensive settings:
 
-- Retire WEP, WPA and TKIP. WPA2-AES is the floor; use WPA3 where every client supports it.
+- Retire WEP, WPA and TKIP (Temporal Key Integrity Protocol). WPA2-AES is the floor; use WPA3 where every client supports it.
 - On a personal network, use a long random passphrase. A captured handshake or PMKID can be attacked offline, so the passphrase is the only defence.
 - Enable management frame protection (802.11w). WPA3 requires it. Without it, a spoofed deauthentication frame can drop every client, which is the setup step for an evil twin.
 - Disable WPS. Its 8-digit PIN can be brute-forced, and some chipsets leak it offline.

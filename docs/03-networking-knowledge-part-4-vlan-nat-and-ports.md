@@ -163,7 +163,7 @@ So a port number is a *hint*, and service identification requires evidence: a ba
 
 You do not need to memorize hundreds of ports. Three sources, in order of authority:
 
-1. **IANA service name registry** - `https://www.iana.org/assignments/service-names-port-numbers/` is the canonical assignment list.
+1. **IANA (Internet Assigned Numbers Authority) service name registry** - `https://www.iana.org/assignments/service-names-port-numbers/` is the canonical assignment list.
 2. **Your system's services file** - `/etc/services` on Linux and macOS, `%SystemRoot%\System32\drivers\etc\services` on Windows. `getent services 443` prints the mapping. It can be stale or edited, so treat it as a hint.
 3. **Nmap's `nmap-services`** - frequency data ("how often is this port open in the wild"), which is more useful than the official assignment when you are prioritizing a scan.
 

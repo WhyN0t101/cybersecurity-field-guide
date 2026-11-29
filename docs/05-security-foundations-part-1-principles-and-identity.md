@@ -343,7 +343,7 @@ Threat modeling asks what can go wrong before the system is built or changed. Dr
 | Denial of service | Availability | Login endpoint flooded, locking out users |
 | Elevation of privilege | Authorization | Normal user reaches an admin route |
 
-**LINDDUN** covers privacy threats when personal data flows matter: Linking, Identifying, Non-repudiation, Detecting, Data disclosure, Unawareness, Non-compliance. Use it alongside STRIDE when you handle personal data.
+**LINDDUN (Privacy threat model: Linkability, Identifiability, Non-repudiation, Detectability, Disclosure, Unawareness, Non-compliance)** covers privacy threats when personal data flows matter: Linking, Identifying, Non-repudiation, Detecting, Data disclosure, Unawareness, Non-compliance. Use it alongside STRIDE when you handle personal data.
 
 Practice: one diagram per trust boundary, a table of threats with a mitigation and an owner for each, and a review whenever the design changes. The output is a backlog of controls, not a document to file.
 

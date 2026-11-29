@@ -49,16 +49,15 @@ flowchart LR
 
 ### Order of volatility, and why memory goes first
 
-**Order of volatility** (from RFC 3227) ranks evidence by how quickly it disappears:
+**Order of volatility** (from [RFC 3227](https://www.rfc-editor.org/rfc/rfc3227), section 2.1) ranks evidence by how quickly it disappears:
 
-1. CPU registers and cache - gone in nanoseconds
-2. RAM and running processes - gone on power loss
-3. Swap and page files - overwritten as the system runs
-4. Network state: connections, ARP cache, routing table - changes constantly
-5. Running system state: logged-in users, open files
-6. Disk - persists until overwritten
-7. Remote logs and monitoring data - persists, but may rotate
-8. Backups and archival media - the most persistent
+1. Registers and cache - gone in nanoseconds
+2. Routing table, ARP cache, process table, kernel statistics and memory - change constantly or vanish on power loss
+3. Temporary file systems
+4. Disk - persists until overwritten
+5. Remote logging and monitoring data - persists, but may rotate
+6. Physical configuration and network topology
+7. Archival media - the most persistent
 
 Memory goes first because it holds things nothing else does: decryption keys for ransomware and for TLS sessions, injected code that was never written to disk, the command-and-control socket that is open *right now*, and credentials in plaintext. A disk image taken after a reboot captures the malware's files but not the process that was running, and the encryption key may exist only in RAM. This is why "reboot it and see if it comes back" is the most expensive sentence in incident response.
 

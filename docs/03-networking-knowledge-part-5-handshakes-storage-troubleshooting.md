@@ -300,7 +300,7 @@ Read it left to right:
 | Options | `mss 1460`, `wscale 8` | Negotiated parameters |
 | Length | `length 0` | Payload bytes; 0 means pure header |
 
-That trace is a clean handshake: SYN, SYN-ACK, ACK, and the connection is established. Useful flags: `-nn` (do not resolve names or ports - faster and unambiguous), `-e` (print MAC addresses), `-A` (print payload as ASCII (American Standard Code for Information Interchange)), `-X` (hex and ASCII), `-s 0` (capture full packets; modern tcpdump defaults to a large snaplen), `-w file.pcap` (write for Wireshark), `-r file.pcap` (read).
+That trace is a clean handshake: SYN, SYN-ACK, ACK, and the connection is established. Useful flags: `-nn` (do not resolve names or ports - faster and unambiguous), `-e` (print MAC addresses), `-A` (print payload as ASCII (American Standard Code for Information Interchange)), `-X` (hex and ASCII (American Standard Code for Information Interchange)), `-s 0` (capture full packets; modern tcpdump defaults to a large snaplen), `-w file.pcap` (write for Wireshark), `-r file.pcap` (read).
 
 A retransmission shows the same sequence number sent twice. A zero window (`win 0`) means the receiver's buffer is full and the sender must wait. Repeated SYNs with no SYN-ACK mean the server is unreachable or filtering. Those three patterns solve most "the app is slow" tickets.
 

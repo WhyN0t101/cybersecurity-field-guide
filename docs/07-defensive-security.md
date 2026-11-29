@@ -131,7 +131,7 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
 - [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 - [FIRST (Forum of Incident Response and Security Teams) EPSS](https://www.first.org/epss)
-- [FIRST CVSS](https://www.first.org/cvss/)
+- [FIRST (Forum of Incident Response and Security Teams) CVSS](https://www.first.org/cvss/)
 - [Sigma rules](https://github.com/SigmaHQ/sigma)
 - [Sysmon (Microsoft Learn)](https://learn.microsoft.com/sysinternals/downloads/sysmon)
 - [YARA documentation](https://virustotal.github.io/yara/)

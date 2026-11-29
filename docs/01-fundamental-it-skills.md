@@ -44,7 +44,7 @@ A computer moves data between three places: **storage** (large, persistent, slow
 
 The CPU runs a loop billions of times per second. A register called the **program counter** holds the address of the next instruction. The CPU fetches it from memory, decodes it into operations the arithmetic unit can perform, executes it, and writes back the result. Then it advances the counter and repeats. That is the whole machine; everything else is engineering to feed this loop.
 
-Feeding it is the hard part. Main memory answers in roughly 80 to 100 nanoseconds, which at 3 GHz is hundreds of wasted cycles, so the CPU keeps small caches (L1, L2, and L3 (Layer 3) cache levels) holding recently used data. A **cache hit** is the normal case; a miss stalls the pipeline. This is why clock speed alone predicts little.
+Feeding it is the hard part. Main memory answers in roughly 80 to 100 nanoseconds, which at 3 GHz is hundreds of wasted cycles, so the CPU keeps small caches (L1, L2 (Layer 2), and L3 (Layer 3) cache levels) holding recently used data. A **cache hit** is the normal case; a miss stalls the pipeline. This is why clock speed alone predicts little.
 
 Two security properties matter. First, x86 has privilege levels called **rings**. Ring 0 is kernel mode with unrestricted access to memory and devices; ring 3 is user mode, where your browser runs. A user program cannot touch another process's memory or a disk directly; it asks the kernel through a **system call**, a controlled gate that switches rings. That gate is why a browser bug is not automatically a compromised machine, and why a kernel bug is catastrophic. Virtualization extensions (Intel VT-x, AMD-V) add a level below ring 0 for the hypervisor, which is how chapter [02](./02-operating-systems-and-virtualization.md) runs several operating systems on one box.
 
@@ -112,7 +112,7 @@ The gotcha: a TPM does nothing once the OS is running and the volume is unlocked
 
 ### Storage, NIC, and the rest
 
-**Hard disks** store bits magnetically on spinning platters, with an arm that seeks; sequential throughput is roughly 100 to 200 MB/s, but random access costs milliseconds of movement. **SSDs** store charge in NAND flash with no moving parts: about 550 MB/s over SATA and several GB/s over NVMe, with **wear leveling** spreading writes and **TRIM** marking freed blocks.
+**Hard disks** store bits magnetically on spinning platters, with an arm that seeks; sequential throughput is roughly 100 to 200 MB/s, but random access costs milliseconds of movement. **SSDs** store charge in NAND (NAND flash memory) flash with no moving parts: about 550 MB/s over SATA and several GB/s over NVMe, with **wear leveling** spreading writes and **TRIM** marking freed blocks.
 
 For security, deleting a file does not erase it. The filesystem drops a pointer; the blocks remain until overwritten, and an SSD decides when to erase. This is why **crypto erase** is the clean answer: with the disk encrypted, destroying the key makes the ciphertext worthless instantly. It is also why a hibernation file deserves attention - it is RAM copied to disk.
 
@@ -389,7 +389,7 @@ Most phishing payloads arrive as documents. A modern document is a small program
 | Remote template | The file has no macro; it fetches a remote template that does | Block external content; filter egress |
 | OLE object | An embedded object launches a local program on double-click | Block or disable OLE object activation by policy |
 | Double extension | `Invoice.pdf.exe` shows as `Invoice.pdf`, with a PDF icon | Show file extensions |
-| Container (ISO, IMG) | Files inside do not inherit the Mark of the Web | Block mounting of downloaded images |
+| Container (ISO, IMG) | Patched Windows (November 2022 update, CVE-2022-41091, onward) applies the Mark of the Web to files inside; older builds did not | Block mounting of downloaded images |
 | Script and shortcut (`.js`, `.wsf`, `.hta`, `.lnk`) | Run through Windows Script Host, `mshta`, or `cmd.exe` with no macro prompt | Restrict script hosts; attack surface reduction rules |
 | Shared link | Anyone with the link is authorized; forwarded links disclose the file | Expiry, quarterly review of "anyone with the link" shares |
 | OAuth consent | User approves a third-party app; its refresh token survives password resets | Restrict user consent to verified publishers; review grants; alert on `offline_access` with mail or file scopes |

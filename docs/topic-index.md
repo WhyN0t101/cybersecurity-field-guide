@@ -541,7 +541,7 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 
 - [ ] [Detection as code and coverage](./07-defensive-security-part-2-logs-siem-and-detection.md)
 - [ ] [Sysmon: endpoint telemetry](./07-defensive-security-part-2-logs-siem-and-detection.md)
-- [ ] [YARA rules](./07-defensive-security-part-4-hunting-forensics-malware.md)
+- [ ] [Turning behavior into a YARA rule](./07-defensive-security-part-4-hunting-forensics-malware.md)
 
 ### Forensics and Incident Response
 
@@ -630,7 +630,7 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 
 ### Powershell
 
-- [ ] [Power Shell](./09-programming-for-security-part-2-powershell-js-go-c.md)
+- [ ] [PowerShell](./09-programming-for-security-part-2-powershell-js-go-c.md)
 
 
 ## Appendix B
