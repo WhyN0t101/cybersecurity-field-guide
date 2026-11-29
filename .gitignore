@@ -1,0 +1,7 @@
+# Obsidian per-session UI state and caches
+.obsidian/workspace*.json
+.obsidian/cache/
+.trash/
+
+# Claude Code local runtime state
+.claude/

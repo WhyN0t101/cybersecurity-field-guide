@@ -1,0 +1,93 @@
+# 09 - Programming for Security - Part 3 of 3: Secure coding habits
+
+[09 - Programming for Security hub](./09-programming-for-security.md) · **Part 3 of 3: Secure coding habits** · [Chapter labs and checklist](./09-programming-for-security.md#hands-on-labs)
+
+> Covers sections 8: Secure coding habits for security tooling.
+
+---
+
+<a id="secure-coding-habits"></a>
+
+## 8. Secure coding habits
+
+Whatever the language:
+
+1. **Validate input at boundaries** - never trust user/client data.
+2. **Use parameterized queries** - no string-built SQL.
+3. **Encode output for its context** - HTML, JS, URL, shell differ.
+4. **Avoid secrets in source** - use env vars/secret managers.
+5. **Handle errors explicitly** - no silent catch/ignore.
+6. **Pin dependencies and scan them** - SCA tools.
+7. **Log security events, not sensitive data**.
+8. **Keep functions small and testable**.
+
+These habits directly prevent the OWASP issues in [06](./06-offensive-security.md#web-based-attacks-and-owasp10).
+
+### Three defenses people confuse
+
+Input validation, output encoding, and parameterization solve different problems, and substituting one for another is how bugs survive review.
+
+| Defense | Acts on | Stops | Does not stop |
+| --- | --- | --- | --- |
+| **Input validation** | Data entering | Values outside the allowed shape | Injection that uses a valid value |
+| **Output encoding** | Data leaving for a sink | Markup or syntax injection | Logic and authorization flaws |
+| **Parameterization** | Query or command structure | Data being parsed as code | Bad data that is valid but unauthorized |
+
+Validation asks "is this a plausible value?". Encoding asks "can this value break out of its context?". Parameterization asks "can this value ever be treated as syntax?". A digits-only phone field is validation; it does nothing for a name rendered into HTML, which needs encoding, and nothing for a query, which needs a placeholder.
+
+### Each habit, with the failure it prevents
+
+**1. Validate at boundaries.** The boundary is where data crosses from untrusted to trusted: an HTTP handler, a file parser, a message consumer. Validate once, then pass typed values inward.
+
+```python
+# Vulnerable: any integer, including negative
+count = int(request.args["count"])
+
+# Fixed: explicit range
+count = int(request.args.get("count", 25))
+if not 1 <= count <= 100:
+    abort(400, "count must be between 1 and 100")
+```
+
+**2. Use parameterized queries.** The failure story: a login form concatenates `username` into SQL, and `' OR '1'='1' --` turns the WHERE clause into a tautology, logging in as the first user. Placeholders send structure and data separately, so the database never parses the data as SQL.
+
+```python
+# Vulnerable
+cursor.execute(f"SELECT * FROM users WHERE name = '{name}'")
+
+# Fixed
+cursor.execute("SELECT * FROM users WHERE name = ?", (name,))
+```
+
+The placeholder style is driver-specific: `?` for SQLite and MySQL, `%s` for psycopg, `:name` for Oracle. The rule is the same - never build the string.
+
+**3. Encode output for its context.** The same value needs different treatment in an HTML body (`&lt;`), an HTML attribute (quoted and escaped), a JavaScript string (JSON-encoded), and a URL (`urllib.parse.quote`). Section 5's `textContent` example is this habit applied to the DOM.
+
+**4. Avoid secrets in source.** A key committed to a public repository is compromised within minutes; scanners watch for exactly this. Use environment variables or a secret manager, and rotate on exposure rather than deleting the commit.
+
+**5. Handle errors explicitly.** A `try/except: pass` around an authorization check is a vulnerability: the exception path continues as if the check passed. Fail closed.
+
+```python
+# Vulnerable: any error means "allowed"
+try:
+    allowed = acl.check(user, resource)
+except Exception:
+    allowed = True
+
+# Fixed: errors deny
+try:
+    allowed = acl.check(user, resource)
+except Exception:
+    log.exception("ACL check failed for %s", user)
+    allowed = False
+```
+
+**6. Pin dependencies and scan them.** Exact versions plus a lockfile make builds reproducible; `pip-audit`, `npm audit`, and `govulncheck` compare your tree against advisory databases. A scanner that reports nothing because it could not resolve your dependencies is worse than no scanner.
+
+**7. Log security events, not sensitive data.** Log the event, actor, resource, result, and a correlation ID. Never log passwords, session tokens, full card numbers, or complete request bodies. Logs are widely readable, shipped to third parties, and retained for years.
+
+**8. Keep functions small and testable.** A 300-line function that parses, validates, authorizes, and writes cannot be tested in pieces, so nobody tests it. Pure functions with explicit inputs and outputs are the ones that get covered, and covered code is where bugs are caught before deployment.
+
+---
+
+**Previous:** [Part 2](./09-programming-for-security-part-2-powershell-js-go-c.md) · **Next:** [Chapter labs and checklist](./09-programming-for-security.md#hands-on-labs)
