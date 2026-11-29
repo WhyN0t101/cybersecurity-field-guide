@@ -140,7 +140,7 @@ sequenceDiagram
     E->>A: 19
     Note over A: 19^6 mod 23 = 2
     Note over B: 8^15 mod 23 = 2
-    Note over E: Sees 5, 23, 8, 19; cannot compute 2
+    Note over E: Sees 5, 23, 8, 19 and cannot compute 2
 ```
 
 ### Digital signatures
