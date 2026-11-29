@@ -392,7 +392,7 @@ sed -E 's/(password|token|secret)=[^ ]+/\1=REDACTED/g' app.conf > app.conf.redac
 
 The `g` flag matters: without it only the first match per line is replaced. Note that GNU (GNU's Not Unix) `sed -i` and BSD/macOS `sed -i ''` take different arguments.
 
-**awk** - failed logins per hour, which is how you spot a brute-force burst:
+**awk** - failed logins per minute (hour and minute from the log timestamp), which is how you spot a brute-force burst:
 
 ```bash
 awk '/Failed password/ { split($0, t, ":"); print t[1] ":" t[2] }' /var/log/auth.log \
@@ -446,7 +446,7 @@ shift $((OPTIND - 1))
 [[ $# -gt 0 ]] || usage
 [[ "$timeout" =~ ^[0-9]+$ ]] || { echo "error: timeout must be an integer" >&2; exit 2; }
 
-alive=$(mktemp)
+alive=$(mktemp ./alive.XXXXXX)
 trap 'rm -f "$alive"' EXIT
 
 for host in "$@"; do
@@ -476,8 +476,5 @@ The hostname regex is input validation, not decoration: it rejects spaces, `;`, 
 
 `ping -c 1 -W "$timeout" -- "$host"` sends one probe. `--` stops a host beginning with `-` from being parsed as an option. Portability trap: on Linux `-W` is seconds, on macOS and BSD it is milliseconds, so check `man ping` before relying on the number.
 
-`mktemp` creates a unique file and `trap 'rm -f "$alive"' EXIT` removes it whether the script finishes, fails, or is interrupted. Without the trap, every Ctrl-C leaves a file behind. The final `mv` is atomic on the same filesystem, so `alive.txt` is never half-written.
+`mktemp` creates a unique file and `trap 'rm -f "$alive"' EXIT` removes it whether the script finishes, fails, or is interrupted. Without the trap, every Ctrl-C leaves a file behind. The temp file is created in the current directory (`mktemp ./alive.XXXXXX`), so the final `mv` stays on one filesystem and is atomic: `alive.txt` is never half-written. A temp file in `/tmp` can sit on a different filesystem, and then `mv` becomes a copy that is not atomic.
 
----
-
-**Previous:** [Chapter hub](./09-programming-for-security.md) · **Next:** [Part 2](./09-programming-for-security-part-2-powershell-js-go-c.md)

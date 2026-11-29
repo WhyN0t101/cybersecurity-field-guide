@@ -133,7 +133,7 @@ Every core chapter has the same shape:
 
 Anchors are explicit (e.g. `#rules-of-engagement`) so the [topic index](./topic-index.md) links stay stable.
 
-Very long chapters ([03](./03-networking-knowledge.md), [06](./06-offensive-security.md), [07](./07-defensive-security.md), [08](./08-cloud-security.md), [09](./09-programming-for-security.md)) are split into numbered parts, and [05](./05-security-foundations.md) moves its cryptography section into a part of its own. The chapter page keeps the introduction, the labs, the common mistakes and the checklist, and links to each part in order.
+Very long chapters ([03](./03-networking-knowledge.md), [06](./06-offensive-security.md), [07](./07-defensive-security.md), [08](./08-cloud-security.md), [09](./09-programming-for-security.md)) are split into numbered parts, and [05](./05-security-foundations.md) is split into four parts. The chapter page keeps the introduction, the labs, the common mistakes and the checklist, and links to each part in order.
 
 ---
 
@@ -159,6 +159,16 @@ Before you leave this chapter, you should be able to:
 - [ ] Create your notes repository and one note using the template above.
 - [ ] Write down a realistic weekly time budget and protect it.
 
+## Legal boundaries and responsible disclosure
+
+Practise only on systems you own or have written permission to test. A lab VM you built, a deliberately vulnerable app such as DVWA (Damn Vulnerable Web Application) or Juice Shop, and a cloud account you pay for and control are all fine. A company's website, a neighbour's Wi-Fi, a stranger's cloud account, and a public service you did not sign up for are not, even if the attack looks harmless. Unauthorised access is a crime in most countries, and "I was only testing" is not a defence.
+
+Before testing anything that is not your own lab, get written scope from the owner: targets, dates, allowed techniques, and a contact if something breaks. Keep that document with your notes.
+
+If you find a real vulnerability in someone else's system, stop testing, do not access more data than you need to prove the issue, and report it through their security contact, a published `security.txt`, or a coordinated-disclosure programme. Give them a reasonable time to fix it before you publish anything. Keep your write-up free of their real data, credentials, and customer details.
+
+Your portfolio should show the method and the fix. It should not contain a working exploit against a live system, a real target's address, or someone else's data.
+
 ## References
 
 Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
@@ -167,6 +177,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 
 ---
 
----
-
-**Previous:** [Guide home](../README.md) · **Next:** [01 - Fundamental IT Skills](./01-fundamental-it-skills.md)

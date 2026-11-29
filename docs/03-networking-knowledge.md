@@ -42,7 +42,7 @@ This chapter is split into 5 parts. Read them in order. The hands-on labs, commo
 ### Lab 3.1 - See the layers
 
 1. In Kali, start Wireshark on the lab interface.
-2. Run `curl -I http://<your-ubuntu-vm-ip>` (plain HTTP, or start `python3 -m http.server`).
+2. On the Ubuntu VM, run `python3 -m http.server 8000`. From Kali, run `curl -I http://<your-ubuntu-vm-ip>:8000`.
 3. Stop capture and expand one packet in each of: Ethernet II, IPv4, TCP, HTTP.
 4. Write down source/destination MAC, IP, ports, and the HTTP method.
 
@@ -69,17 +69,19 @@ Solve on paper first, then verify with `ipcalc` or [subnet calculators](https://
 
 1. Split `172.16.0.0/16` into 8 equal subnets. List network, broadcast, first/last host.
 2. Given `192.168.5.130/27`, what subnet is it in? How many usable hosts?
-3. You need 50 hosts. What is the smallest CIDR? (/26)
+3. You need 50 hosts. What is the smallest CIDR?
 4. `10.1.1.1/30` - why is this common on router links?
 
 **What good looks like:** you get the same answers on paper and in `ipcalc`, and you can explain the /27 answer without the calculator.
 
 ### Lab 3.4 - ARP and MITM observation (lab only)
 
-1. From Kali: `arp -a`, note gateway MAC.
-2. On a separate lab VM, run `sudo arpspoof -i eth0 -t <target> <gateway>` (if available) or use Ettercap in a controlled host-only network.
-3. From the target, ping the gateway and look at the ARP table change.
-4. Restore normal ARP, document what you saw, and link it to [ARP spoofing](./06-offensive-security-part-1-attacks-and-web.md).
+A host-only network has no real gateway, so use two lab VMs as the pair: the **victim** (Windows, `192.168.56.30`) and a **stand-in gateway** (Ubuntu, `192.168.56.20`).
+
+1. On Kali, enable forwarding so spoofed traffic still reaches its destination: `sudo sysctl -w net.ipv4.ip_forward=1`. Note the MAC of `192.168.56.20` with `arp -a` from the victim.
+2. On Kali, run `sudo arpspoof -i eth0 -t 192.168.56.30 192.168.56.20` and, in a second terminal, `sudo arpspoof -i eth0 -t 192.168.56.20 192.168.56.30`. Ettercap works too.
+3. From the victim, ping `192.168.56.20` and check `arp -a`: the MAC for `192.168.56.20` now matches Kali. The ping still succeeds because Kali forwards it.
+4. Stop both spoofers, set `net.ipv4.ip_forward=0`, and clear the victim's ARP cache (`arp -d *` on Linux, `netsh interface ip delete arpcache` on Windows). Document what you saw, and link it to [ARP spoofing](./06-offensive-security-part-1-attacks-and-web.md).
 
 > Only on your host-only lab network. Never on a shared/network you do not own.
 
@@ -149,6 +151,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 
 ---
 
----
-
-**Previous:** [02 Operating Systems & Virtualization](./02-operating-systems-and-virtualization.md) · **Next:** [04 - Certifications & Deliberate Practice](./04-certifications-and-deliberate-practice.md)

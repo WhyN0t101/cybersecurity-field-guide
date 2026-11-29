@@ -107,6 +107,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 
 ---
 
----
-
-**Previous:** [08 Cloud Security](./08-cloud-security.md) · **Next:** [10 - Specializations & Career](./10-specializations-and-career.md)

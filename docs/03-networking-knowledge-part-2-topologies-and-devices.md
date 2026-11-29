@@ -41,6 +41,10 @@ Security consequence: because every server-to-server flow crosses a spine, that 
 
 <a id="devices"></a>
 
+### BGP basics
+
+The internet is a set of autonomous systems (AS), each run by one organisation. The **Border Gateway Protocol (BGP)** exchanges which address prefixes each AS can reach, and each router picks a path based on policy and path length. BGP trusts its neighbours: a network that announces someone else's prefix can redirect traffic. Defences are route filtering, prefix limits, and Resource Public Key Infrastructure (RPKI) origin validation. For a home lab you will only see BGP in your ISP's routers and in the public route data, so treat this as background, not a lab task.
+
 ## 5. Switch, router, VPN
 
 | Device | Layer | Job |
@@ -121,6 +125,3 @@ The **inner** packet keeps its original private addresses. That is the point: th
 
 Security consequences: the tunnel authenticates endpoints, not users, unless you add user authentication on top. Split tunneling (only some traffic goes through the tunnel) can leak traffic around your inspection. And a VPN concentrator exposed to the internet is a high-value target - it is internet-facing, it terminates authentication, and a vulnerability there bypasses the perimeter entirely. Common protocols: WireGuard, IPsec, OpenVPN, TLS-based SSL VPN. See [secure vs insecure protocols](./05-security-foundations-part-4-protocols-audience-runbooks.md).
 
----
-
-**Previous:** [Part 1](./03-networking-knowledge-part-1-models-and-addressing.md) · **Next:** [Part 3](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md)

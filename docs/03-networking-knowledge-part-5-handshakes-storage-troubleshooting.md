@@ -262,6 +262,18 @@ The security consequence is the important part. With NAS, the server enforces fi
 
 <a id="troubleshooting-tools"></a>
 
+## Reverse proxies and TLS termination
+
+A **reverse proxy** (nginx, HAProxy, a cloud load balancer) accepts client connections for a backend service and forwards them on. TLS termination means the proxy performs the TLS handshake and then talks to the backend, often over plain HTTP inside the network.
+
+Three consequences matter for security:
+
+- The certificate the client sees belongs to the proxy, so check the name on the proxy, not the backend.
+- The backend sees the proxy's address unless the proxy adds headers such as `X-Forwarded-For`. Trust those headers only from the proxy's own address, or clients can forge them.
+- Traffic between the proxy and the backend is unencrypted unless you re-encrypt it. On a shared network, that segment is part of your attack surface.
+
+Check it with `curl -vI https://service.example` (the certificate and its chain) and by requesting the backend directly from inside the network.
+
 ## 13. Troubleshooting tools
 
 ### Reading tcpdump output

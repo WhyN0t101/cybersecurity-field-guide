@@ -252,7 +252,7 @@ Use ZFS for storage if you can (cheap checksummed snapshots); otherwise `local-l
 | Target | Install | Used in |
 | --- | --- | --- |
 | DVWA | LAMP stack + DVWA source on Ubuntu | [06 Lab 6.2](./06-offensive-security.md) |
-| OWASP Juice Shop | `docker run -p 3000:3000 bkimminich/juice-shop:v20.1.1` (pin the tag; check Docker Hub for newer) | [06](./06-offensive-security-part-1-attacks-and-web.md) |
+| OWASP Juice Shop | `docker run --rm -p 192.168.56.20:3000:3000 bkimminich/juice-shop:v20.1.1` (pin the tag; check Docker Hub for newer) | [06](./06-offensive-security-part-1-attacks-and-web.md) |
 | Metasploitable 3 | Built from Rapid7's GitHub repo with Vagrant (needs ~65 GB free disk, 4.5 GB RAM); Metasploitable 2 is a lighter fallback | [06 Lab 6.3](./06-offensive-security.md) |
 | VulnHub images | Download OVA, import, set network to labnet | [04](./04-certifications-and-deliberate-practice.md) |
 | Splunk Free / Wazuh | Install on a fourth VM or host | [07 Lab 7.1](./07-defensive-security.md) |

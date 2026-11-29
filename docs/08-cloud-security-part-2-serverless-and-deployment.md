@@ -201,6 +201,3 @@ Learn the mechanism and the detection follows.
 
 **Confused deputy.** A service acts in your account on someone else's behalf. Typical causes: a role whose trust policy names a service without constraining which resource may assume it, or a third-party role without an `ExternalId` condition, so another customer of that service can point it at your role. Fixes: require `ExternalId`, add `aws:SourceArn` and `aws:SourceAccount` conditions, and constrain by organization ID. Detect with `AssumeRole` events from unexpected accounts.
 
----
-
-**Previous:** [Part 1](./08-cloud-security-part-1-services-and-environments.md) · **Next:** [Part 3](./08-cloud-security-part-3-storage-iac-and-cloud-native.md)

@@ -90,6 +90,18 @@ except Exception:
 
 ---
 
+## Reading code you did not write
+
+Before you run a script, a package, or a snippet from the internet, read it. Look first for these:
+
+- commands that download and run something (`curl ... | sh`, `Invoke-Expression`, `eval`),
+- writes outside the project folder, and changes to startup files, cron, or the registry,
+- network calls to hosts the README does not mention,
+- encoded or base64 blobs that decode to code,
+- requests for elevated rights (`sudo`, "run as administrator").
+
+Run unknown code in a disposable VM with a snapshot, not on your daily machine. Read the lock file and check the publisher before adding a dependency. A short reading checklist beats trusting a star count.
+
 ## Secure development lifecycle and testing
 
 ### Secure SDLC
@@ -106,11 +118,11 @@ DAST (Dynamic Application Security Testing) tests the running application from o
 
 ### Dependency security
 
-Most application code is third-party. Use a software composition analysis tool (or the ecosystem's audit command) on every build, pin versions with a lockfile, review new direct dependencies before adding them, and prefer packages with a maintained release history. A vulnerability in a transitive dependency is still your vulnerability; the SBOM (Software Bill of Materials) from [08 part 2](./08-cloud-security-part-3-storage-iac-and-cloud-native.md) tells you where it sits.
+Most application code is third-party. Use a software composition analysis tool (or the ecosystem's audit command) on every build, pin versions with a lockfile, review new direct dependencies before adding them, and prefer packages with a maintained release history. A vulnerability in a transitive dependency is still your vulnerability; the SBOM (Software Bill of Materials) from [08 part 3](./08-cloud-security-part-3-storage-iac-and-cloud-native.md) tells you where it sits.
 
 ### Secret scanning in practice
 
-Run a secret scanner (gitleaks or trufflehog are common) as a pre-commit hook and in CI, and scan existing history once to find past leaks. The design and rotation rules for secrets are in [08 part 2](./08-cloud-security-part-3-storage-iac-and-cloud-native.md).
+Run a secret scanner (gitleaks or trufflehog are common) as a pre-commit hook and in CI, and scan existing history once to find past leaks. The design and rotation rules for secrets are in [08 part 3](./08-cloud-security-part-3-storage-iac-and-cloud-native.md).
 
 ---
 

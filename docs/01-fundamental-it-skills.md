@@ -44,7 +44,7 @@ A computer moves data between three places: **storage** (large, persistent, slow
 
 The CPU runs a loop billions of times per second. A register called the **program counter** holds the address of the next instruction. The CPU fetches it from memory, decodes it into operations the arithmetic unit can perform, executes it, and writes back the result. Then it advances the counter and repeats. That is the whole machine; everything else is engineering to feed this loop.
 
-Feeding it is the hard part. Main memory answers in roughly 80 to 100 nanoseconds, which at 3 GHz is hundreds of wasted cycles, so the CPU keeps small caches (L1, L2, L3 (Layer 3)) holding recently used data. A **cache hit** is the normal case; a miss stalls the pipeline. This is why clock speed alone predicts little.
+Feeding it is the hard part. Main memory answers in roughly 80 to 100 nanoseconds, which at 3 GHz is hundreds of wasted cycles, so the CPU keeps small caches (L1, L2, and L3 (Layer 3) cache levels) holding recently used data. A **cache hit** is the normal case; a miss stalls the pipeline. This is why clock speed alone predicts little.
 
 Two security properties matter. First, x86 has privilege levels called **rings**. Ring 0 is kernel mode with unrestricted access to memory and devices; ring 3 is user mode, where your browser runs. A user program cannot touch another process's memory or a disk directly; it asks the kernel through a **system call**, a controlled gate that switches rings. That gate is why a browser bug is not automatically a compromised machine, and why a kernel bug is catastrophic. Virtualization extensions (Intel VT-x, AMD-V) add a level below ring 0 for the hypervisor, which is how chapter [02](./02-operating-systems-and-virtualization.md) runs several operating systems on one box.
 
@@ -540,6 +540,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 
 ---
 
----
-
-**Previous:** [00 How to use this guide](./00-how-to-use-this-guide.md) · **Next:** [02 - Operating Systems & Virtualization](./02-operating-systems-and-virtualization.md)

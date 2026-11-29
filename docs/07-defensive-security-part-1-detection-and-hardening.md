@@ -4,9 +4,8 @@
 
 > Covers sections 1-2: IDS and IPS, hardening concepts, email authentication.
 
-[07 - Defensive Security hub](./07-defensive-security.md) · **Part 1 of 3: Detection and hardening** · [Part 2](./07-defensive-security-part-3-incident-response-and-intel.md)
 **Why it matters.** Detection is only as good as the data behind it and the sensor that sees the traffic. This part explains what each control sees and misses, so you can read an alert critically rather than trust it.
-**Before you start:** [03 part 1](./03-networking-knowledge-part-1-models-and-addressing.md) (addresses, ports) and [05 part 2](./05-security-foundations-part-3-cryptography.md) (TLS basics) make sections 1 and 3 easier.
+**Before you start:** [03 part 1](./03-networking-knowledge-part-1-models-and-addressing.md) (addresses, ports) and [03 part 5](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md) (TLS basics) make sections 1 and 3 easier.
 
 ---
 
@@ -161,39 +160,16 @@ The gotcha: GPO is powerful and blunt. A badly scoped GPO applied at the domain 
 
 The cadence matters as much as the patch. A vulnerability that is exploited within days of disclosure is not fixed by a monthly cycle, and an appliance you cannot patch needs a compensating control (network restriction, WAF rule) written down and owned.
 
-### Wireless: why the standards changed
+### Wireless: the controls that matter
 
-Wireless security is a sequence of broken designs and the fixes for them, and the failures are instructive.
+The protocol history (WEP, WPA, WPA2, WPA3) and the handshake are in [03 part 3](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md) (WPA2, WPA3 and 802.1X). The defensive settings:
 
-**WEP** used RC4 with a 24-bit initialization vector (IV) and a CRC32 (32-bit Cyclic Redundancy Check) integrity check. Three problems killed it. The IV space is tiny, so IVs repeat on a busy network within hours. The RC4 key schedule leaks information about the key when related IVs are used (the FMS attack), so collecting enough unique IVs lets you recover the key statistically. And the integrity check is a CRC (Cyclic Redundancy Check), which is linear - an attacker can modify ciphertext and recompute a valid CRC without the key. WEP is broken in minutes with consumer tools; there is no configuration that makes it safe.
-
-**WPA** was an interim fix that kept RC4 but added **TKIP (Temporal Key Integrity Protocol)**, which changes the key per packet and adds a stronger integrity check (MIC). It bought time and it is now deprecated; TKIP has its own weaknesses.
-
-**WPA2** replaced RC4 with **AES-CCMP** and introduced the **4-way handshake**. Understanding this handshake explains most wireless attacks:
-
-1. The access point sends a random value, **ANonce**.
-2. The client generates its own random value, **SNonce**, and sends it with a message integrity code.
-3. The AP sends the group key and a MIC.
-4. The client confirms and both install the keys.
-
-Both sides derive a **PTK** (pairwise transient key) from the **PMK** (derived from the passphrase in personal mode, or from the 802.1X authentication in enterprise mode), both nonces, and both MAC addresses. The session key itself never crosses the air.
-
-That design is sound, but it means an attacker who captures the handshake can take it home and run an **offline dictionary attack**: guess a passphrase, derive the PMK, derive the PTK, check the MIC. The network is not touched during the guessing, so rate limiting does not help. The defense is passphrase entropy - a long random passphrase, not `CompanyWiFi2024`. A related attack captures a **PMKID** from a single frame, which skips the handshake capture entirely and makes the offline attack easier to start.
-
-**KRACK** (Key Reinstallation Attacks) exploited the handshake's retransmission logic. Because 802.11 is lossy, the protocol allows retransmitting message 3, and a client that accepts a retransmitted message 3 will reinstall the same key and reset its packet number and nonce. Reusing a nonce with the same key breaks the stream cipher guarantees. The fix was a client and AP patch, not a new standard - which is the lesson: protocol state machines are attack surface, and "it uses AES" is not the same as "it is safe".
-
-**WPA3** replaces the pre-shared key handshake with **SAE** (Simultaneous Authentication of Equals, the "Dragonfly" handshake). SAE is a password-authenticated key exchange: each guess requires an active exchange with the AP, so offline dictionary attacks against a captured handshake no longer work, and the session gets **forward secrecy** - a later passphrase compromise does not decrypt past traffic. WPA3 also mandates **management frame protection**, which brings us to the next point.
-
-**Management frame protection (802.11w, MFP)** authenticates the control frames that manage a connection: deauthentication, disassociation, and action frames. Without it, anyone with a wireless card can send a spoofed deauth and knock every client off the network, which is the setup step for an **evil twin** attack - a rogue AP with the same SSID (Service Set Identifier) that clients then join. With MFP, forged deauths are rejected. This is why "why did everyone's Wi-Fi drop?" is a security question, not just an IT one.
-
-**WPS** (Wi-Fi Protected Setup) was designed to let users join a network with an 8-digit PIN instead of a passphrase. The PIN is validated in two halves, so an attacker needs roughly 11,000 guesses rather than 100 million, and many implementations do not rate-limit properly. **Pixie Dust** attacks go further and recover the PIN offline from a single exchange on vulnerable chipsets. WPS bypasses the entire passphrase strength argument, so the correct setting is off.
-
-**EAP, PEAP, and EAP-TLS** are the enterprise authentication options, and the distinctions matter because they are where evil twin attacks succeed.
-
-- **EAP** is a framework, not a method. It defines the envelope that carries authentication messages between supplicant and RADIUS server; the specific method fills in the contents.
-- **EAP-TLS** uses certificates on both sides: the client proves identity with a client certificate, and the server proves identity with a server certificate. There is no password to phish or crack. It is the strongest option and the most operationally expensive, because every device needs a certificate.
-- **PEAP** wraps the inner authentication in a TLS tunnel. The server presents a certificate; inside the tunnel the client sends a username and password, classically **MSCHAPv2**. The tunnel protects the credential exchange from eavesdropping.
-- The PEAP weakness: the client must *validate* the server certificate. If it does not, an attacker stands up a rogue AP with a self-signed certificate, the client connects anyway, and the MSCHAPv2 exchange inside the tunnel yields a challenge-response that can be cracked offline. Configuring clients to validate a specific CA and server name is not optional hardening - it is the control that makes PEAP safe. **EAP-TTLS** has the same shape with different inner methods.
+- Retire WEP, WPA and TKIP. WPA2-AES is the floor; use WPA3 where every client supports it.
+- On a personal network, use a long random passphrase. A captured handshake or PMKID can be attacked offline, so the passphrase is the only defence.
+- Enable management frame protection (802.11w). WPA3 requires it. Without it, a spoofed deauthentication frame can drop every client, which is the setup step for an evil twin.
+- Disable WPS. Its 8-digit PIN can be brute-forced, and some chipsets leak it offline.
+- In an enterprise, use EAP-TLS. If you use PEAP, configure every client to validate one specific CA and server name. Without validation, a rogue AP with a self-signed certificate captures the inner credentials.
+- Alert on duplicate SSIDs and on bursts of deauthentication frames.
 
 ### Host firewalls and OS hardening
 
@@ -262,6 +238,3 @@ _dmarc.example.com.           TXT "v=DMARC1; p=reject; rua=mailto:dmarc@example.
 
 Roll DMARC out in stages: `p=none` with reports for a few weeks, then `quarantine`, then `reject`, fixing legitimate senders at each step. Spoofed mail against your domain should fail DMARC; that failure is also your detection signal.
 
----
-
-**Previous:** [Chapter hub](./07-defensive-security.md) · **Next:** [Part 2](./07-defensive-security-part-2-logs-siem-and-detection.md)

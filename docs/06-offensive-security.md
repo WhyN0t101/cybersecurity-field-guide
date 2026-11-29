@@ -21,7 +21,7 @@ This chapter is split into 2 parts. Read them in order. The hands-on labs, commo
 | Part | Covers | Sections |
 | --- | --- | --- |
 | [Part 1 - Attacks and web](./06-offensive-security-part-1-attacks-and-web.md) | sections 1-6: rules of engagement, tools, threat classification, attack types, web and API attacks | |
-| [Part 2 - Exploitation, malware and AI](./06-offensive-security-part-2-exploitation-malware-and-ai.md) | sections 7-11: frameworks, privilege escalation, malware, reverse engineering, LOLBAS | |
+| [Part 2 - Exploitation, malware and AI](./06-offensive-security-part-2-exploitation-malware-and-ai.md) | sections 7-13: frameworks, privilege escalation, malware, reverse engineering, LOLBAS, AI, Active Directory | |
 
 ---
 
@@ -35,8 +35,8 @@ All labs below are on **your own lab VMs** from [Appendix A](./appendix-a-lab-se
 
 ```bash
 nmap -sS -sV -O 192.168.56.0/24
-nmap -sV --script safe 192.168.56.10
-nmap -p 1-1000 -T3 192.168.56.10
+nmap -sV --script safe 192.168.56.20
+nmap -p 1-1000 -T3 192.168.56.20
 ```
 
 Record open ports, versions, OS guess, and one possible CVE to research.
@@ -71,6 +71,18 @@ On a Linux lab VM: create a world-writable cron script or a misconfigured SUID b
 Write a 2-3 page pentest report for one lab: executive summary, scope, methodology, findings with severity (CVSS), evidence, remediation, and retest result. This artifact feeds [11 - Capstone Projects](./11-capstone-projects.md).
 
 ---
+
+### Lab 6.5 - Active Directory enumeration and one fix (own lab only)
+
+Requirements: a Windows Server VM set up as a domain controller, one Windows client joined to the domain, and a test user with an unnecessary group membership. All on your host-only network, from [Appendix A](./appendix-a-lab-setup.md).
+
+1. Snapshot both VMs.
+2. From the client, collect domain data with a read-only collector (for example SharpHound from BloodHound) and load it into BloodHound.
+3. Find the shortest path from your test user to Domain Admins. Write it down.
+4. Remove one link in that path (the group membership or the excess permission), collect again, and confirm the path is gone.
+5. Write the detection: which event IDs show the group change, and which show a new admin logon.
+
+**What good looks like:** you can explain why the path existed, which single change removed it, and what an alert for the same change would look like.
 
 ## Common mistakes
 
@@ -127,6 +139,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 
 ---
 
----
-
-**Previous:** [05 Security Foundations](./05-security-foundations.md) · **Next:** [07 - Defensive Security](./07-defensive-security.md)

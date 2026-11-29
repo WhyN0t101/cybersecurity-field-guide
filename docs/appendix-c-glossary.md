@@ -13,6 +13,7 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 - **ARP** - Address Resolution Protocol; maps IPv4 addresses to MAC addresses on a local network. [03](./03-networking-knowledge-part-4-vlan-nat-and-ports.md)
 - **ASLR** - Address Space Layout Randomization; randomizes where code and data load so an exploit cannot assume fixed addresses. [09](./09-programming-for-security-part-2-powershell-js-go-c.md)
 - **ATT&CK** - MITRE Adversarial Tactics, Techniques, and Common Knowledge; a catalogue of attacker behavior. [05](./05-security-foundations-part-2-governance.md)
+- **Attack surface** - All points where a system can be reached or attacked: open ports, users, APIs, and data stores. [05](./05-security-foundations-part-1-principles-and-identity.md)
 - **Availability** - Systems and data are usable when needed; one leg of CIA. [05](./05-security-foundations-part-1-principles-and-identity.md)
 
 ## B
@@ -21,6 +22,7 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 - **BGP** - Border Gateway Protocol; the routing protocol that connects networks on the internet. [07](./07-defensive-security-part-1-detection-and-hardening.md)
 - **Blue team** - Defenders: monitoring, hardening, incident response. [05](./05-security-foundations-part-2-governance.md)
 - **Botnet** - Network of compromised machines under attacker control. [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
+- **Break-glass** - An emergency access account or process, locked and monitored, used when normal sign-in fails. [05](./05-security-foundations-part-2-governance.md)
 - **BSS** - ELF section for zero-initialized global and static data. [09](./09-programming-for-security-part-2-powershell-js-go-c.md)
 - **Buffer overflow** - Writing past a memory buffer, potentially altering control flow. [06](./06-offensive-security-part-1-attacks-and-web.md)
 - **BYOD** - Bring Your Own Device; a policy that increases endpoint and data risk.
@@ -31,6 +33,7 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 - **CIA triad** - Confidentiality, Integrity, Availability. [05](./05-security-foundations-part-1-principles-and-identity.md)
 - **CIS Controls / Benchmarks** - Prioritized controls and product hardening guidance. [05](./05-security-foundations-part-2-governance.md)
 - **C2 / C&C** - Command and control infrastructure used by attackers. [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
+- **Confused deputy** - A trusted component misuses its own authority on behalf of a less-trusted caller. [08](./08-cloud-security-part-2-serverless-and-deployment.md)
 - **CSRF** - Cross-Site Request Forgery; forces a victim's browser to send an unwanted request. [06](./06-offensive-security-part-1-attacks-and-web.md)
 - **CVE / CVSS** - Identifier for a known vulnerability / score for its severity. [07](./07-defensive-security-part-4-hunting-forensics-malware.md)
 
@@ -52,6 +55,7 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 - **EPSS** - Exploit Prediction Scoring System; likelihood a CVE will be exploited in the wild. [07](./07-defensive-security-part-4-hunting-forensics-malware.md)
 - **EPT** - Extended Page Tables; Intel hardware that translates guest memory addresses for virtual machines. [02](./02-operating-systems-and-virtualization.md)
 - **evil twin** - Fake Wi-Fi access point impersonating a trusted SSID. [06](./06-offensive-security-part-1-attacks-and-web.md)
+- **Exfiltration** - Moving data out of an environment without permission. [07](./07-defensive-security-part-3-incident-response-and-intel.md)
 - **Exploit** - Code or technique that takes advantage of a vulnerability. [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
 
 ## F
@@ -60,6 +64,7 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 - **False positive** - Alert fired but nothing malicious happened. [05](./05-security-foundations-part-2-governance.md)
 - **Firewall** - Enforces policy on network traffic; stateful, NGFW adds app awareness. [07](./07-defensive-security-part-1-detection-and-hardening.md)
 - **Firmware** - Low-level software embedded in hardware; boot chain starts here. [01](./01-fundamental-it-skills.md)
+- **Forward secrecy** - A session key stays secret even if the long-term key is stolen later. [05](./05-security-foundations-part-3-cryptography.md)
 
 ## G
 
@@ -72,6 +77,7 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 - **Hashing** - One-way function producing a fixed-length digest. [05](./05-security-foundations-part-3-cryptography.md)
 - **HIDS / HIPS** - Host-based intrusion detection / prevention. [07](./07-defensive-security-part-1-detection-and-hardening.md)
 - **Honeypot** - Decoy system designed to attract attackers and reveal techniques. [07](./07-defensive-security-part-1-detection-and-hardening.md)
+- **Hypervisor** - Software that runs and isolates virtual machines on one host. [02](./02-operating-systems-and-virtualization.md)
 
 ## I
 
@@ -81,7 +87,7 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 - **IDOR / BOLA** - Insecure Direct Object Reference / Broken Object Level Authorization. [06](./06-offensive-security-part-1-attacks-and-web.md)
 - **Immutability** - Backups that cannot be altered or deleted, even by admins. [05](./05-security-foundations-part-2-governance.md)
 - **Integrity** - Data is accurate and unmodified; one leg of CIA. [05](./05-security-foundations-part-1-principles-and-identity.md)
-- **IoC** - Indicator of Compromise: hash, IP, domain, path. [07](./07-defensive-security-part-2-logs-siem-and-detection.md)
+- **IoC** - Indicator of Compromise: hash, IP, domain, path. [07](./07-defensive-security-part-3-incident-response-and-intel.md)
 - **IOMMU** - Input-Output Memory Management Unit; limits which memory a device can access by direct memory access. [01](./01-fundamental-it-skills.md)
 - **IPsec** - Suite of protocols for encrypting/authenticating IP traffic. [05](./05-security-foundations-part-4-protocols-audience-runbooks.md)
 - **ISO 27001** - International standard for an Information Security Management System. [05](./05-security-foundations-part-2-governance.md)
@@ -89,6 +95,7 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 ## K
 
 - **KASLR** - Kernel Address Space Layout Randomization; randomizes the kernel's load address at boot. [02](./02-operating-systems-and-virtualization.md)
+- **Kerberoasting** - Requesting service tickets for accounts with service principal names, then cracking them offline. [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
 - **Kerberos** - Ticket-based authentication protocol used in Windows domains. [05](./05-security-foundations-part-1-principles-and-identity.md)
 - **Key exchange** - Method for two parties to agree on a secret over an insecure channel. [05](./05-security-foundations-part-3-cryptography.md)
 
@@ -96,6 +103,7 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 
 - **LAN** - Local Area Network; a building or campus scope. [03](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md)
 - **LAPS** - Local Administrator Password Solution; gives each machine a unique, rotated local admin password. [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
+- **Lateral movement** - Moving from one compromised host to others inside the network. [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
 - **LDAP / LDAPS** - Directory access protocol / LDAP over TLS. [05](./05-security-foundations-part-4-protocols-audience-runbooks.md)
 - **Least privilege** - Give only the access needed, for only as long as needed. [05](./05-security-foundations-part-1-principles-and-identity.md)
 - **LLMNR** - Link-Local Multicast Name Resolution; a fallback name lookup on the local network that attackers can poison. [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
@@ -105,6 +113,7 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 
 - **MAB** - MAC Authentication Bypass; network access by MAC address for devices that cannot do 802.1X. [07](./07-defensive-security-part-1-detection-and-hardening.md)
 - **MAC address** - Hardware address used on a local network link. [03](./03-networking-knowledge-part-4-vlan-nat-and-ports.md)
+- **Macro** - A script embedded in an office document that runs when the file opens. [01](./01-fundamental-it-skills.md)
 - **Malware** - Software designed to harm, spy, or gain unauthorized control. [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
 - **MBR** - Master Boot Record; the old partition table and boot code at the start of a disk. [02](./02-operating-systems-and-virtualization.md)
 - **MFA / 2FA** - Multi-factor / two-factor authentication. [05](./05-security-foundations-part-1-principles-and-identity.md)
@@ -118,12 +127,13 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 - **NBT** - NetBIOS over TCP/IP; legacy Windows name service that attackers can poison. [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
 - **NIST CSF / RMF** - NIST Cybersecurity Framework / Risk Management Framework. [05](./05-security-foundations-part-2-governance.md)
 - **Nmap** - Network discovery and security auditing tool. [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md)
+- **Nonce** - A number used once, so a message or handshake cannot be replayed. [05](./05-security-foundations-part-3-cryptography.md)
 - **NPT** - Nested Page Tables; AMD hardware that translates guest memory addresses for virtual machines. [02](./02-operating-systems-and-virtualization.md)
 
 ## O
 
 - **OSI model** - Seven-layer reference model for network communication. [03](./03-networking-knowledge-part-1-models-and-addressing.md)
-- **OSINT** - Open-Source Intelligence from public sources. [07](./07-defensive-security-part-2-logs-siem-and-detection.md)
+- **OSINT** - Open-Source Intelligence from public sources. [07](./07-defensive-security-part-3-incident-response-and-intel.md)
 
 ## P
 
@@ -131,6 +141,7 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 - **Pass-the-hash** - Authenticating with a password hash rather than plaintext. [06](./06-offensive-security-part-1-attacks-and-web.md)
 - **Patch management** - Process of discovering, testing, and deploying fixes. [07](./07-defensive-security-part-1-detection-and-hardening.md)
 - **Penetration test** - Authorized simulation of an attack to find and prove risk. [06](./06-offensive-security-part-1-attacks-and-web.md)
+- **Persistence** - Techniques that keep an attacker's access across reboots or credential changes. [07](./07-defensive-security-part-4-hunting-forensics-malware.md)
 - **PKCE** - Proof Key for Code Exchange; protects OAuth authorization codes from interception. [05](./05-security-foundations-part-1-principles-and-identity.md)
 - **PKI** - Public Key Infrastructure; CAs issue and manage certificates. [05](./05-security-foundations-part-3-cryptography.md)
 - **PMF** - Protected Management Frames; signs Wi-Fi management frames so attackers cannot forge deauthentication. [03](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md)
@@ -160,7 +171,7 @@ Common terms and abbreviations used across the guide. Definitions are short on p
 - **Spoofing** - Faking identity (IP, ARP, DNS, email). [06](./06-offensive-security-part-1-attacks-and-web.md)
 - **SQLi** - SQL Injection; injecting SQL through untrusted input. [06](./06-offensive-security-part-1-attacks-and-web.md)
 - **SSRF** - Server-Side Request Forgery; attacker controls server-side destinations. [06](./06-offensive-security-part-1-attacks-and-web.md)
-- **STRIDE** - Threat-modeling categories: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege. [05](./05-security-foundations.md)
+- **STRIDE** - Threat-modeling categories: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege. [05](./05-security-foundations-part-1-principles-and-identity.md)
 - **Subnetting** - Dividing an IP network into smaller networks. [03](./03-networking-knowledge-part-1-models-and-addressing.md)
 - **Switch** - Layer 2 device that forwards frames by MAC address. [03](./03-networking-knowledge-part-2-topologies-and-devices.md)
 

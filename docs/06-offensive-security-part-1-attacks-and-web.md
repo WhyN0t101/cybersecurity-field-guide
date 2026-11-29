@@ -182,7 +182,7 @@ Almost every Windows domain compromise runs through identity, not malware. The c
 - **Golden and silver tickets.** A forged Kerberos ticket. A golden ticket is signed with the `krbtgt` key, so it works for any service in the domain; a silver ticket is signed with a service account key and only works against that one service. Both survive password resets of the user they impersonate, which is why `krbtgt` must be rotated twice after a suspected compromise.
 - **Token impersonation and LOLBAS.** Once local, an attacker can reuse another logged-on user's access token, or use built-in signed binaries (see [section 11](./06-offensive-security-part-2-exploitation-malware-and-ai.md)) to avoid dropping new tools.
 
-Defensive detections for each are in [07 - Detection engineering](./07-defensive-security-part-2-logs-siem-and-detection.md). The lab exercise is in [Lab 6.4](./06-offensive-security.md).
+Defensive detections for each are in [07 - Detection engineering](./07-defensive-security-part-2-logs-siem-and-detection.md). There is no lab for these yet. [Lab 6.4](./06-offensive-security.md) covers Linux privilege escalation, not Windows identity.
 
 ---
 
@@ -278,6 +278,13 @@ Change `4812` to a neighbouring ID owned by another customer. A `200` with someo
 
 Fix: check ownership or permission on the object in the handler (`if invoice.owner_id != current_user.id: deny`), on every read, write and delete. Hiding the ID in the UI or using UUIDs does not fix it; UUIDs only make guessing harder.
 
----
+### Defensive notes: SSRF, file upload, deserialization, JWT
 
-**Previous:** [Chapter hub](./06-offensive-security.md) · **Next:** [Part 2](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
+These flaws are common in lab targets and in real code. For each, the test is to confirm the flaw in your own lab app, then confirm the fix.
+
+- **Server-side request forgery (SSRF).** The server fetches a URL that the user supplies. Fix: allow-list destinations, block link-local and metadata addresses (for example `169.254.169.254`), and do not return raw response bodies to the caller. OWASP lists SSRF under A01 in the 2025 Top 10.
+- **Unrestricted file upload.** Fix: check type on the server by content, not only by extension; store uploads outside the web root with a random name; never execute them.
+- **Insecure deserialization.** Fix: do not deserialize untrusted data into rich object graphs. Use data-only formats (JSON with a fixed schema) and verify integrity before parsing.
+- **JSON Web Token (JWT) mistakes.** Fix: pin the accepted algorithm on the server, reject `alg: none`, verify the signature and the `exp` and `aud` claims, and never trust a token's header to choose the key.
+
+Detection: log the rejected requests, watch for outbound connections from web servers to internal ranges (SSRF), and alert on uploads that are then requested as scripts.

@@ -34,7 +34,7 @@ The rules: **switches extend a broadcast domain and split collision domains; rou
 Wi-Fi is a shared, half-duplex medium, so it behaves like the old bus topology no matter how the access point is wired.
 
 - **2.4 GHz** - longer range, better wall penetration, only three non-overlapping 20 MHz channels in most of the world (1, 6, 11). Crowded by microwaves, Bluetooth, and neighbors. Best treated as a compatibility band.
-- **5 GHz** - more channels, shorter range, less interference. Includes DFS (Distributed File System) channels that must vacate when radar is detected, which causes unexplained disconnects.
+- **5 GHz** - more channels, shorter range, less interference. Includes DFS (Dynamic Frequency Selection) channels that must vacate when radar is detected, which causes unexplained disconnects.
 - **6 GHz** (Wi-Fi 6E and later) - clean spectrum, many channels, short range. Requires newer clients.
 
 A **channel** is the frequency slice; overlapping channels interfere, which is why 2.4 GHz planning means using 1, 6, and 11 and nothing else. **Channel width** (20/40/80/160 MHz) trades throughput for spectrum and interference - wider is not always better in dense deployments.
@@ -108,7 +108,7 @@ options:
   option 15 = corp.example    domain name
 ```
 
-Renewal is not a full DORA. At T1 the client unicasts a DHCPREQUEST (DHCP Request message) to the server that gave it the lease; at T2 (Apple T2 security chip) it broadcasts, and if the lease expires it starts over with DISCOVER. A DHCPNAK (DHCP Negative Acknowledgement message) means "your address is wrong, start over". A DHCPRELEASE (DHCP Release message) gives the address back early. DHCPDECLINE (DHCP Decline message) means the client found the address already in use (via ARP or duplicate address detection).
+Renewal is not a full DORA. At T1 the client unicasts a DHCPREQUEST (DHCP Request message) to the server that gave it the lease; at T2 (rebinding timer, 87.5% of the lease) it broadcasts, and if the lease expires it starts over with DISCOVER. A DHCPNAK (DHCP Negative Acknowledgement message) means "your address is wrong, start over". A DHCPRELEASE (DHCP Release message) gives the address back early. DHCPDECLINE (DHCP Decline message) means the client found the address already in use (via ARP or duplicate address detection).
 
 **Attacks.** A **rogue DHCP server** answers faster than the real one and sets option 3 to itself, so every client routes through the attacker - a one-packet MITM with no ARP spoofing needed. **DHCP starvation** exhausts the pool with thousands of fake MACs so the real server has nothing left, which makes the rogue server the only option. **DHCP snooping** is the defense: switch ports are marked trusted (toward the real server) or untrusted (toward clients), untrusted ports cannot send server-type messages, and the switch builds a binding table of MAC, IP, port, and VLAN that dynamic ARP inspection later uses.
 
@@ -128,7 +128,7 @@ sequenceDiagram
     App->>R: query A example.com
     R->>R: check cache (miss)
     R->>Root: query A example.com
-    Root->>R: referral to .sh nameservers
+    Root->>R: referral to .com nameservers
     R->>TLD: query A example.com
     TLD->>R: referral to example.com nameservers
     R->>Auth: query A example.com
@@ -194,6 +194,3 @@ Time is not housekeeping. It is an input to authentication and to evidence:
 
 Without IPAM you cannot answer "what is `10.20.30.44`?" during an incident, you cannot tell whether a scanner's target range is production or a lab, and you accumulate overlapping ranges after every merger. The minimum viable version is a maintained spreadsheet with an owner per subnet; the mature version is a system that reconciles DHCP leases, DNS records, and switch ARP tables automatically. Attackers benefit from IPAM gaps directly: an unregistered address is an unmonitored address, and a stale DNS record pointing at a decommissioned host is a subdomain takeover waiting to happen.
 
----
-
-**Previous:** [Part 2](./03-networking-knowledge-part-2-topologies-and-devices.md) · **Next:** [Part 4](./03-networking-knowledge-part-4-vlan-nat-and-ports.md)

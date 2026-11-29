@@ -4,7 +4,7 @@
 
 Every **subtopic label** in the guide, mapped to the chapter and section where it is covered. Use this as the master progress checklist. A topic is done when you can explain it in your own words. The labs are optional practice, not a completion requirement.
 
-> This index has one checkbox per subtopic and per group heading (336 checkboxes). Labels recur across branches (for example `DNS`, `Firewall`); each is listed under the section where it is taught, not once per occurrence.
+> This index has one checkbox per subtopic (337 checkboxes). Labels recur across branches (for example `DNS`, `Firewall`); each is listed under the section where it is taught, not once per occurrence.
 
 ## [01 - Fundamental IT Skills](./01-fundamental-it-skills.md)
 
@@ -22,9 +22,7 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 
 ### Suites
 
-- [ ] [MS Office Suite](./01-fundamental-it-skills.md)
-- [ ] [Google Suite](./01-fundamental-it-skills.md)
-- [ ] [iCloud](./01-fundamental-it-skills.md)
+- [ ] [iCloud](./08-cloud-security-part-3-storage-iac-and-cloud-native.md)
 - [ ] [Understand Basics of Popular Suites](./01-fundamental-it-skills.md)
 
 ### Networking Bridge
@@ -43,7 +41,7 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 - [ ] [Linux](./02-operating-systems-and-virtualization.md)
 - [ ] [MacOS](./02-operating-systems-and-virtualization.md)
 - [ ] [Operating Systems](./02-operating-systems-and-virtualization.md)
-- [ ] [Operating System Hardening](./02-operating-systems-and-virtualization.md)
+- [ ] [Operating System Hardening](./07-defensive-security-part-1-detection-and-hardening.md)
 
 ### Installation And Configuration
 
@@ -140,8 +138,8 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 - [ ] [VLAN](./03-networking-knowledge-part-4-vlan-nat-and-ports.md)
 - [ ] [DMZ](./03-networking-knowledge-part-4-vlan-nat-and-ports.md)
 - [ ] [ARP](./03-networking-knowledge-part-4-vlan-nat-and-ports.md)
-- [ ] [DHCP](./03-networking-knowledge-part-4-vlan-nat-and-ports.md)
-- [ ] [DNS](./03-networking-knowledge-part-4-vlan-nat-and-ports.md)
+- [ ] [DHCP](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md)
+- [ ] [DNS](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md)
 - [ ] [NAT](./03-networking-knowledge-part-4-vlan-nat-and-ports.md)
 - [ ] [Understand the Terminology](./03-networking-knowledge-part-4-vlan-nat-and-ports.md)
 
@@ -246,7 +244,7 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 ### Defense In Depth
 
 - [ ] [Understand Concept of Defense in Depth](./05-security-foundations-part-1-principles-and-identity.md)
-- [ ] [Perimiter vs DMZ vs Segmentation](./05-security-foundations-part-1-principles-and-identity.md)
+- [ ] [Perimeter vs DMZ vs Segmentation](./05-security-foundations-part-1-principles-and-identity.md)
 - [ ] [Understand Concept of Isolation](./05-security-foundations-part-1-principles-and-identity.md)
 
 ### Risk And Compliance
@@ -269,7 +267,6 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 - [ ] [Kill Chain](./05-security-foundations-part-2-governance.md)
 - [ ] [ATT&CK](./05-security-foundations-part-2-governance.md)
 - [ ] [Understand Frameworks](./05-security-foundations-part-2-governance.md)
-- [ ] [Cyber Kill Chain](./05-security-foundations-part-2-governance.md)
 
 ### Standards
 
@@ -319,11 +316,15 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 ### Runbooks
 
 - [ ] [Understand Concept of Runbooks](./05-security-foundations-part-4-protocols-audience-runbooks.md)
+
+
+
+### Threat Modeling and Standards
+
 - [ ] [Threat modeling: STRIDE and LINDDUN](./05-security-foundations-part-1-principles-and-identity.md)
 - [ ] [OAuth 2.0 and OpenID Connect](./05-security-foundations-part-1-principles-and-identity.md)
 - [ ] [Third-party and vendor risk](./05-security-foundations-part-2-governance.md)
 - [ ] [Post-quantum transition](./05-security-foundations-part-3-cryptography.md)
-
 
 ## [06 - Offensive Security](./06-offensive-security.md)
 
@@ -348,13 +349,12 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 - [ ] [Known vs Unknown](./06-offensive-security-part-1-attacks-and-web.md)
 - [ ] [APT](./06-offensive-security-part-1-attacks-and-web.md)
 - [ ] [Understand Threat Classification](./06-offensive-security-part-1-attacks-and-web.md)
-- [ ] [Zero day](./06-offensive-security-part-1-attacks-and-web.md)
 
 ### Attack Types
 
 - [ ] [Phishing](./06-offensive-security-part-1-attacks-and-web.md)
 - [ ] [Whaling](./06-offensive-security-part-1-attacks-and-web.md)
-- [ ] [Vishing (listed as "Whishing" in the reference list)](./06-offensive-security-part-1-attacks-and-web.md)
+- [ ] [Vishing](./06-offensive-security-part-1-attacks-and-web.md)
 - [ ] [Smishing](./06-offensive-security-part-1-attacks-and-web.md)
 - [ ] [Spam vs Spim](./06-offensive-security-part-1-attacks-and-web.md)
 - [ ] [Impersonation](./06-offensive-security-part-1-attacks-and-web.md)
@@ -411,10 +411,14 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 - [ ] [GTFOBINS](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
 - [ ] [WADCOMS](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
 - [ ] [Using tools for Unintended Purposes](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
+
+
+
+### Application, AI and Identity Attacks
+
 - [ ] [API security](./06-offensive-security-part-1-attacks-and-web.md)
 - [ ] [AI and LLM application security](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
 - [ ] [Active Directory and Entra ID attack paths](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
-
 
 ## [07 - Defensive Security](./07-defensive-security.md)
 
@@ -442,11 +446,11 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 
 ### Logs
 
-- [ ] [Event Logs](./07-defensive-security-part-1-detection-and-hardening.md)
+- [ ] [Event Logs](./07-defensive-security-part-2-logs-siem-and-detection.md)
 - [ ] [syslogs](./07-defensive-security-part-1-detection-and-hardening.md)
 - [ ] [netflow](./07-defensive-security-part-1-detection-and-hardening.md)
 - [ ] [Packet Captures](./07-defensive-security-part-1-detection-and-hardening.md)
-- [ ] [Firewall Logs](./07-defensive-security-part-1-detection-and-hardening.md)
+- [ ] [Firewall Logs](./07-defensive-security-part-2-logs-siem-and-detection.md)
 - [ ] [Learn how to find and use these logs](./07-defensive-security-part-1-detection-and-hardening.md)
 
 ### Siem Soar
@@ -500,7 +504,7 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 
 ### Threat Intelligence And Osint
 
-- [ ] [Basics of Threat Intel, OSINT](./07-defensive-security-part-2-logs-siem-and-detection.md)
+- [ ] [Basics of Threat Intel, OSINT](./07-defensive-security-part-3-incident-response-and-intel.md)
 
 ### Threat Hunting
 
@@ -527,17 +531,28 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 ### Vulnerability Management
 
 - [ ] [Basics of Vulnerability Management](./07-defensive-security-part-4-hunting-forensics-malware.md)
-- [ ] [Email authentication: SPF, DKIM, DMARC](./07-defensive-security-part-1-detection-and-hardening.md)
-- [ ] [Detection as code and coverage](./07-defensive-security-part-2-logs-siem-and-detection.md)
-- [ ] [Linux forensic artifacts](./07-defensive-security-part-4-hunting-forensics-malware.md)
 - [ ] [Prioritizing what to patch first](./07-defensive-security-part-4-hunting-forensics-malware.md)
-- [ ] [Communicating during an incident](./07-defensive-security-part-3-incident-response-and-intel.md)
-- [ ] [Containers and Kubernetes](./08-cloud-security-part-3-storage-iac-and-cloud-native.md)
-- [ ] [Software supply chain](./08-cloud-security-part-3-storage-iac-and-cloud-native.md)
-- [ ] [Secrets: design, rotation, and leaks](./08-cloud-security-part-3-storage-iac-and-cloud-native.md)
+
+### Email Security
+
+- [ ] [Email authentication: SPF, DKIM, DMARC](./07-defensive-security-part-1-detection-and-hardening.md)
+
+### Detection Engineering
+
+- [ ] [Detection as code and coverage](./07-defensive-security-part-2-logs-siem-and-detection.md)
 - [ ] [Sysmon: endpoint telemetry](./07-defensive-security-part-2-logs-siem-and-detection.md)
 - [ ] [YARA rules](./07-defensive-security-part-4-hunting-forensics-malware.md)
 
+### Forensics and Incident Response
+
+- [ ] [Linux forensic artifacts](./07-defensive-security-part-4-hunting-forensics-malware.md)
+- [ ] [Communicating during an incident](./07-defensive-security-part-3-incident-response-and-intel.md)
+
+### Cloud-Native Security
+
+- [ ] [Containers and Kubernetes](./08-cloud-security-part-3-storage-iac-and-cloud-native.md)
+- [ ] [Software supply chain](./08-cloud-security-part-3-storage-iac-and-cloud-native.md)
+- [ ] [Secrets: design, rotation, and leaks](./08-cloud-security-part-3-storage-iac-and-cloud-native.md)
 
 ## [08 - Cloud Security](./08-cloud-security.md)
 
@@ -586,7 +601,7 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 ### Concept Of Cloud Security
 
 - [ ] [Understand the Concept of Security in the Cloud](./08-cloud-security-part-3-storage-iac-and-cloud-native.md)
-- [ ] [Understand the differences between cloud and on-premises](./08-cloud-security-part-3-storage-iac-and-cloud-native.md)
+- [ ] [Understand the differences between cloud and on-premises](./08-cloud-security.md)
 - [ ] [Cloud Skills and Knowledge](./08-cloud-security-part-3-storage-iac-and-cloud-native.md)
 - [ ] [Attack and incident scenarios: AWS, Azure, GCP](./08-cloud-security-part-3-storage-iac-and-cloud-native.md)
 
@@ -618,7 +633,7 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 - [ ] [Power Shell](./09-programming-for-security-part-2-powershell-js-go-c.md)
 
 
-### Appendix B
+## Appendix B
 
 - [ ] [Mobile and IoT pointers](./appendix-b-toolkit.md)
 - [ ] [Secure SDLC, SAST, DAST, dependency security](./09-programming-for-security-part-3-secure-coding-habits.md)

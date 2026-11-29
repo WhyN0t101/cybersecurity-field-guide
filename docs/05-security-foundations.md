@@ -126,6 +126,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 
 ---
 
----
-
-**Previous:** [04 Certifications & Practice](./04-certifications-and-deliberate-practice.md) · **Next:** [06 - Offensive Security](./06-offensive-security.md)

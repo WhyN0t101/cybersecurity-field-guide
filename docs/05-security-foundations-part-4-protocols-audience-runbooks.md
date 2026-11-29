@@ -73,7 +73,7 @@ Same finding, three units: money and reputation, file and line number, obligatio
 
 ## 15. Runbooks and standard procedures
 
-Runbooks and playbooks are defined, with an example, in [07 part 3, section 14](./07-defensive-security-part-4-hunting-forensics-malware.md). This section covers how they fit governance: owners, review dates, and links from alerts.
+Runbooks and playbooks are defined, with an example, in [07 part 4, section 14](./07-defensive-security-part-4-hunting-forensics-malware.md). This section covers how they fit governance: owners, review dates, and links from alerts.
 
 
 ```text
