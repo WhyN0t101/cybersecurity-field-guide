@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="t d">
+  <title id="t">Cyber Security Expert - Field Guide</title>
+  <desc id="d">Banner: a network of linked nodes behind the title of the field guide.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#14213d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="url(#bg)"/>
+
+  <!-- network motif -->
+  <g stroke="#22d3ee" stroke-opacity="0.35" stroke-width="2" fill="none">
+    <path d="M760 60 L880 120 L1010 70 L1120 150 L1040 250 L900 230 L880 120"/>
+    <path d="M880 120 L900 230 M1010 70 L1040 250 M760 60 L700 170 L900 230"/>
+    <path d="M700 170 L620 250 L760 60"/>
+  </g>
+  <g fill="#0b1220" stroke="url(#accent)" stroke-width="3">
+    <circle cx="760" cy="60" r="9"/>
+    <circle cx="880" cy="120" r="11"/>
+    <circle cx="1010" cy="70" r="9"/>
+    <circle cx="1120" cy="150" r="8"/>
+    <circle cx="1040" cy="250" r="10"/>
+    <circle cx="900" cy="230" r="8"/>
+    <circle cx="700" cy="170" r="9"/>
+    <circle cx="620" cy="250" r="8"/>
+  </g>
+
+  <!-- shield mark -->
+  <g transform="translate(72,70)">
+    <path d="M60 0 L120 22 L120 80 C120 128 92 160 60 176 C28 160 0 128 0 80 L0 22 Z" fill="none" stroke="url(#accent)" stroke-width="5"/>
+    <path d="M32 92 L52 112 L92 66" fill="none" stroke="#22d3ee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <text x="270" y="130" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="58" font-weight="700" fill="#f8fafc">Cyber Security</text>
+  <text x="270" y="190" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="58" font-weight="700" fill="url(#accent)">Field Guide</text>
+  <text x="272" y="236" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#94a3b8">How the systems work, how they break, and how to defend them</text>
+  <rect x="272" y="256" width="260" height="4" rx="2" fill="url(#accent)"/>
+</svg>
