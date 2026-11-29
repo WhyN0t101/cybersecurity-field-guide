@@ -176,4 +176,12 @@ Obfuscation (minified JavaScript, packed binaries, base64 strings) hides code bu
 
 ---
 
+## Post-quantum transition
+
+A large quantum computer running Shor's algorithm would break RSA and elliptic-curve key exchange and signatures. Symmetric ciphers and hashes are weakened by Grover's algorithm but remain usable with larger keys (AES-256, SHA-256 or better). NIST published its first post-quantum standards in August 2024: FIPS 203 (ML-KEM, key encapsulation), FIPS 204 (ML-DSA, signatures), and FIPS 205 (SLH-DSA, hash-based signatures).
+
+The near-term risk is "harvest now, decrypt later": traffic recorded today with long-lived secrets can be decrypted once a capable machine exists. Actions: inventory where long-lived confidentiality matters, prefer hybrid key exchange (a classical curve plus ML-KEM) where your TLS stack supports it, and track vendor support. Whether a cryptographically relevant quantum computer exists is an empirical question that changes over time; check current expert estimates rather than relying on this guide's date.
+
+---
+
 **Previous:** [05 Security Foundations](./05-security-foundations.md) · **Next:** [06 - Offensive Security](./06-offensive-security.md)

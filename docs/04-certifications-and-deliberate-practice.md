@@ -77,7 +77,7 @@ Four certifications across three bodies is a standing commitment of several hund
 | CompTIA A+ | CompTIA | Hardware, OS, troubleshooting, basic networks | You are new to IT and want help-desk / lab fundamentals |
 | CompTIA Network+ | CompTIA | Vendor-neutral networking | After [03](./03-networking-knowledge.md) |
 | CompTIA Linux+ | CompTIA | Linux administration | After [02](./02-operating-systems-and-virtualization.md) |
-| CompTIA Security+ | CompTIA | Broad security fundamentals, compliance, threats. SY0-701 is the exam in wide use; a successor (SY0-801) was announced for late 2026. Check CompTIA's exam page for the version you are booking | After [05](./05-security-foundations.md) |
+| CompTIA Security+ | CompTIA | Broad security fundamentals, compliance, threats. SY0-701 is the exam in wide use; a successor (SY0-801) was scheduled to launch November 17, 2026, so check CompTIA's exam page for the version you are booking | After [05](./05-security-foundations.md) |
 | CCNA | Cisco | Routing, switching, IOS, subnetting | You want network/admin roles or deeper networking |
 
 | Cert | What the exam covers | Who it is for | Realistic study time | Expires |
@@ -126,7 +126,7 @@ flowchart TD
 
 1. Skip A+ and Network+. Learn only the networking you need - HTTP, TLS, DNS, proxies - from chapter 03.
 2. Security+ is optional: useful for enterprise HR filters, nearly useless for the work.
-3. Go straight at application security: PortSwigger Web Security Academy, the OWASP Top 10 in [06](./06-offensive-security.md#web-based-attacks-and-owasp10), secure code review in [09](./09-programming-for-security-part-3-secure-coding-habits.md#secure-coding-habits).
+3. Go straight at application security: PortSwigger Web Security Academy, the OWASP Top 10 in [06](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10), secure code review in [09](./09-programming-for-security-part-3-secure-coding-habits.md#secure-coding-habits).
 4. Add GWAPT later as a credibility marker, and build evidence developers respect: a threat model for a real service, a fixed vulnerability with a regression test, a SAST rule that caught something.
 
 ---
@@ -273,7 +273,7 @@ What information did I gather? Ports, files, pages, headers, strings.
 
 ### 2. Vulnerability
 What was wrong, and why did it work? Tie it to a concept:
-[SQLi](./06-offensive-security.md#web-based-attacks-and-owasp10),
+[SQLi](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10),
 [broken auth](./05-security-foundations.md#authentication-vs-authorization), etc.
 
 ### 3. Exploitation

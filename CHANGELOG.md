@@ -12,6 +12,36 @@ All notable changes to the guide. Dates are when the change was made.
 - Appendix C (glossary) checked for accuracy but not every term.
 - Chapters 10 and 11 read once; rubric wording and tool names not all verified.
 
+## 2026-11-29 (second round)
+
+### Added
+
+- `05`: threat modeling (STRIDE, LINDDUN); OAuth 2.0 and OIDC token theft; third-party and vendor risk; post-quantum transition (part 2).
+- `06`: API security; AI and LLM application security (new section 12, OWASP LLM Top 10 2025).
+- `07`: email authentication (SPF, DKIM, DMARC); communicating during an incident; prioritizing vulnerabilities (CVSS, EPSS, KEV, SSVC); detection as code and coverage; Linux forensic artifacts.
+- `08`: containers and Kubernetes; software supply chain (SBOM, SLSA, signing); secrets lifecycle.
+- `09`: secret scanning pointer.
+- `03`: industrial networks (Purdue model, Modbus).
+- `appendix B`: mobile and IoT pointers.
+
+### Split
+
+- `06` offensive security into two parts; `08` cloud security into two parts.
+
+### Fixed
+
+- Malware group in topic index now points at the correct sections; "Whishing" aligned to "Vishing".
+- dd imaging: removed `conv=noerror,sync` advice (pads bad sectors); use ddrescue with a log.
+- iptables example: allow rules now precede the DROP policy (SSH lockout).
+- Windows client servicing: 24 months (Home/Pro), 36 months (Enterprise/Education).
+- NIST SP 800-61 Rev. 3 noted alongside Rev. 2.
+- Lab VM sizing aligned with Appendix A.
+
+### Open items
+
+- 05 main (8.7k words), 07 part 1 (8.3k), 08 part 1 (5.1k), and 03 parts 1-2 (5.3k, 5.0k) are above the 4,000-word split guideline.
+- Verified by search: OWASP LLM Top 10 2025 names, SLSA v1.0 build levels, FIPS 203/204/205. Verified from memory only: SEC and regulator timelines (deliberately left vague), Volatility plugin names, kubectl flags.
+
 ## 2026-11-29
 
 ### Added

@@ -109,7 +109,7 @@ Design rule: **deny by default at the API**, then add the specific allow.
 
 ### IDOR/BOLA and broken function-level authorization
 
-IDOR and BOLA (one flaw, two names) are worked through in [06](./06-offensive-security.md#web-based-attacks-and-owasp10): the handler checks authentication but not ownership, and the fix is an ownership predicate on the object query.
+IDOR and BOLA (one flaw, two names) are worked through in [06](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10): the handler checks authentication but not ownership, and the fix is an ownership predicate on the object query.
 
 **Broken function-level authorization** is the same mistake one level up: the admin UI hides `POST /api/admin/users/42/role`, so nobody notices the route accepts a normal user's token. Test every privileged endpoint with a low-privilege token in CI, and make route groups deny-by-default.
 
@@ -117,7 +117,7 @@ IDOR and BOLA (one flaw, two names) are worked through in [06](./06-offensive-se
 
 Common failure patterns:
 
-- Broken authentication: weak passwords, session fixation, credential stuffing ([06](./06-offensive-security.md#web-based-attacks-and-owasp10)).
+- Broken authentication: weak passwords, session fixation, credential stuffing ([06](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10)).
 - Broken authorization: IDOR/BOLA, missing function-level checks, mass assignment.
 - Confusing identity with access: a valid user is not automatically an authorized one.
 
@@ -132,6 +132,20 @@ Common failure patterns:
 **RADIUS** is AAA for network access: 802.1X Wi-Fi, VPN, switch ports. It usually forwards the check to LDAP or Active Directory and returns attributes such as VLAN assignment. The shared secret between device and server is itself a credential.
 
 **SSO** puts one **identity provider** in front of many applications using SAML or OIDC. One place to enforce MFA, one place to revoke, one login to monitor. It also becomes the highest-value target, and a stolen session cookie after login bypasses the whole chain.
+
+---
+
+### OAuth 2.0 and OpenID Connect: delegated access and token theft
+
+OAuth 2.0 lets an application act on a user's data without the user's password. The user approves **scopes** at the authorization server, the application receives an **authorization code**, and exchanges it for a short-lived **access token** and often a long-lived **refresh token**. OpenID Connect adds an **ID token** that states who the user is. OAuth alone answers "what may this app do?"; OIDC adds "who is this?".
+
+Weak points:
+- **Bearer tokens** work for whoever holds them. Nothing proves the presenter is the original client.
+- **Refresh tokens** survive password resets unless revoked, so a stolen one is durable access.
+- **Redirect URI** mismatches let an attacker receive the authorization code.
+- **Consent phishing** tricks a user into granting broad scopes to a malicious app (see [01, section 4](./01-fundamental-it-skills.md#4-productivity-suites)).
+
+Controls: PKCE for every client, exact redirect URI matching, short access-token lifetimes, refresh-token rotation, sender-constrained tokens (DPoP or mTLS) where supported, restricted consent, and revocation at offboarding. Monitor token issuance for new grants to unknown applications.
 
 ---
 
@@ -310,18 +324,38 @@ Isolation separates things so compromise stays contained: VLANs, VMs, containers
 **Fail-safe defaults** means that when a control fails, is misconfigured, or is missing, the outcome is deny. A default-allow firewall with a blocklist fails open the moment a rule is missed; default-deny fails closed.
 
 ```bash
-# Run from the console or with an existing ACCEPT rule for your SSH session first:
-# setting the policy to DROP over SSH without that rule disconnects you immediately.
-iptables -P INPUT DROP
-iptables -P FORWARD DROP
+# Add the allow rules first, then set the default policy.
+# Setting DROP before the SSH rule disconnects you when run over SSH.
 iptables -A INPUT -i lo -j ACCEPT
 iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+iptables -A INPUT -p tcp --dport 22 -j ACCEPT    # keep your admin session open
 iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+iptables -P INPUT DROP
+iptables -P FORWARD DROP
 ```
 
-The first two lines set the policy to drop; nothing is reachable until a rule allows it. Loopback keeps local services working. The `ESTABLISHED,RELATED` rule lets return traffic for outbound connections back in - without it the host can send but never receive. The last rule opens one port. Order matters: the first match wins.
+The allow rules come first, and the last two lines set the default policy to drop, so nothing new is reachable except what a rule allows. Loopback keeps local services working. The `ESTABLISHED,RELATED` rule lets return traffic for outbound connections back in - without it the host can send but never receive. The last rule opens one port. Order matters: the first match wins.
 
 Cloud security groups are default-deny already, so the failure moves up a level: a rule allowing `0.0.0.0/0` on port 22 because someone was in a hurry. Deny-by-default is a property of the whole configuration, not the default setting.
+
+---
+
+### Threat modeling with STRIDE and LINDDUN
+
+Threat modeling asks what can go wrong before the system is built or changed. Draw the data-flow diagram: processes, data stores, data flows, and **trust boundaries** (points where data moves from less trusted to more trusted). Then ask each threat category about each element.
+
+| STRIDE | Violates | Example on a login flow |
+| --- | --- | --- |
+| Spoofing | Authentication | Stolen password used by someone else |
+| Tampering | Integrity | Session cookie edited to change the user ID |
+| Repudiation | Non-repudiation | User denies an action; no reliable log |
+| Information disclosure | Confidentiality | Password hashes readable from the database |
+| Denial of service | Availability | Login endpoint flooded, locking out users |
+| Elevation of privilege | Authorization | Normal user reaches an admin route |
+
+**LINDDUN** covers privacy threats when personal data flows matter: Linking, Identifying, Non-repudiation, Detecting, Data disclosure, Unawareness, Non-compliance. Use it alongside STRIDE when you handle personal data.
+
+Practice: one diagram per trust boundary, a table of threats with a mitigation and an owner for each, and a review whenever the design changes. The output is a backlog of controls, not a document to file.
 
 ---
 
@@ -400,6 +434,12 @@ Each row is an argument: likelihood and impact justify the control, and the resi
 A real register also carries an ID, date raised, treatment decision, review date, and evidence link. It is used, not filed: weekly operations review, quarterly board summary, auditor sampling, backlog prioritization. A risk with no owner has no treatment.
 
 **Auditors** independently check whether controls exist and operate effectively. They sample evidence: policies, logs, tickets, configs, training records. They test the *claim*, not the technology - an access review with 40 names and no reviewer signature is a finding even if the access is fine. Compliance is not security: you can be compliant and breached, or secure and non-compliant. Never fabricate evidence; the finding is cheaper than the fraud.
+
+---
+
+### Third-party and vendor risk
+
+Your risk includes what your suppliers hold and run for you. Inventory every vendor that touches data or identity, then classify each by the data and access it has. Ask for evidence and check its dates and scope: a SOC 2 Type II report covers the scope and period it names, not how you configured the product. Put these in the contract: breach-notification window, right to audit, subprocessor list, and data return or deletion at exit. Re-assess when the vendor changes its product or its own subprocessors.
 
 ---
 
@@ -675,9 +715,8 @@ Same finding, three units: money and reputation, file and line number, obligatio
 
 ## 15. Runbooks and standard procedures
 
-A **runbook** is a repeatable recipe for a known task: numbered steps, exact commands, expected output, rollback, escalation contact. It assumes the situation is understood.
+Runbooks and playbooks are defined, with an example, in [07 part 3, section 14](./07-defensive-security-part-3-hunting-forensics-malware.md#runbooks-and-playbooks). This section covers how they fit governance: owners, review dates, and links from alerts.
 
-A **playbook** is decision support for a scenario with branches: who does what, in what order, with criteria for escalating or communicating. It assumes the situation is ambiguous.
 
 ```text
 Runbook: renew an expiring TLS certificate
