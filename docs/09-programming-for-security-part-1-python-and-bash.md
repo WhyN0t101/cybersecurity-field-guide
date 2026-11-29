@@ -390,7 +390,7 @@ grep -F "Failed password" /var/log/auth.log \
 sed -E 's/(password|token|secret)=[^ ]+/\1=REDACTED/g' app.conf > app.conf.redacted
 ```
 
-The `g` flag matters: without it only the first match per line is replaced. Note that GNU `sed -i` and BSD/macOS `sed -i ''` take different arguments.
+The `g` flag matters: without it only the first match per line is replaced. Note that GNU (GNU's Not Unix) `sed -i` and BSD/macOS `sed -i ''` take different arguments.
 
 **awk** - failed logins per hour, which is how you spot a brute-force burst:
 

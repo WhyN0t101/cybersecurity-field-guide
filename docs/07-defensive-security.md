@@ -121,8 +121,8 @@ Scan your lab subnet with OpenVAS/Nessus. Take the top 10 findings and rank them
 - [ ] Understand Basics of Forensics
 - [ ] Basics of Threat Intel, OSINT
 - [ ] Basics of Vulnerability Management
-- [ ] Operating System Hardening (see [02](./02-operating-systems-and-virtualization.md#permissions))
-- [ ] Learn how Malware works and Types (see [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md#malware))
+- [ ] Operating System Hardening (see [02](./02-operating-systems-and-virtualization.md))
+- [ ] Learn how Malware works and Types (see [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md))
 
 ## References
 
@@ -130,7 +130,7 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 
 - [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
 - [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
-- [FIRST EPSS](https://www.first.org/epss)
+- [FIRST (Forum of Incident Response and Security Teams) EPSS](https://www.first.org/epss)
 - [FIRST CVSS](https://www.first.org/cvss/)
 - [Sigma rules](https://github.com/SigmaHQ/sigma)
 - [Sysmon (Microsoft Learn)](https://learn.microsoft.com/sysinternals/downloads/sysmon)
@@ -138,7 +138,7 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [RFC 7208, SPF](https://www.rfc-editor.org/rfc/rfc7208)
 - [RFC 6376, DKIM](https://www.rfc-editor.org/rfc/rfc6376)
 - [RFC 7489, DMARC](https://www.rfc-editor.org/rfc/rfc7489)
-- [MITRE ATT&CK](https://attack.mitre.org)
+- [MITRE (MITRE Corporation) ATT&CK](https://attack.mitre.org)
 
 ---
 

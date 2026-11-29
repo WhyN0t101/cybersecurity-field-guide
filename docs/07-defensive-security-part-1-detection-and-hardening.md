@@ -111,9 +111,9 @@ The value is in the alert, not the trap: a login attempt against a service accou
 
 | Area | Controls | Attack it prevents |
 | --- | --- | --- |
-| Network | MAC-based / NAC-based access control, port blocking, ACLs, sinkholes, DMZ, segmentation ([05](./05-security-foundations-part-1-principles-and-identity.md#defense-in-depth)) | Rogue devices, lateral movement, scanning, C2 callback |
-| Identity | Group Policy, least privilege, remove local admin, MFA ([05](./05-security-foundations-part-1-principles-and-identity.md#mfa)) | Credential theft, privilege escalation, persistence |
-| Patch | Patch management, vulnerability scanning ([below](./07-defensive-security-part-4-hunting-forensics-malware.md#vulnerability-management)) | Exploitation of known vulnerabilities |
+| Network | MAC-based / NAC-based access control, port blocking, ACLs, sinkholes, DMZ, segmentation ([05](./05-security-foundations-part-1-principles-and-identity.md)) | Rogue devices, lateral movement, scanning, C2 callback |
+| Identity | Group Policy, least privilege, remove local admin, MFA ([05](./05-security-foundations-part-1-principles-and-identity.md)) | Credential theft, privilege escalation, persistence |
+| Patch | Patch management, vulnerability scanning ([below](./07-defensive-security-part-4-hunting-forensics-malware.md)) | Exploitation of known vulnerabilities |
 | Endpoint | Endpoint security, EDR, DLP, firewall, application control | Malware execution, data theft, unapproved software |
 | Wireless | WPA3, disable WPS, 802.1X/EAP, EAP vs PEAP, management frame protection | Rogue APs, handshake capture, credential theft |
 
@@ -125,7 +125,7 @@ These two get confused because both are about "who can plug in".
 
 **MAC-based access control** decides based on the device's MAC address. On a switch you configure port security; on a wireless controller you keep an allowlist of MACs. It prevents the casual case: a random laptop plugged into a wall jack in a conference room gets no network. It does not prevent a determined attacker, because a MAC address is trivially spoofed (`macchanger -m` on Linux, or a registry edit on Windows) and is broadcast in the clear on wireless. Treat MAC filtering as a speed bump and a way to keep honest people honest, not as a security boundary.
 
-**NAC (Network Access Control)** decides based on *identity and posture*, usually via **802.1X**. The device runs a **supplicant** that authenticates to the switch or access point (the **authenticator**), which relays the credential to a **RADIUS server** (the authentication server). Until authentication succeeds, the port is in a quarantine VLAN with access to nothing but the remediation server.
+**NAC (Network Access Control)** decides based on *identity and posture*, usually via **802.1X**. The device runs a **supplicant** that authenticates to the switch or access point (the **authenticator**), which relays the credential to a **RADIUS (Remote Authentication Dial-In User Service) server** (the authentication server). Until authentication succeeds, the port is in a quarantine VLAN with access to nothing but the remediation server.
 
 The practical difference: with MAC-based control, a stolen laptop with a cloned MAC is inside. With 802.1X, the attacker needs the user's credential or certificate, and the RADIUS server can also check that the device is patched, running EDR, and domain-joined before granting the production VLAN. That posture check is the real value - it turns "is this device allowed?" into "is this device healthy?".
 
@@ -133,11 +133,11 @@ The practical difference: with MAC-based control, a stolen laptop with a cloned 
 
 **Port security** on a switch limits how many MAC addresses may appear on a port and what happens on violation: `protect` (silently drop), `restrict` (drop and log), or `shutdown` (err-disable the port). It stops MAC flooding attacks, where an attacker fills the switch's CAM table so it fails open and behaves like a hub, and it stops a user from daisy-chaining an unauthorized switch. The usual setting is one or two MACs per access port with `restrict`, because `shutdown` on a user port means a support ticket every time someone docks a laptop.
 
-**Sinkholes** are the opposite of blocking. A DNS sinkhole answers queries for known-malicious domains with an internal address you control, usually a logging server. The malware thinks it resolved its C2 domain and connects to you instead, which gives you an alert and a record of which hosts are infected - far more useful than a silent NXDOMAIN. A **BGP sinkhole** does the same at internet scale for IP ranges. The gotcha: a sinkholed host is still infected, and if you sinkhole a domain that a legitimate business process depends on, you break it.
+**Sinkholes** are the opposite of blocking. A DNS sinkhole answers queries for known-malicious domains with an internal address you control, usually a logging server. The malware thinks it resolved its C2 domain and connects to you instead, which gives you an alert and a record of which hosts are infected - far more useful than a silent NXDOMAIN. A **BGP (Border Gateway Protocol) sinkhole** does the same at internet scale for IP ranges. The gotcha: a sinkholed host is still infected, and if you sinkhole a domain that a legitimate business process depends on, you break it.
 
 **Group Policy Objects (GPOs)** are the mechanism Windows domains use to push configuration to every machine and user. From a hardening perspective a GPO is how you make a setting true everywhere at once, and how you prove it. Typical security GPOs:
 
-- Disable SMBv1, LLMNR, and NBT-NS (kills the name-resolution poisoning that enables relay attacks).
+- Disable SMBv1, LLMNR (Link-Local Multicast Name Resolution), and NBT-NS (kills the name-resolution poisoning that enables relay attacks).
 - Remove local administrator rights from standard users; use **LAPS** so each machine has a unique local admin password instead of one shared password.
 - Enforce Windows Defender Firewall on all profiles, with inbound deny by default.
 - Set audit policy so 4624, 4625, 4688, and 4720 actually get logged (a huge amount of "we have no logs" is really "auditing was off").
@@ -165,9 +165,9 @@ The cadence matters as much as the patch. A vulnerability that is exploited with
 
 Wireless security is a sequence of broken designs and the fixes for them, and the failures are instructive.
 
-**WEP** used RC4 with a 24-bit initialization vector (IV) and a CRC32 integrity check. Three problems killed it. The IV space is tiny, so IVs repeat on a busy network within hours. The RC4 key schedule leaks information about the key when related IVs are used (the FMS attack), so collecting enough unique IVs lets you recover the key statistically. And the integrity check is a CRC, which is linear - an attacker can modify ciphertext and recompute a valid CRC without the key. WEP is broken in minutes with consumer tools; there is no configuration that makes it safe.
+**WEP** used RC4 with a 24-bit initialization vector (IV) and a CRC32 (32-bit Cyclic Redundancy Check) integrity check. Three problems killed it. The IV space is tiny, so IVs repeat on a busy network within hours. The RC4 key schedule leaks information about the key when related IVs are used (the FMS attack), so collecting enough unique IVs lets you recover the key statistically. And the integrity check is a CRC (Cyclic Redundancy Check), which is linear - an attacker can modify ciphertext and recompute a valid CRC without the key. WEP is broken in minutes with consumer tools; there is no configuration that makes it safe.
 
-**WPA** was an interim fix that kept RC4 but added **TKIP**, which changes the key per packet and adds a stronger integrity check (MIC). It bought time and it is now deprecated; TKIP has its own weaknesses.
+**WPA** was an interim fix that kept RC4 but added **TKIP (Temporal Key Integrity Protocol)**, which changes the key per packet and adds a stronger integrity check (MIC). It bought time and it is now deprecated; TKIP has its own weaknesses.
 
 **WPA2** replaced RC4 with **AES-CCMP** and introduced the **4-way handshake**. Understanding this handshake explains most wireless attacks:
 
@@ -184,7 +184,7 @@ That design is sound, but it means an attacker who captures the handshake can ta
 
 **WPA3** replaces the pre-shared key handshake with **SAE** (Simultaneous Authentication of Equals, the "Dragonfly" handshake). SAE is a password-authenticated key exchange: each guess requires an active exchange with the AP, so offline dictionary attacks against a captured handshake no longer work, and the session gets **forward secrecy** - a later passphrase compromise does not decrypt past traffic. WPA3 also mandates **management frame protection**, which brings us to the next point.
 
-**Management frame protection (802.11w, MFP)** authenticates the control frames that manage a connection: deauthentication, disassociation, and action frames. Without it, anyone with a wireless card can send a spoofed deauth and knock every client off the network, which is the setup step for an **evil twin** attack - a rogue AP with the same SSID that clients then join. With MFP, forged deauths are rejected. This is why "why did everyone's Wi-Fi drop?" is a security question, not just an IT one.
+**Management frame protection (802.11w, MFP)** authenticates the control frames that manage a connection: deauthentication, disassociation, and action frames. Without it, anyone with a wireless card can send a spoofed deauth and knock every client off the network, which is the setup step for an **evil twin** attack - a rogue AP with the same SSID (Service Set Identifier) that clients then join. With MFP, forged deauths are rejected. This is why "why did everyone's Wi-Fi drop?" is a security question, not just an IT one.
 
 **WPS** (Wi-Fi Protected Setup) was designed to let users join a network with an 8-digit PIN instead of a passphrase. The PIN is validated in two halves, so an attacker needs roughly 11,000 guesses rather than 100 million, and many implementations do not rate-limit properly. **Pixie Dust** attacks go further and recover the PIN offline from a single exchange on vulnerable chipsets. WPS bypasses the entire passphrase strength argument, so the correct setting is off.
 
@@ -210,7 +210,7 @@ A network firewall protects the edges. A **host firewall** protects each machine
 | EDR | Endpoint Detection & Response: telemetry, behavior detection, isolation, rollback | Records process/file/network events, detects patterns, allows remote response |
 | DLP | Data Loss Prevention: block sensitive data leaving the org | Classifies content and enforces policy on movement |
 | Firewall / Next-gen firewall | Stateful filtering + app awareness, IPS, threat intel | Tracks connections and inspects application identity |
-| HIPS / NIDS / NIPS | Host/network prevention and detection (see [section 1](#ids-ips)) | - |
+| HIPS / NIDS / NIPS | Host/network prevention and detection (see section 1) | - |
 | Host-based firewall | Local firewall on the endpoint (iptables, Windows Defender Firewall) | Per-host allow/deny on inbound and outbound |
 | Sandboxing | Run suspicious files in an isolated environment | Detonation with no risk to production |
 | Jump server | Hardened single entry point to a restricted network | Centralized, recorded admin access |

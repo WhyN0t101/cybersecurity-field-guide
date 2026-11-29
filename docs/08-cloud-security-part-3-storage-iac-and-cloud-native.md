@@ -1,6 +1,6 @@
 # 08 Cloud Security - Part 3 of 3: Storage, IaC and cloud-native
 
-[08 Cloud Security hub](./08-cloud-security.md) · **Part 3 of 3: Storage, IaC and cloud-native** · [Chapter labs and checklist](./08-cloud-security.md#hands-on-labs)
+[08 Cloud Security hub](./08-cloud-security.md) · **Part 3 of 3: Storage, IaC and cloud-native** · [Chapter labs and checklist](./08-cloud-security.md)
 
 > Covers sections 6-8: storage, infrastructure as code, security in the cloud, containers, supply chain, secrets, scenarios.
 
@@ -69,7 +69,7 @@ That separation exists because the failure mode is common and silent. One policy
 2. Encrypt at rest and in transit.
 3. Log access.
 4. Auditing: who can change the policy itself?
-5. Versioning and deletion protection for ransomware resilience ([05](./05-security-foundations-part-2-governance.md#backups-and-resiliency)).
+5. Versioning and deletion protection for ransomware resilience ([05](./05-security-foundations-part-2-governance.md)).
 
 Item 4 is the one people skip. If an attacker can call `PutBucketPolicy`, they can undo every other control here, including logging. The identity that can change storage policy should be small, monitored, and separate from the identity that uses the data.
 
@@ -113,7 +113,7 @@ Detect it by running a plan on a schedule and alerting on a non-empty diff, or b
 
 **Modules** package reusable infrastructure. They enforce consistency and they are a supply chain: a module can create IAM roles, open network paths, and change defaults. Pin versions to a tag or commit, prefer verified or internally maintained modules, and read the IAM and network resources a module creates before adopting it, because its defaults become yours.
 
-**Policy as code** turns rules into executable checks: OPA/Conftest, Sentinel, Checkov, trivy config, and the providers' own engines (AWS Config rules, Azure Policy, GCP organization policies). Checks run in the pipeline and fail the build, or run continuously against deployed resources.
+**Policy as code** turns rules into executable checks: OPA/Conftest, Sentinel, Checkov, trivy config, and the providers' own engines (AWS Config rules, Azure Policy, GCP (Google Cloud Platform) organization policies). Checks run in the pipeline and fail the build, or run continuously against deployed resources.
 
 What do `checkov` and `trivy config` actually check? They parse the configuration and match it against a library of known-insecure patterns without deploying anything: an S3 bucket with no public access block, a security group allowing `0.0.0.0/0` on port 22, an IAM policy with `Action: "*"` on `Resource: "*"`, an unencrypted volume, a database with no backup retention, a load balancer without access logs. They are fast, deterministic, and useful as a floor.
 
@@ -219,7 +219,7 @@ Retention is a cost decision with a security consequence. Hot storage is expensi
 
 ### Incident response in the cloud
 
-Cloud IR keeps the phases from [07](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-process) - identify, contain, eradicate, recover, learn - but the mechanics differ in three ways.
+Cloud IR keeps the phases from [07](./07-defensive-security-part-3-incident-response-and-intel.md) - identify, contain, eradicate, recover, learn - but the mechanics differ in three ways.
 
 **You cannot image a serverless function.** There is no disk and no stable host. Evidence comes from API logs, the deployment version that ran, traces, and the platform's records. For a virtual machine you can snapshot the volume, and that snapshot is a real forensic artifact.
 
@@ -233,7 +233,7 @@ A workable order: confirm the identity involved, preserve logs and snapshots, co
 
 ## Containers and Kubernetes
 
-A container shares the host kernel (see [02](./02-operating-systems-and-virtualization.md#containers-are-not-small-vms)), so the container boundary is a configuration boundary. Kubernetes adds an API server, RBAC, service accounts, and a scheduler. The cluster is only as safe as its API server and its nodes.
+A container shares the host kernel (see [02](./02-operating-systems-and-virtualization.md)), so the container boundary is a configuration boundary. Kubernetes adds an API server, RBAC, service accounts, and a scheduler. The cluster is only as safe as its API server and its nodes.
 
 Common failures:
 - **Privileged containers and `hostPath` mounts.** Host filesystem access is node compromise.
@@ -251,8 +251,8 @@ Controls: the Pod Security Standards `restricted` profile, `runAsNonRoot`, read-
 
 Your software is assembled from code you did not write: dependencies, build tools, CI runners, and base images. Attacks land at each link: **dependency confusion** (a public package with the name of your private one), typosquatted packages, maintainer account takeover, and a tampered build system (the 2020 SolarWinds incident is the standard example).
 
-- **SBOM** (CycloneDX or SPDX): a machine-readable component inventory. It answers "are we affected by this library?" in minutes. It does not prove the components are safe or unmodified.
-- **Provenance:** a signed statement of how an artifact was built (builder, source revision, inputs). SLSA v1.0 build levels: Level 1, provenance exists (it may be unsigned); Level 2, a hosted build platform generates and signs it; Level 3, a hardened platform isolates each build from the others and from tampering. Level 0 means no guarantee.
+- **SBOM (Software Bill of Materials)** (CycloneDX or SPDX (Software Package Data Exchange)): a machine-readable component inventory. It answers "are we affected by this library?" in minutes. It does not prove the components are safe or unmodified.
+- **Provenance:** a signed statement of how an artifact was built (builder, source revision, inputs). SLSA (Supply-chain Levels for Software Artifacts) v1.0 build levels: Level 1, provenance exists (it may be unsigned); Level 2, a hosted build platform generates and signs it; Level 3, a hardened platform isolates each build from the others and from tampering. Level 0 means no guarantee.
 - **Signing and verification:** sign artifacts (Sigstore's cosign supports keyless signing bound to an OIDC identity) and verify both the signature and the expected identity before deployment.
 - **Pinning:** lock dependency versions with hashes, and allowlist internal package names in your registry so public packages cannot shadow them.
 
@@ -302,4 +302,4 @@ Detect: Cloud Audit Logs Admin Activity events for `SetIamPolicy` on the project
 
 ---
 
-**Previous:** [Part 2](./08-cloud-security-part-2-serverless-and-deployment.md) · **Next:** [Chapter labs and checklist](./08-cloud-security.md#hands-on-labs)
+**Previous:** [Part 2](./08-cloud-security-part-2-serverless-and-deployment.md) · **Next:** [Chapter labs and checklist](./08-cloud-security.md)

@@ -79,7 +79,7 @@ Solve on paper first, then verify with `ipcalc` or [subnet calculators](https://
 1. From Kali: `arp -a`, note gateway MAC.
 2. On a separate lab VM, run `sudo arpspoof -i eth0 -t <target> <gateway>` (if available) or use Ettercap in a controlled host-only network.
 3. From the target, ping the gateway and look at the ARP table change.
-4. Restore normal ARP, document what you saw, and link it to [ARP spoofing](./06-offensive-security-part-1-attacks-and-web.md#common-attacks).
+4. Restore normal ARP, document what you saw, and link it to [ARP spoofing](./06-offensive-security-part-1-attacks-and-web.md).
 
 > Only on your host-only lab network. Never on a shared/network you do not own.
 
@@ -129,7 +129,7 @@ Solve on paper first, then verify with `ipcalc` or [subnet calculators](https://
 - [ ] LAN / MAN / WAN / WLAN
 - [ ] Functions of each: DHCP, DNS, NTP, IPAM
 - [ ] Network Topologies: Star, Ring, Mesh, Bus
-- [ ] Understand these (network protocols): SSH, RDP, FTP, SFTP, HTTP/HTTPS, SSL/TLS
+- [ ] Understand these (network protocols): SSH, RDP, FTP, SFTP (SSH File Transfer Protocol), HTTP/HTTPS, SSL/TLS
 - [ ] Understand Handshakes (TCP/TLS)
 - [ ] Packet Sniffers
 - [ ] Port Scanners

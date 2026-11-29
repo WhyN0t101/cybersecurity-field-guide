@@ -1,6 +1,6 @@
 # Appendix D - Detection Query Syntax
 
-[Guide home](../README.md) · [Previous: Appendix C - Glossary](./appendix-c-glossary.md) · [Chapter 07 part 1](./07-defensive-security-part-2-logs-siem-and-detection.md#siem-soar)
+[Guide home](../README.md) · [Previous: Appendix C - Glossary](./appendix-c-glossary.md) · [Chapter 07 part 1](./07-defensive-security-part-2-logs-siem-and-detection.md)
 
 Side-by-side query examples for the detection described in chapter 07. Read the SPL clauses first, then compare the KQL version. The same logic appears in every SIEM; only the syntax changes.
 

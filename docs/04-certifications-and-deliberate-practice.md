@@ -50,9 +50,9 @@ A neutral cert says "I understand the field." A specific cert says "I can operat
 
 Most vendors tier their certifications, and the tier implies experience even when the exam does not enforce it.
 
-- **Associate** assumes roughly 0-2 years and tests fundamentals: CompTIA's security line, Cisco's CCNA, ISC2's SSCP.
-- **Professional** assumes 3-5 years and tests judgment across scenarios rather than recall: Cisco's CCNP, ISC2's CISSP. CISSP formally requires five years of paid experience across two or more domains, with a one-year waiver for a relevant degree or certification. Pass without the experience and you hold the "Associate of ISC2" designation until you finish it.
-- **Expert** usually means a lab exam or peer review rather than more multiple choice; Cisco's CCIE is a lab.
+- **Associate** assumes roughly 0-2 years and tests fundamentals: CompTIA's security line, Cisco's CCNA, ISC2's SSCP ((ISC)2 System Security Certified Practitioner).
+- **Professional** assumes 3-5 years and tests judgment across scenarios rather than recall: Cisco's CCNP (Cisco Certified Network Professional), ISC2's CISSP. CISSP formally requires five years of paid experience across two or more domains, with a one-year waiver for a relevant degree or certification. Pass without the experience and you hold the "Associate of ISC2" designation until you finish it.
+- **Expert** usually means a lab exam or peer review rather than more multiple choice; Cisco's CCIE (Cisco Certified Internetwork Expert) is a lab.
 
 Sitting an expert exam early produces a certificate you cannot defend in conversation, and interviewers start at the top of the resume.
 
@@ -126,7 +126,7 @@ flowchart TD
 
 1. Skip A+ and Network+. Learn only the networking you need - HTTP, TLS, DNS, proxies - from chapter 03.
 2. Security+ is optional: useful for enterprise HR filters, nearly useless for the work.
-3. Go straight at application security: PortSwigger Web Security Academy, the OWASP Top 10 in [06](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10), secure code review in [09](./09-programming-for-security-part-3-secure-coding-habits.md#secure-coding-habits).
+3. Go straight at application security: PortSwigger Web Security Academy, the OWASP Top 10 in [06](./06-offensive-security-part-1-attacks-and-web.md), secure code review in [09](./09-programming-for-security-part-3-secure-coding-habits.md).
 4. Add GWAPT later as a credibility marker, and build evidence developers respect: a threat model for a real service, a fixed vulnerability with a regression test, a SAST rule that caught something.
 
 ---
@@ -273,8 +273,8 @@ What information did I gather? Ports, files, pages, headers, strings.
 
 ### 2. Vulnerability
 What was wrong, and why did it work? Tie it to a concept:
-[SQLi](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10),
-[broken auth](./05-security-foundations-part-1-principles-and-identity.md#authentication-vs-authorization), etc.
+[SQLi](./06-offensive-security-part-1-attacks-and-web.md),
+[broken auth](./05-security-foundations-part-1-principles-and-identity.md), etc.
 
 ### 3. Exploitation
 Step-by-step commands, with output. Redact flags if required by the platform.
@@ -325,7 +325,7 @@ So every session needs a **named target weakness** written down before you start
 
 ### Keeping a lab notebook
 
-Use the note template in [00](./00-how-to-use-this-guide.md#note-template), with two sections added for CTF and box work: **Dead ends** (what you tried, how long, why you dropped it) and **Next time** (the step you skipped). Keep notes as one Markdown file per session in your portfolio repo: plain text, grep-able, no proprietary format.
+Use the note template in [00](./00-how-to-use-this-guide.md), with two sections added for CTF and box work: **Dead ends** (what you tried, how long, why you dropped it) and **Next time** (the step you skipped). Keep notes as one Markdown file per session in your portfolio repo: plain text, grep-able, no proprietary format.
 
 The dead ends section is the most valuable and the most often skipped. It is also raw material for interviews, because "tell me about a time you got stuck" is standard and a real dead-end story beats a rehearsed one.
 
@@ -337,7 +337,7 @@ Count inputs and outputs, not badges. Four metrics, tracked weekly:
 | --- | --- | --- |
 | Focused hours | Hours with a timer running and no second screen | Whether you are practicing or browsing |
 | Writeups published | Count, with links | Whether you can explain what you did |
-| Concepts at level 2 or 3 | From the [skill matrix](./10-specializations-and-career.md#skill-matrix) | Whether knowledge is compounding |
+| Concepts at level 2 or 3 | From the [skill matrix](./10-specializations-and-career.md) | Whether knowledge is compounding |
 | Unaided solve rate | Challenges solved without hints, as a fraction | Whether you are learning or following |
 
 The last one is the honest one. If your unaided solve rate falls while your hours rise, you are reading too many writeups. If it rises slowly while hours hold steady, the plan works, regardless of how many boxes sit on your profile.
@@ -385,7 +385,7 @@ The one response that never works is switching platforms. A new platform resets 
 - [ ] GWAPT
 - [ ] GIAC
 - [ ] OSCP
-- [ ] CREST
+- [ ] CREST (Council of Registered Ethical Security Testers)
 - [ ] CISSP
 
 **Practical Blue-Team Certifications**

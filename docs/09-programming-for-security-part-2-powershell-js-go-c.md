@@ -67,7 +67,7 @@ Event ID 4625 is a failed logon. `-FilterHashtable` filters inside the event log
 
 **Script block logging** (Event ID 4104) records the text of script blocks as they are compiled, including blocks created by `Invoke-Expression` and de-obfuscated content. It is the highest-value PowerShell control: it turns an obfuscated one-liner into readable source. **Module logging** (Event ID 4103) records pipeline execution and parameter values, showing what a script block did.
 
-**Constrained Language Mode (CLM)** restricts the language to a safe subset: no arbitrary .NET type invocation, no `Add-Type`, limited property access. It is enforced by AppLocker or WDAC policy, not by the user, and it limits what a script can do rather than whether it may start.
+**Constrained Language Mode (CLM)** restricts the language to a safe subset: no arbitrary .NET type invocation, no `Add-Type`, limited property access. It is enforced by AppLocker or WDAC (Windows Defender Application Control) policy, not by the user, and it limits what a script can do rather than whether it may start.
 
 **AMSI** (Antimalware Scan Interface) lets antivirus inspect content at execution time: script text passed to PowerShell, JScript, VBScript, and .NET assemblies loaded in memory. Because it scans after de-obfuscation but before execution, it defeats simple string concatenation and Base64 encoding. That is exactly why attackers obfuscate: not mainly to confuse humans, but to slip past static signatures and to land the payload after the scanner has already looked. AMSI is itself a target - `amsi.dll` can be patched in memory to report "clean" - which is why bypass attempts are a detection signal.
 
@@ -103,7 +103,7 @@ JavaScript runs on one thread with an **event loop**. Synchronous code runs to c
 
 `fetch(url)` returns a promise for an HTTP response. The **same-origin policy** defines an origin as scheme plus host plus port: `https://app.example.com` and `https://api.example.com` are different origins.
 
-The policy restricts *reading*, not *sending*. A script can send a cross-origin request - that is how CSRF works - but cannot read the response unless the server opts in with CORS. `Access-Control-Allow-Origin: *` opens reads to everyone; reflecting the `Origin` header while allowing credentials is a common and serious misconfiguration.
+The policy restricts *reading*, not *sending*. A script can send a cross-origin request - that is how CSRF works - but cannot read the response unless the server opts in with CORS (Cross-Origin Resource Sharing). `Access-Control-Allow-Origin: *` opens reads to everyone; reflecting the `Origin` header while allowing credentials is a common and serious misconfiguration.
 
 ```javascript
 const resp = await fetch("/api/me", { credentials: "same-origin" });
@@ -122,7 +122,7 @@ document.body.innerHTML = location.hash;
 
 Take the URL `https://app.example.com/#<img src=x onerror=alert(document.cookie)>`. `location.hash` is the attacker-controlled string after `#`. Assigning it to `innerHTML` makes the HTML parser build an `img` element with a broken `src` and an `onerror` handler. The image fails to load, the browser fires `error`, and the handler runs - in the page's origin, with the page's cookies and its access to the API.
 
-The detail that trips people up: a `<script>` tag inserted through `innerHTML` does **not** execute. Attackers use event-handler attributes (`onerror`, `onload`), `javascript:` URLs, or SVG content. "We block `<script>`" is not a defense.
+The detail that trips people up: a `<script>` tag inserted through `innerHTML` does **not** execute. Attackers use event-handler attributes (`onerror`, `onload`), `javascript:` URLs, or SVG (Scalable Vector Graphics) content. "We block `<script>`" is not a defense.
 
 ```javascript
 // Safer: set text content
@@ -288,7 +288,7 @@ A process's address space is divided into regions with different permissions.
 | **Heap** | Memory from `malloc`/`new`; grows upward | read + write |
 | **Stack** | Function frames: locals, saved registers, return addresses; grows downward | read + write |
 
-The stack sits at high addresses and grows down; the heap sits above BSS and grows up; ASLR randomizes the stack and library bases per run. Text is read-only and executable; the stack is writable but not executable on a modern system.
+The stack sits at high addresses and grows down; the heap sits above BSS (Block Started by Symbol) and grows up; ASLR randomizes the stack and library bases per run. Text is read-only and executable; the stack is writable but not executable on a modern system.
 
 **Pointers** hold an address. `int *p = &x` stores the address of `x`; `*p` dereferences it. Pointer arithmetic moves in units of the pointed-to type: `p + 1` advances by `sizeof(int)`. A pointer does not know how large its target is, which is why passing an array to a function passes only a pointer and loses the length.
 

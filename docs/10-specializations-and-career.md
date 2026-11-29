@@ -18,7 +18,7 @@ You have now seen the whole map. This chapter turns that map into a job target, 
 
 | Role | Day-to-day | Core chapters | First cert | Portfolio proof |
 | --- | --- | --- | --- | --- |
-| SOC Analyst | Alerts, triage, escalation, reports | [05](./05-security-foundations.md), [07](./07-defensive-security.md) | Security+; then BTL1, PSAA or CDSA for practical proof (see [04](./04-certifications-and-deliberate-practice.md#practical-blue-team-certifications-soc-and-detection)) | Home SOC dashboard + IR report |
+| SOC Analyst | Alerts, triage, escalation, reports | [05](./05-security-foundations.md), [07](./07-defensive-security.md) | Security+; then BTL1, PSAA or CDSA for practical proof (see [04](./04-certifications-and-deliberate-practice.md)) | Home SOC dashboard + IR report |
 | Incident Responder | Scoping, containment, forensics | [03](./03-networking-knowledge.md), [07](./07-defensive-security.md) | Security+, GCFA later | Tabletop + memory/disk report |
 | Penetration Tester | Scoped assessments, exploitation, reporting | [06](./06-offensive-security.md), [09](./09-programming-for-security.md) | OSCP (later), Security+ | Pentest report + 10 writeups |
 | Application Security Engineer | Code review, SAST/DAST, threat modeling | [09](./09-programming-for-security.md), [06](./06-offensive-security.md) | GWAPT later | Secure code review + pipeline |
@@ -152,7 +152,7 @@ Every artifact should have a date, an environment section, and what you learned.
 - How do you keep up with new vulnerabilities?
 - Describe a disagreement with a developer about a security finding.
 
-Use your lab notes from [00](./00-how-to-use-this-guide.md#note-template) as STAR stories (Situation, Task, Action, Result).
+Use your lab notes from [00](./00-how-to-use-this-guide.md) as STAR stories (Situation, Task, Action, Result).
 
 ---
 

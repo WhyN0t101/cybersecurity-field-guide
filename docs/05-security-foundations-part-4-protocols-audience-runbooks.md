@@ -1,6 +1,6 @@
 # 05 Security Foundations - Part 4 of 4: Protocols, audience and runbooks
 
-[05 Security Foundations hub](./05-security-foundations.md) · **Part 4 of 4: Protocols, audience and runbooks** · [Chapter labs and checklist](./05-security-foundations.md#hands-on-labs)
+[05 Security Foundations hub](./05-security-foundations.md) · **Part 4 of 4: Protocols, audience and runbooks** · [Chapter labs and checklist](./05-security-foundations.md)
 
 > Covers sections 13-15: secure protocols, audience, runbooks.
 
@@ -73,7 +73,7 @@ Same finding, three units: money and reputation, file and line number, obligatio
 
 ## 15. Runbooks and standard procedures
 
-Runbooks and playbooks are defined, with an example, in [07 part 3, section 14](./07-defensive-security-part-4-hunting-forensics-malware.md#runbooks-and-playbooks). This section covers how they fit governance: owners, review dates, and links from alerts.
+Runbooks and playbooks are defined, with an example, in [07 part 3, section 14](./07-defensive-security-part-4-hunting-forensics-malware.md). This section covers how they fit governance: owners, review dates, and links from alerts.
 
 
 ```text
@@ -91,8 +91,8 @@ Playbook: suspected ransomware on a workstation
   4. Communications: who tells legal, who tells the customer, who speaks publicly.
 ```
 
-A runbook reduces variance and makes on-call survivable at 03:00. A playbook keeps a team coordinated when facts are incomplete. Both are audit evidence, and both go stale - put a review date on them, link them from the alert that triggers them, and delete steps nobody has run in a year. See [07 - Runbooks & playbooks](./07-defensive-security-part-4-hunting-forensics-malware.md#runbooks-and-playbooks).
+A runbook reduces variance and makes on-call survivable at 03:00. A playbook keeps a team coordinated when facts are incomplete. Both are audit evidence, and both go stale - put a review date on them, link them from the alert that triggers them, and delete steps nobody has run in a year. See [07 - Runbooks & playbooks](./07-defensive-security-part-4-hunting-forensics-malware.md).
 
 ---
 
-**Previous:** [Part 3](./05-security-foundations-part-3-cryptography.md) · **Next:** [Chapter labs and checklist](./05-security-foundations.md#hands-on-labs)
+**Previous:** [Part 3](./05-security-foundations-part-3-cryptography.md) · **Next:** [Chapter labs and checklist](./05-security-foundations.md)

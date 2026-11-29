@@ -38,7 +38,7 @@ SHA-256("password") = 5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d
 SHA-256("Password") = e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a
 ```
 
-There is no visible relationship between the outputs, so you learn nothing from a digest except by guessing inputs. MD5 and SHA-1 are broken for collision resistance; do not use them where an attacker chooses the input.
+There is no visible relationship between the outputs, so you learn nothing from a digest except by guessing inputs. MD5 (Message-Digest algorithm 5) and SHA-1 are broken for collision resistance; do not use them where an attacker chooses the input.
 
 ### Password hashing: salt plus a slow KDF
 
@@ -73,11 +73,11 @@ Symmetric encryption uses one key for both directions and is fast, which is why 
 - **ECB** encrypts each block independently, so identical plaintext blocks give identical ciphertext blocks. Structure leaks. Do not use it.
 - **CBC** XORs each block with the previous ciphertext and needs a random IV. It needs padding, and visible padding errors enable **padding oracle** attacks. It has no integrity, so it must be paired with a MAC (encrypt-then-MAC).
 - **CTR** makes a stream: `keystream = E(key, nonce || counter)`, XOR with plaintext. Fast and parallel, but the nonce must never repeat under the same key.
-- **GCM** is CTR plus GHASH, an authentication tag over ciphertext and associated data. It is **AEAD** - authenticated encryption with associated data - giving confidentiality and integrity in one operation.
+- **GCM** is CTR plus GHASH (Galois Hash), an authentication tag over ciphertext and associated data. It is **AEAD** - authenticated encryption with associated data - giving confidentiality and integrity in one operation.
 
 **Nonce reuse is fatal.** In CTR it reuses the keystream, so `C1 XOR C2 = P1 XOR P2` and the attacker recovers the XOR of two plaintexts, often enough to break both. In GCM it also lets the attacker recover the authentication subkey and forge valid messages. Use a 96-bit nonce that is random or strictly counted, and rotate keys before the counter space runs out.
 
-Rules: use an AEAD (AES-GCM, ChaCha20-Poly1305), never invent a construction, generate nonces with a CSPRNG, keep keys in a KMS or HSM rather than a config file.
+Rules: use an AEAD (AES-GCM, ChaCha20-Poly1305), never invent a construction, generate nonces with a CSPRNG (Cryptographically Secure Pseudorandom Number Generator), keep keys in a KMS or HSM rather than a config file.
 
 **The modes side by side:**
 
@@ -158,7 +158,7 @@ A certificate binds a public key to an identity, signed by a **certificate autho
 
 Common failures: an expired certificate, a name mismatch after a load balancer change, a missing intermediate that works only in the browser that cached it, and a self-signed certificate waved through "just for now."
 
-**PKI in one sentence:** a CA signs a certificate saying "this public key belongs to this name"; your device trusts the CA and checks the chain, hostname, validity, and revocation. See [SSL/TLS basics](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#ssl-tls-basics).
+**PKI in one sentence:** a CA signs a certificate saying "this public key belongs to this name"; your device trusts the CA and checks the chain, hostname, validity, and revocation. See [SSL/TLS basics](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md).
 
 Obfuscation (minified JavaScript, packed binaries, base64 strings) hides code but has no key, so anyone who knows the scheme can reverse it. Base64 is encoding, not encryption. Protect secrets with a secret manager.
 
@@ -180,7 +180,7 @@ Obfuscation (minified JavaScript, packed binaries, base64 strings) hides code bu
 
 ## Post-quantum transition
 
-A large quantum computer running Shor's algorithm (efficient factoring and discrete logarithms) would break RSA and elliptic-curve key exchange and signatures. Symmetric ciphers and hashes are weakened by Grover's algorithm (a quadratic speedup for brute-force search) but remain usable with larger keys (AES-256, SHA-256 or better). NIST published its first post-quantum standards in August 2024: FIPS 203 (ML-KEM, key encapsulation), FIPS 204 (ML-DSA, signatures), and FIPS 205 (SLH-DSA, hash-based signatures).
+A large quantum computer running Shor's algorithm (efficient factoring and discrete logarithms) would break RSA and elliptic-curve key exchange and signatures. Symmetric ciphers and hashes are weakened by Grover's algorithm (a quadratic speedup for brute-force search) but remain usable with larger keys (AES-256, SHA-256 or better). NIST published its first post-quantum standards in August 2024: FIPS (Federal Information Processing Standards) 203 (ML-KEM, key encapsulation), FIPS 204 (ML-DSA, signatures), and FIPS 205 (SLH-DSA, hash-based signatures).
 
 The near-term risk is "harvest now, decrypt later": traffic recorded today with long-lived secrets can be decrypted once a capable machine exists. Actions: inventory where long-lived confidentiality matters, prefer hybrid key exchange (a classical curve plus ML-KEM) where your TLS stack supports it, and track vendor support. Whether a cryptographically relevant quantum computer exists is an empirical question that changes over time; check current expert estimates rather than relying on this guide's date.
 

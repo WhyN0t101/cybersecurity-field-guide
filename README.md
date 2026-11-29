@@ -87,11 +87,11 @@ Chapters 03, 06, 07, 08 and 09 are split into parts, and chapter 05 has a crypto
 
 | Target role | Read | Then build |
 | --- | --- | --- |
-| SOC analyst / incident responder | [07](./docs/07-defensive-security.md), [05](./docs/05-security-foundations.md) | Home SOC and an IR report ([Capstone 1](./docs/11-capstone-projects.md#capstone-1---home-soc)) |
-| Penetration tester / red team | [06](./docs/06-offensive-security.md), [09](./docs/09-programming-for-security.md) | Web app pentest report ([Capstone 2](./docs/11-capstone-projects.md#capstone-2---web-application-penetration-test)) |
+| SOC analyst / incident responder | [07](./docs/07-defensive-security.md), [05](./docs/05-security-foundations.md) | Home SOC and an IR report ([Capstone 1](./docs/11-capstone-projects.md)) |
+| Penetration tester / red team | [06](./docs/06-offensive-security.md), [09](./docs/09-programming-for-security.md) | Web app pentest report ([Capstone 2](./docs/11-capstone-projects.md)) |
 | Application security | [09](./docs/09-programming-for-security.md), [06](./docs/06-offensive-security.md) | Secure code review and a SAST pipeline |
-| Cloud security | [08](./docs/08-cloud-security.md), [09](./docs/09-programming-for-security.md) | Cloud misconfiguration audit ([Capstone 4](./docs/11-capstone-projects.md#capstone-4---cloud-misconfiguration-audit)) |
-| Malware analyst / forensics | [07](./docs/07-defensive-security.md), [06](./docs/06-offensive-security.md) | Malware analysis report ([Capstone 3](./docs/11-capstone-projects.md#capstone-3---malware-analysis-report)) |
+| Cloud security | [08](./docs/08-cloud-security.md), [09](./docs/09-programming-for-security.md) | Cloud misconfiguration audit ([Capstone 4](./docs/11-capstone-projects.md)) |
+| Malware analyst / forensics | [07](./docs/07-defensive-security.md), [06](./docs/06-offensive-security.md) | Malware analysis report ([Capstone 3](./docs/11-capstone-projects.md)) |
 | GRC / risk / audit | [05](./docs/05-security-foundations.md) | Risk register and control mapping |
 
 ---
@@ -144,7 +144,7 @@ python tools/check_links.py
 
 ## Ethics and scope
 
-Everything here assumes **authorized lab environments or systems you own**. The offensive chapters state rules of engagement on purpose: see [06 - Rules of engagement](./docs/06-offensive-security-part-1-attacks-and-web.md#rules-of-engagement). Never scan, probe, or exploit systems you do not own or have written permission to test.
+Everything here assumes **authorized lab environments or systems you own**. The offensive chapters state rules of engagement on purpose: see [06 - Rules of engagement](./docs/06-offensive-security-part-1-attacks-and-web.md). Never scan, probe, or exploit systems you do not own or have written permission to test.
 
 ---
 

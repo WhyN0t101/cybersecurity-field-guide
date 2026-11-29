@@ -1,6 +1,6 @@
 # 03 Networking Knowledge - Part 5 of 5: Handshakes, storage and troubleshooting
 
-[03 Networking Knowledge hub](./03-networking-knowledge.md) · **Part 5 of 5: Handshakes, storage and troubleshooting** · [Chapter labs and checklist](./03-networking-knowledge.md#hands-on-labs)
+[03 Networking Knowledge hub](./03-networking-knowledge.md) · **Part 5 of 5: Handshakes, storage and troubleshooting** · [Chapter labs and checklist](./03-networking-knowledge.md)
 
 > Covers sections 10-13: TCP and TLS handshakes, SSL and TLS, NAS and SAN, troubleshooting tools.
 
@@ -156,7 +156,7 @@ That is **forward secrecy**: an attacker who records traffic today and steals th
 
 In TLS 1.2, both SNI and the certificate are in the clear. In TLS 1.3 the certificate is encrypted, so SNI remains the plaintext name leak: a passive observer sees which site you visited even though the content is opaque. This is why network monitoring can still produce a useful domain list from encrypted traffic, and why **ECH** (Encrypted Client Hello) exists - it encrypts SNI by publishing the server's public key in DNS. ECH deployment is still limited, so assume SNI is visible.
 
-**What to be able to explain:** the difference between symmetric and asymmetric encryption, why ephemeral key exchange gives forward secrecy, and what a certificate authority actually attests to. More in [05 - Basics of cryptography](./05-security-foundations-part-3-cryptography.md#cryptography-basics).
+**What to be able to explain:** the difference between symmetric and asymmetric encryption, why ephemeral key exchange gives forward secrecy, and what a certificate authority actually attests to. More in [05 - Basics of cryptography](./05-security-foundations-part-3-cryptography.md).
 
 ---
 
@@ -254,9 +254,9 @@ The security consequence is the important part. With NAS, the server enforces fi
 
 - **SMB:** require signing (blocks relay attacks), require SMB 3 encryption for sensitive shares, disable SMBv1, restrict 445 at the perimeter. SMB relay is the classic attack: an attacker coerces authentication and relays it to another server - signing is what stops it.
 - **NFS:** restrict exports by host or subnet, use `root_squash` so a remote root is not treated as local root, prefer `sec=krb5p` (Kerberos with privacy) over `sec=sys`, and never export to `*`.
-- **iSCSI:** enable **CHAP** authentication (it is optional and often off), isolate the storage network, and prefer IPsec where the fabric crosses untrusted links. An unauthenticated iSCSI target on a flat network is a disk anyone can mount.
+- **iSCSI:** enable **CHAP (Challenge-Handshake Authentication Protocol)** authentication (it is optional and often off), isolate the storage network, and prefer IPsec where the fabric crosses untrusted links. An unauthenticated iSCSI target on a flat network is a disk anyone can mount.
 - **Encryption at rest** on the storage array protects against physical disk theft, not against a compromised host that has the key mounted.
-- **Ransomware** targets backups specifically. Immutable snapshots, offline copies, and a tested restore procedure are the control - a mounted NAS share is reachable by the same credentials the ransomware already stole. See [backups and resiliency](./05-security-foundations-part-2-governance.md#backups-and-resiliency).
+- **Ransomware** targets backups specifically. Immutable snapshots, offline copies, and a tested restore procedure are the control - a mounted NAS share is reachable by the same credentials the ransomware already stole. See [backups and resiliency](./05-security-foundations-part-2-governance.md).
 
 ---
 
@@ -288,7 +288,7 @@ Read it left to right:
 | Options | `mss 1460`, `wscale 8` | Negotiated parameters |
 | Length | `length 0` | Payload bytes; 0 means pure header |
 
-That trace is a clean handshake: SYN, SYN-ACK, ACK, and the connection is established. Useful flags: `-nn` (do not resolve names or ports - faster and unambiguous), `-e` (print MAC addresses), `-A` (print payload as ASCII), `-X` (hex and ASCII), `-s 0` (capture full packets; modern tcpdump defaults to a large snaplen), `-w file.pcap` (write for Wireshark), `-r file.pcap` (read).
+That trace is a clean handshake: SYN, SYN-ACK, ACK, and the connection is established. Useful flags: `-nn` (do not resolve names or ports - faster and unambiguous), `-e` (print MAC addresses), `-A` (print payload as ASCII (American Standard Code for Information Interchange)), `-X` (hex and ASCII), `-s 0` (capture full packets; modern tcpdump defaults to a large snaplen), `-w file.pcap` (write for Wireshark), `-r file.pcap` (read).
 
 A retransmission shows the same sequence number sent twice. A zero window (`win 0`) means the receiver's buffer is full and the sender must wait. Repeated SYNs with no SYN-ACK mean the server is unreachable or filtering. Those three patterns solve most "the app is slow" tickets.
 
@@ -343,14 +343,14 @@ nmap -sV -sC -p 22,80,443 192.168.56.10         # version detection + default sc
 nmap -sn 192.168.56.0/24                        # host discovery
 ```
 
-Add `-Pn` when ICMP is blocked (otherwise nmap may declare the host down), `--reason` to see why a port got its state, and `-oA scan` to save normal, XML, and grepable output. Only scan your lab or systems with written permission.
+Add `-Pn` when ICMP is blocked (otherwise nmap may declare the host down), `--reason` to see why a port got its state, and `-oA scan` to save normal, XML (Extensible Markup Language), and grepable output. Only scan your lab or systems with written permission.
 
 ### Other utilities
 
-`ping`, `traceroute`, `dig`, `nslookup`, `netstat`/`ss`, `arp`, `route`, `curl`, `iptables`. Full table in [02](./02-operating-systems-and-virtualization.md#common-commands); forensic use in [07](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools).
+`ping`, `traceroute`, `dig`, `nslookup`, `netstat`/`ss`, `arp`, `route`, `curl`, `iptables`. Full table in [02](./02-operating-systems-and-virtualization.md); forensic use in [07](./07-defensive-security-part-3-incident-response-and-intel.md).
 
 A quick triage order that works from the bottom up: `ip addr` (do I have an address?), `ip route` (do I have a gateway?), `ping <gateway>` (is the local link alive?), `ping 1.1.1.1` (is routing and NAT working?), `dig example.com` (is DNS working?), `curl -v https://example.com` (is the application working?). Each step isolates one layer, which is the OSI model doing real work.
 
 ---
 
-**Previous:** [Part 4](./03-networking-knowledge-part-4-vlan-nat-and-ports.md) · **Next:** [Chapter labs and checklist](./03-networking-knowledge.md#hands-on-labs)
+**Previous:** [Part 4](./03-networking-knowledge-part-4-vlan-nat-and-ports.md) · **Next:** [Chapter labs and checklist](./03-networking-knowledge.md)

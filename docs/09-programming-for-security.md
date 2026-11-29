@@ -35,7 +35,7 @@ This chapter is split into 3 parts. Read them in order. The hands-on labs, commo
 
 ### Lab 9.1 - Python log triage
 
-Build a script that reads an auth log, counts failed logins per IP, and prints the top 10 with counts. Extend it to JSON output for ingestion into the SIEM from [07](./07-defensive-security.md#lab-71-log-analysis-in-splunk--wazuh).
+Build a script that reads an auth log, counts failed logins per IP, and prints the top 10 with counts. Extend it to JSON output for ingestion into the SIEM from [07](./07-defensive-security.md).
 
 What good looks like: the path is an argument, a missing file produces a clear message, and at least three `pytest` cases cover the parsing function.
 
@@ -67,7 +67,7 @@ What good looks like: for Go, one static binary and a test for the deduplication
 
 ### Lab 9.6 - Personal toolkit repo
 
-Put all scripts in a Git repo with a README, examples, and tests. This becomes evidence for [11 - Capstone 5](./11-capstone-projects.md#capstone-5-security-automation-toolkit).
+Put all scripts in a Git repo with a README, examples, and tests. This becomes evidence for [11 - Capstone 5](./11-capstone-projects.md).
 
 ---
 
@@ -103,7 +103,7 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [Python subprocess documentation](https://docs.python.org/3/library/subprocess.html)
 - [PowerShell documentation (Microsoft Learn)](https://learn.microsoft.com/powershell/)
 - [Go security policy and reporting](https://go.dev/security)
-- [GNU Bash manual](https://www.gnu.org/software/bash/manual/)
+- [GNU (GNU's Not Unix) Bash manual](https://www.gnu.org/software/bash/manual/)
 
 ---
 

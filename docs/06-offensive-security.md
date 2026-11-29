@@ -45,7 +45,7 @@ Record open ports, versions, OS guess, and one possible CVE to research.
 
 ### Lab 6.2 - Web attacks in DVWA / OWASP Juice Shop
 
-1. Deploy DVWA or Juice Shop in the lab.
+1. Deploy DVWA (Damn Vulnerable Web Application) or Juice Shop in the lab.
 2. Set security to low. Demonstrate:
    - SQLi that bypasses login,
    - reflected or stored XSS,
@@ -117,8 +117,8 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 
 - [OWASP Top 10:2025](https://owasp.org/Top10/2025/)
 - [OWASP API Security Top 10](https://owasp.org/API-Security/)
-- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
-- [MITRE ATLAS (AI threats)](https://atlas.mitre.org)
+- [OWASP Top 10 for LLM (Large Language Model) Applications](https://genai.owasp.org/llm-top-10/)
+- [MITRE (MITRE Corporation) ATLAS (AI threats)](https://atlas.mitre.org)
 - [MITRE ATT&CK](https://attack.mitre.org)
 - [LOLBAS project](https://lolbas-project.github.io)
 - [GTFOBins](https://gtfobins.github.io)

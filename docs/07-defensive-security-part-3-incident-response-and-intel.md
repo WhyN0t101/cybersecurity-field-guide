@@ -12,7 +12,7 @@
 
 An incident is an event that has actually harmed, or is about to harm, confidentiality, integrity, or availability. Response is the organized attempt to limit that harm and learn from it.
 
-The six-phase model below is the **SANS** breakdown, which is what most operational teams use. NIST SP 800-61 Rev. 2 groups the same work into four phases (Preparation; Detection and Analysis; Containment, Eradication and Recovery; Post-Incident Activity). Rev. 3 (2025) moves incident response onto the CSF 2.0 functions. The phases are the same work; only the grouping differs. Know both, because interviewers ask.
+The six-phase model below is the **SANS (SysAdmin, Audit, Network, and Security)** breakdown, which is what most operational teams use. NIST SP 800-61 Rev. 2 groups the same work into four phases (Preparation; Detection and Analysis; Containment, Eradication and Recovery; Post-Incident Activity). Rev. 3 (2025) moves incident response onto the CSF 2.0 functions. The phases are the same work; only the grouping differs. Know both, because interviewers ask.
 
 ```mermaid
 flowchart LR
@@ -100,7 +100,7 @@ Severity is set high: execution plus credential access plus lateral movement.
 
 **Recovery.** `WS-0421` is reimaged rather than cleaned, because the implant had administrative rights and "cleaned" is a claim you cannot verify. The service account password is rotated and moved to a managed service account. Monitoring is increased on the file server for 30 days.
 
-**Lessons learned.** Timeline assembled, root cause stated (macro-enabled document from an external sender reached a user; no attachment sandboxing on that file type). Control gaps: no LAPS, so the local admin password was shared across the fleet; the service account had interactive logon rights it did not need; the newly registered domain was not blocked by category. Action items with owners and dates.
+**Lessons learned.** Timeline assembled, root cause stated (macro-enabled document from an external sender reached a user; no attachment sandboxing on that file type). Control gaps: no LAPS (Local Administrator Password Solution), so the local admin password was shared across the fleet; the service account had interactive logon rights it did not need; the newly registered domain was not blocked by category. Action items with owners and dates.
 
 ### Containment trade-offs: isolate vs monitor
 
@@ -132,7 +132,7 @@ Rules that hold across incidents: one incident commander who makes the decisions
 
 ## 7. Tools for incident response and discovery
 
-You should be comfortable with both the Linux/Windows CLI tools and the GUI tools listed in [02](./02-operating-systems-and-virtualization.md#common-commands).
+You should be comfortable with both the Linux/Windows CLI tools and the GUI tools listed in [02](./02-operating-systems-and-virtualization.md).
 
 | Tool | IR use | The exact question it answers |
 | --- | --- | --- |
@@ -196,7 +196,7 @@ Minimum fields: evidence ID, description, source device and serial, collector, c
 | Joe Sandbox | Detailed automated malware analysis |
 | WHOIS | Domain registration and infrastructure data |
 
-**What VirusTotal actually aggregates.** VT runs a submitted file, URL, domain, or IP against dozens of independent antivirus engines, several sandboxes, and a set of static analyzers, and shows each engine's verdict alongside relations: what domains the sample contacted, what files it dropped, what other samples share its infrastructure, and passive DNS history.
+**What VirusTotal actually aggregates.** VT (Intel Virtualization Technology) runs a submitted file, URL, domain, or IP against dozens of independent antivirus engines, several sandboxes, and a set of static analyzers, and shows each engine's verdict alongside relations: what domains the sample contacted, what files it dropped, what other samples share its infrastructure, and passive DNS history.
 
 Its limits matter more than its features:
 
@@ -255,7 +255,7 @@ This is why "sandbox says clean" is a data point, not a clearance.
 | Tough | Tool | Rebuild the tool |
 | Painful | **TTP** | Retrain people, rebuild process |
 
-The practical consequence: block the hash because it is free, but build your detections around TTPs, because that is where the durability is. Map intel to ATT&CK so it becomes actionable ([05](./05-security-foundations-part-2-governance.md#frameworks)).
+The practical consequence: block the hash because it is free, but build your detections around TTPs, because that is where the durability is. Map intel to ATT&CK so it becomes actionable ([05](./05-security-foundations-part-2-governance.md)).
 
 ### Passive recon on your own domain
 
