@@ -249,6 +249,8 @@ Controls: the Pod Security Standards `restricted` profile, `runAsNonRoot`, read-
 
 ### Container hardening checklist
 
+*Concept only: no lab. Read it once, then apply it in your own lab or project.*
+
 - Run as a non-root user, and drop Linux capabilities the app does not need.
 - Use a minimal base image, pin its version or digest, and rebuild when it has patches.
 - Do not mount the Docker socket or host paths into the container; a container with either can often control the host.

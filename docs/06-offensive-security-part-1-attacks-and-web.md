@@ -280,6 +280,8 @@ Fix: check ownership or permission on the object in the handler (`if invoice.own
 
 ### Defensive notes: SSRF, file upload, deserialization, JWT
 
+*Concept only: no lab. Read it once, then apply it in your own lab or project.*
+
 These flaws are common in lab targets and in real code. For each, the test is to confirm the flaw in your own lab app, then confirm the fix.
 
 - **Server-side request forgery (SSRF).** The server fetches a URL that the user supplies. Fix: allow-list destinations, block link-local and metadata addresses (for example `169.254.169.254`), and do not return raw response bodies to the caller. OWASP lists SSRF under A01 in the 2025 Top 10.

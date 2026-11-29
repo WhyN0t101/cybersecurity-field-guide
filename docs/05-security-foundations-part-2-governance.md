@@ -248,6 +248,8 @@ Structure notes: **NIST CSF 2.0** added Govern to the five functions of 1.1 and 
 
 ### Privacy and breach notification
 
+*Concept only: no lab. Read it once, then apply it in your own lab or project.*
+
 Security controls and privacy law overlap but are not the same. Personal data needs a lawful basis, a stated purpose, and a retention limit. Three rules change the security work:
 
 - **Minimise.** Collect and keep only what you need. Logs with personal data are personal data; set a retention period for them.

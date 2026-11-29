@@ -125,6 +125,8 @@ Mobile and embedded security get no full chapter here. Start with the standards 
 
 ## Git basics for your portfolio
 
+*Concept only: no lab. Read it once, then apply it in your own lab or project.*
+
 Capstones and write-ups are easier to review when they live in Git. The minimum you need:
 
 ```bash

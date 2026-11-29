@@ -171,6 +171,8 @@ Obfuscation (minified JavaScript, packed binaries, base64 strings) hides code bu
 
 ## Key management lifecycle
 
+*Concept only: no lab. Read it once, then apply it in your own lab or project.*
+
 A key is only as safe as the process around it. Every key goes through the same stages:
 
 1. **Generate** with a cryptographically secure random source, in an HSM or a managed key service where you can.

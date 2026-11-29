@@ -41,6 +41,8 @@ This chapter is split into 5 parts. Read them in order. The hands-on labs, commo
 
 ### Lab 3.1 - See the layers
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 1. In Kali, start Wireshark on the lab interface.
 2. On the Ubuntu VM, run `python3 -m http.server 8000`. From Kali, run `curl -I http://<your-ubuntu-vm-ip>:8000`.
 3. Stop capture and expand one packet in each of: Ethernet II, IPv4, TCP, HTTP.
@@ -51,6 +53,8 @@ This chapter is split into 5 parts. Read them in order. The hands-on labs, commo
 **What good looks like:** you can point at the destination MAC and explain why it is the gateway's address rather than the server's, and you can state the header overhead in bytes.
 
 ### Lab 3.2 - DNS resolution chain
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 ```bash
 dig example.com
@@ -65,6 +69,8 @@ Compare answers. Clear your local DNS cache and repeat. Note TTL values.
 
 ### Lab 3.3 - Subnetting drill
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 Solve on paper first, then verify with `ipcalc` or [subnet calculators](https://www.calculator.net/ip-subnet-calculator.html):
 
 1. Split `172.16.0.0/16` into 8 equal subnets. List network, broadcast, first/last host.
@@ -75,6 +81,8 @@ Solve on paper first, then verify with `ipcalc` or [subnet calculators](https://
 **What good looks like:** you get the same answers on paper and in `ipcalc`, and you can explain the /27 answer without the calculator.
 
 ### Lab 3.4 - ARP and MITM observation (lab only)
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 A host-only network has no real gateway, so use two lab VMs as the pair: the **victim** (Windows, `192.168.56.30`) and a **stand-in gateway** (Ubuntu, `192.168.56.20`).
 
@@ -88,6 +96,8 @@ A host-only network has no real gateway, so use two lab VMs as the pair: the **v
 **What good looks like:** you can show the exact two ARP replies that created the MITM and explain why the victim's traffic still worked.
 
 ### Lab 3.5 - TLS inspection
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 1. Capture with Wireshark: `curl https://example.com`.
 2. Filter `tls.handshake`.

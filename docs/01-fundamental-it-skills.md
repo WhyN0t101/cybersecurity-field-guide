@@ -478,6 +478,8 @@ Do not try to memorize port numbers yet. Learn the *conversation* each protocol 
 
 ### Lab 1.1 - Hardware and port inventory
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 1. Open your machine's system information (Windows: **System Information**; Linux: `lscpu`, `lsblk`, `lspci`; macOS: **System Information**).
 2. Record CPU, RAM, disk, NIC model, and firmware/BIOS version.
 3. Photograph or sketch the physical ports you can see.
@@ -489,17 +491,23 @@ Do not try to memorize port numbers yet. Learn the *conversation* each protocol 
 
 ### Lab 1.2 - Troubleshooting drill
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 Have a partner break one thing in a VM (wrong DNS, disabled NIC, blocked port). Without asking what they changed, run the layered triage above and document each check. Time yourself: under 15 minutes is a good first target.
 
 **What good looks like:** your notes show the command you ran and the line of output that changed your mind at each layer, plus one sentence on what you ruled out. If you fixed it in two minutes by guessing, run it again and force yourself through the tree.
 
 ### Lab 1.3 - Document sharing audit
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 In your own cloud account, list every shared file and its link scope. Tighten anything set to "anyone with the link." Write down what you found. This is a tiny but genuine GRC exercise ([05](./05-security-foundations-part-2-governance.md)).
 
 **What good looks like:** for each item you can state who can open it and why that is the right answer, including the ones you left shared.
 
 ### Lab 1.4 - Read a link light
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 Unplug your Ethernet cable, note the adapter status, plug it back in, and watch both the light and the OS state change. Capture the sequence in `Get-NetAdapter` or `ip a` from disconnect to a working address. Two minutes of observation, and the next "no link light" ticket stops being abstract.
 

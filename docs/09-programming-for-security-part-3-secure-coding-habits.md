@@ -92,6 +92,8 @@ except Exception:
 
 ## Reading code you did not write
 
+*Concept only: no lab. Read it once, then apply it in your own lab or project.*
+
 Before you run a script, a package, or a snippet from the internet, read it. Look first for these:
 
 - commands that download and run something (`curl ... | sh`, `Invoke-Expression`, `eval`),

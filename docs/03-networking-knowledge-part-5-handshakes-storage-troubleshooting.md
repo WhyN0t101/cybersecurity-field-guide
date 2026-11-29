@@ -252,6 +252,8 @@ The security consequence is the important part. With NAS, the server enforces fi
 
 ## Reverse proxies and TLS termination
 
+*Concept only: no lab. Read it once, then apply it in your own lab or project.*
+
 A **reverse proxy** (nginx, HAProxy, a cloud load balancer) accepts client connections for a backend service and forwards them on. TLS termination means the proxy performs the TLS handshake and then talks to the backend, often over plain HTTP inside the network.
 
 Three consequences matter for security:
