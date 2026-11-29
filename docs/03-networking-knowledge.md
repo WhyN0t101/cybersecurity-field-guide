@@ -25,13 +25,15 @@ Spend more time here than anywhere else in the first pass.
 
 ## Parts
 
-This chapter is split into 3 parts. Read them in order. The hands-on labs, common mistakes and checklist stay on this page.
+This chapter is split into 5 parts. Read them in order. The hands-on labs, common mistakes and checklist stay on this page.
 
-| Part | Covers | Sections |
-| --- | --- | --- |
-| [Part 1 - Models and addressing](./03-networking-knowledge-part-1-models-and-addressing.md) | OSI, IP addressing, subnetting, topologies, switch/router/VPN | 1-5 |
-| [Part 2 - Services and protocols](./03-networking-knowledge-part-2-services-and-protocols.md) | LAN/WAN, DHCP, DNS, NTP, IPAM, VLAN, NAT, common ports | 6-9 |
-| [Part 3 - Handshakes, storage and troubleshooting](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md) | TCP/TLS handshakes, SSL/TLS basics, NAS and SAN, troubleshooting tools | 10-13 |
+| Part | Covers |
+| --- | --- |
+| [Part 1 - Models and addressing](./03-networking-knowledge-part-1-models-and-addressing.md) | sections 1-3: OSI model, IP terminology, subnetting |
+| [Part 2 - Topologies and devices](./03-networking-knowledge-part-2-topologies-and-devices.md) | sections 4-5: topologies, switches, routers, firewalls, VPNs |
+| [Part 3 - LAN, DHCP and DNS](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md) | sections 6-7: LAN, MAN, WAN, WLAN, DHCP, DNS, NTP, IPAM |
+| [Part 4 - VLAN, NAT and ports](./03-networking-knowledge-part-4-vlan-nat-and-ports.md) | sections 8-9: VLAN, DMZ, ARP, NAT, common protocols and ports |
+| [Part 5 - Handshakes, storage and troubleshooting](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md) | sections 10-13: TCP and TLS handshakes, SSL and TLS, NAS and SAN, troubleshooting tools |
 
 ---
 
@@ -134,6 +136,18 @@ Solve on paper first, then verify with `ipcalc` or [subnet calculators](https://
 - [ ] Protocol Analyzers
 - [ ] Troubleshooting Tools
 - [ ] Common Commands
+
+## References
+
+Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
+
+- [RFC 791, Internet Protocol](https://www.rfc-editor.org/rfc/rfc791)
+- [RFC 793, TCP](https://www.rfc-editor.org/rfc/rfc793)
+- [RFC 1035, DNS](https://www.rfc-editor.org/rfc/rfc1035)
+- [RFC 4632, CIDR](https://www.rfc-editor.org/rfc/rfc4632)
+- [RFC 8446, TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446)
+
+---
 
 ---
 

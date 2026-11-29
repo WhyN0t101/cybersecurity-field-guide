@@ -1,10 +1,12 @@
-# 05 - Security Foundations - Part 2 of 2: Cryptography
+# 05 Security Foundations - Part 3 of 4: Cryptography
 
-[05 - Security Foundations hub](./05-security-foundations.md) · **Part 2 of 2: Cryptography** · [Next: 06 Offensive Security](./06-offensive-security.md)
+[05 Security Foundations hub](./05-security-foundations.md) · **Part 3 of 4: Cryptography** · [Part 4](./05-security-foundations-part-4-protocols-audience-runbooks.md)
 
-> Covers section 12: hashing, password storage, symmetric and asymmetric encryption, Diffie-Hellman, signatures, certificate validation.
+> Covers section 12: hashing, encryption, key exchange, signatures, certificates, post-quantum.
 
 ---
+
+<a id="cryptography-basics"></a>
 
 ## 12. Basics of cryptography
 
@@ -156,7 +158,7 @@ A certificate binds a public key to an identity, signed by a **certificate autho
 
 Common failures: an expired certificate, a name mismatch after a load balancer change, a missing intermediate that works only in the browser that cached it, and a self-signed certificate waved through "just for now."
 
-**PKI in one sentence:** a CA signs a certificate saying "this public key belongs to this name"; your device trusts the CA and checks the chain, hostname, validity, and revocation. See [SSL/TLS basics](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#ssl-tls-basics).
+**PKI in one sentence:** a CA signs a certificate saying "this public key belongs to this name"; your device trusts the CA and checks the chain, hostname, validity, and revocation. See [SSL/TLS basics](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#ssl-tls-basics).
 
 Obfuscation (minified JavaScript, packed binaries, base64 strings) hides code but has no key, so anyone who knows the scheme can reverse it. Base64 is encoding, not encryption. Protect secrets with a secret manager.
 
@@ -178,10 +180,10 @@ Obfuscation (minified JavaScript, packed binaries, base64 strings) hides code bu
 
 ## Post-quantum transition
 
-A large quantum computer running Shor's algorithm would break RSA and elliptic-curve key exchange and signatures. Symmetric ciphers and hashes are weakened by Grover's algorithm but remain usable with larger keys (AES-256, SHA-256 or better). NIST published its first post-quantum standards in August 2024: FIPS 203 (ML-KEM, key encapsulation), FIPS 204 (ML-DSA, signatures), and FIPS 205 (SLH-DSA, hash-based signatures).
+A large quantum computer running Shor's algorithm (efficient factoring and discrete logarithms) would break RSA and elliptic-curve key exchange and signatures. Symmetric ciphers and hashes are weakened by Grover's algorithm (a quadratic speedup for brute-force search) but remain usable with larger keys (AES-256, SHA-256 or better). NIST published its first post-quantum standards in August 2024: FIPS 203 (ML-KEM, key encapsulation), FIPS 204 (ML-DSA, signatures), and FIPS 205 (SLH-DSA, hash-based signatures).
 
 The near-term risk is "harvest now, decrypt later": traffic recorded today with long-lived secrets can be decrypted once a capable machine exists. Actions: inventory where long-lived confidentiality matters, prefer hybrid key exchange (a classical curve plus ML-KEM) where your TLS stack supports it, and track vendor support. Whether a cryptographically relevant quantum computer exists is an empirical question that changes over time; check current expert estimates rather than relying on this guide's date.
 
 ---
 
-**Previous:** [05 Security Foundations](./05-security-foundations.md) · **Next:** [06 - Offensive Security](./06-offensive-security.md)
+**Previous:** [Part 2](./05-security-foundations-part-2-governance.md) · **Next:** [Part 4](./05-security-foundations-part-4-protocols-audience-runbooks.md)

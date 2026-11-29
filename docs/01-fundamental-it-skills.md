@@ -32,7 +32,7 @@ A computer moves data between three places: **storage** (large, persistent, slow
 | Component | What it does | Security relevance |
 | --- | --- | --- |
 | CPU | Executes instructions | Hardware features: TPM, Secure Boot, virtualization extensions (VT-x/AMD-V) |
-| RAM | Working memory | Volatile evidence in forensics; memory dumping ([07](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)) |
+| RAM | Working memory | Volatile evidence in forensics; memory dumping ([07](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)) |
 | Firmware (BIOS/UEFI) | Boots the machine, initializes hardware | Secure Boot, firmware passwords, firmware updates |
 | Storage (SSD/HDD) | Persistent data | Encryption at rest (BitLocker/FileVault/LUKS), secure erase, imaging |
 | NIC | Network interface | MAC address, link speed, promiscuous mode for packet capture |
@@ -54,7 +54,7 @@ Second, the optimizations that make the loop fast leak information. **Speculativ
 
 **RAM** holds running programs and their data in cells that leak charge and must be refreshed thousands of times per second. Cut the power and the contents fade within seconds - usually. The charge does not vanish instantly, and cooling the chips slows the decay, which is the basis of the **cold boot attack**: chill the RAM, move it to another machine, read what is left. Treat "volatile" as "mostly gone, not reliably erased."
 
-Two consequences. Memory is where credentials and keys live while in use, which is why capturing a running machine can matter more than imaging its disk ([07](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)). And when RAM fills, the OS writes pages to a **pagefile** or swap partition, so secrets can land on disk. Full-disk encryption covers the pagefile too, which is one of the quieter reasons to enable it.
+Two consequences. Memory is where credentials and keys live while in use, which is why capturing a running machine can matter more than imaging its disk ([07](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)). And when RAM fills, the OS writes pages to a **pagefile** or swap partition, so secrets can land on disk. Full-disk encryption covers the pagefile too, which is one of the quieter reasons to enable it.
 
 ### Firmware and UEFI
 
@@ -282,7 +282,7 @@ Each answer eliminates a whole layer. You are not guessing; you are bisecting.
 | Name resolves, page fails | Port/firewall/TLS | `curl -v`, `Test-NetConnection` |
 | Slow transfer | Duplex/speed, congestion | `netstat`, interface counters, Wireshark |
 
-Those commands are introduced in [02](./02-operating-systems-and-virtualization.md#common-commands) and used seriously in [03](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#troubleshooting-tools).
+Those commands are introduced in [02](./02-operating-systems-and-virtualization.md#common-commands) and used seriously in [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#troubleshooting-tools).
 
 ### Worked example: "the internet is down"
 
@@ -398,7 +398,7 @@ Most phishing payloads arrive as documents. A modern document is a small program
 
 **Inheritance hides exposure.** A restricted file inside a shared folder is still reachable through the parent. Audit the path, not only the file. Guest accounts outlive the project that invited them; give each an owner and a review date.
 
-Backups are covered in [05 - Backups and resiliency](./05-security-foundations.md#backups-and-resiliency).
+Backups are covered in [05 - Backups and resiliency](./05-security-foundations-part-2-governance.md#backups-and-resiliency).
 
 ---
 
@@ -428,7 +428,7 @@ The **default gateway** is the router you send to when the destination is not on
 
 ### What happens when you type a URL
 
-Hold this sequence in your head. Chapter [03](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#tcp-handshake) turns each step into flags and fields.
+Hold this sequence in your head. Chapter [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#tcp-handshake) turns each step into flags and fields.
 
 1. **Parse.** The browser splits `https://example.com/login` into scheme, host, port (443 by default for HTTPS), and path.
 2. **Check caches.** Browser cache, OS resolver cache, and the hosts file, in that order. A hit skips the next step, which is why a stale entry causes "the site moved but my laptop disagrees."
@@ -495,7 +495,7 @@ Have a partner break one thing in a VM (wrong DNS, disabled NIC, blocked port). 
 
 ### Lab 1.3 - Document sharing audit
 
-In your own cloud account, list every shared file and its link scope. Tighten anything set to "anyone with the link." Write down what you found. This is a tiny but genuine GRC exercise ([05](./05-security-foundations.md#risk-and-compliance)).
+In your own cloud account, list every shared file and its link scope. Tighten anything set to "anyone with the link." Write down what you found. This is a tiny but genuine GRC exercise ([05](./05-security-foundations-part-2-governance.md#risk-and-compliance)).
 
 **What good looks like:** for each item you can state who can open it and why that is the right answer, including the ones you left shared.
 
@@ -529,6 +529,16 @@ Practice-platform topics, covered in [04](./04-certifications-and-deliberate-pra
 
 - [ ] CTFs (Capture the Flag)
 - [ ] HackTheBox / TryHackMe / VulnHub / picoCTF / pwn.college
+
+## References
+
+Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
+
+- [RFC 1918, private IPv4 address space](https://www.rfc-editor.org/rfc/rfc1918)
+- [UEFI specifications](https://uefi.org/specifications)
+- [TCG TPM 2.0 library specification](https://trustedcomputinggroup.org)
+
+---
 
 ---
 

@@ -1,8 +1,8 @@
-# 08 Cloud Security - Part 2 of 2: Storage, IaC and cloud-native
+# 08 Cloud Security - Part 3 of 3: Storage, IaC and cloud-native
 
-[08 Cloud Security hub](./08-cloud-security.md) · **Part 2 of 2: Storage, IaC and cloud-native** · [Chapter labs and checklist](./08-cloud-security.md#hands-on-labs)
+[08 Cloud Security hub](./08-cloud-security.md) · **Part 3 of 3: Storage, IaC and cloud-native** · [Chapter labs and checklist](./08-cloud-security.md#hands-on-labs)
 
-> Covers sections 6-8: storage, infrastructure as code, security in the cloud.
+> Covers sections 6-8: storage, infrastructure as code, security in the cloud, containers, supply chain, secrets, scenarios.
 
 ---
 
@@ -69,7 +69,7 @@ That separation exists because the failure mode is common and silent. One policy
 2. Encrypt at rest and in transit.
 3. Log access.
 4. Auditing: who can change the policy itself?
-5. Versioning and deletion protection for ransomware resilience ([05](./05-security-foundations.md#backups-and-resiliency)).
+5. Versioning and deletion protection for ransomware resilience ([05](./05-security-foundations-part-2-governance.md#backups-and-resiliency)).
 
 Item 4 is the one people skip. If an attacker can call `PutBucketPolicy`, they can undo every other control here, including logging. The identity that can change storage policy should be small, monitored, and separate from the identity that uses the data.
 
@@ -156,7 +156,7 @@ Terraform will perform the following actions:
       + block_public_policy     = true
       + ignore_public_acls      = true
       + restrict_public_buckets = true
-      ...
+      ...   # excerpt: remaining resource blocks omitted
     }
 
 Plan: 2 to add, 0 to change, 0 to destroy.
@@ -219,7 +219,7 @@ Retention is a cost decision with a security consequence. Hot storage is expensi
 
 ### Incident response in the cloud
 
-Cloud IR keeps the phases from [07](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-process) - identify, contain, eradicate, recover, learn - but the mechanics differ in three ways.
+Cloud IR keeps the phases from [07](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-process) - identify, contain, eradicate, recover, learn - but the mechanics differ in three ways.
 
 **You cannot image a serverless function.** There is no disk and no stable host. Evidence comes from API logs, the deployment version that ran, traces, and the platform's records. For a virtual machine you can snapshot the volume, and that snapshot is a real forensic artifact.
 
@@ -245,6 +245,8 @@ Common failures:
 
 Controls: the Pod Security Standards `restricted` profile, `runAsNonRoot`, read-only root filesystems, least-privilege RBAC with periodic audit, token automount disabled where unused, admission policies (OPA Gatekeeper or Kyverno), default-deny network policies, image signing and scanning, and encryption at rest for etcd. Check a service account's effective rights with `kubectl auth can-i --list --as=system:serviceaccount:<namespace>:<name>`.
 
+---
+
 ## Software supply chain: dependencies, provenance, and signing
 
 Your software is assembled from code you did not write: dependencies, build tools, CI runners, and base images. Attacks land at each link: **dependency confusion** (a public package with the name of your private one), typosquatted packages, maintainer account takeover, and a tampered build system (the 2020 SolarWinds incident is the standard example).
@@ -256,6 +258,8 @@ Your software is assembled from code you did not write: dependencies, build tool
 
 Limit: a valid signature proves who signed, not that the source was safe.
 
+---
+
 ## Secrets: design, rotation, and leaks
 
 Secrets are credentials, tokens, and keys. Prefer workload identity: short-lived tokens issued at runtime, so no long-lived key sits in a file or variable. Keep remaining secrets in a secrets manager with access logging and least-privilege scopes. Rotate on a schedule and when personnel change, and test that rotation does not break consumers.
@@ -264,4 +268,38 @@ On exposure, assume compromise. Revoke first, then investigate: check audit logs
 
 ---
 
-**Previous:** [Part 1](./08-cloud-security-part-1-services-and-environments.md) · **Next:** [Chapter labs and checklist](./08-cloud-security.md#hands-on-labs)
+---
+
+## Attack and incident scenarios
+
+Each scenario gives an attack chain, the logs that show it, and a response. Run them only in an account you own and can delete.
+
+### AWS: leaked access key to policy escalation
+
+1. An access key for an IAM user lands in a public repository.
+2. The attacker confirms who the key belongs to with `aws sts get-caller-identity`.
+3. They list the user's permissions and find `iam:CreatePolicyVersion`.
+4. They create a policy version granting `*` and make it the default. The user now has administrator rights.
+
+Detect: CloudTrail `CreatePolicyVersion` and `SetDefaultPolicyVersion` events from an unfamiliar address or user agent, followed by activity no normal user performs. Respond: set the key inactive (`aws iam update-access-key --status Inactive`), delete unexpected policy versions, review every action taken with the key since its first possible exposure, look for new users, roles, and keys the attacker created, then rotate.
+
+### Azure: service principal secret to Key Vault
+
+1. A client secret for an app's service principal sits in a CI variable that a contractor can read.
+2. The attacker signs in as the service principal (`az login --service-principal`).
+3. The principal holds a role that lets it add credentials to another, more privileged application.
+4. The attacker adds a credential to that application and uses it to read secrets from Key Vault.
+
+Detect: Entra ID audit events for adding service principal credentials; sign-in logs for the principal from new locations; Key Vault diagnostic logs showing secret reads outside the normal application pattern. Respond: disable the service principal, remove credentials added since the exposure window, rotate every secret it could read, review role assignments, and move the workload to a managed identity so no secret exists to leak.
+
+### GCP: committed service account key to project IAM change
+
+1. A service account JSON key is committed to a repository.
+2. The attacker authenticates with `gcloud auth activate-service-account --key-file=<file>`.
+3. The account holds a project IAM administration role, so it adds an `Owner` binding for an account the attacker controls.
+
+Detect: Cloud Audit Logs Admin Activity events for `SetIamPolicy` on the project, and key-use events for the service account from unexpected addresses. Respond: delete the key (`gcloud iam service-accounts keys delete`), revert the added binding, review audit logs for the exposure window, and enforce the organization policy that blocks service account key creation (`iam.disableServiceAccountKeyCreation`) so the next key cannot be created at all.
+
+---
+
+**Previous:** [Part 2](./08-cloud-security-part-2-serverless-and-deployment.md) · **Next:** [Chapter labs and checklist](./08-cloud-security.md#hands-on-labs)

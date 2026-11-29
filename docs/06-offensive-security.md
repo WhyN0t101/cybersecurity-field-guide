@@ -111,6 +111,22 @@ Write a 2-3 page pentest report for one lab: executive summary, scope, methodolo
 - [ ] Learn how Malware works and Types
 - [ ] Basics of Reverse Engineering
 
+## References
+
+Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
+
+- [OWASP Top 10:2025](https://owasp.org/Top10/2025/)
+- [OWASP API Security Top 10](https://owasp.org/API-Security/)
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
+- [MITRE ATLAS (AI threats)](https://atlas.mitre.org)
+- [MITRE ATT&CK](https://attack.mitre.org)
+- [LOLBAS project](https://lolbas-project.github.io)
+- [GTFOBins](https://gtfobins.github.io)
+- [BloodHound documentation](https://bloodhound.specterops.io)
+- [NIST SP 800-115, technical security testing guide](https://csrc.nist.gov/pubs/sp/800/115/final)
+
+---
+
 ---
 
 **Previous:** [05 Security Foundations](./05-security-foundations.md) · **Next:** [07 - Defensive Security](./07-defensive-security.md)

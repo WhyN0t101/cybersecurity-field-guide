@@ -274,7 +274,7 @@ What information did I gather? Ports, files, pages, headers, strings.
 ### 2. Vulnerability
 What was wrong, and why did it work? Tie it to a concept:
 [SQLi](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10),
-[broken auth](./05-security-foundations.md#authentication-vs-authorization), etc.
+[broken auth](./05-security-foundations-part-1-principles-and-identity.md#authentication-vs-authorization), etc.
 
 ### 3. Exploitation
 Step-by-step commands, with output. Redact flags if required by the platform.
@@ -401,6 +401,17 @@ The one response that never works is switching platforms. A new platform resets 
 - [ ] VulnHub
 - [ ] picoCTF
 - [ ] pwn.college
+
+## References
+
+Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
+
+- [CompTIA certifications](https://www.comptia.org/certifications)
+- [ISC2 CISSP](https://www.isc2.org/certifications/cissp)
+- [OffSec certifications](https://www.offsec.com/)
+- [Hack The Box](https://www.hackthebox.com)
+
+---
 
 ---
 

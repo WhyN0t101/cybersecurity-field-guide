@@ -191,6 +191,15 @@ This chapter is a career layer rather than a topic block. Your completion check:
 - [ ] Can answer 10 technical and 3 scenario questions without notes.
 - [ ] Have a 30-day application plan.
 
+## References
+
+Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
+
+- [ISC2 Code of Ethics](https://www.isc2.org/Ethics)
+- [CompTIA certifications](https://www.comptia.org/certifications)
+
+---
+
 ---
 
 **Previous:** [09 Programming for Security](./09-programming-for-security.md) · **Next:** [11 - Capstone Projects](./11-capstone-projects.md)

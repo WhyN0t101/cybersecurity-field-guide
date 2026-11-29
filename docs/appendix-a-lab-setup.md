@@ -300,7 +300,7 @@ The lab is a collection of deliberately vulnerable software. The host is the one
 - Do not store real personal files in lab VMs.
 - Use a separate host user account for lab work if you can.
 - Keep hypervisor and guest additions updated.
-- For malware analysis: disconnect NAT adapter, disable shared folders and clipboard, take a fresh snapshot, and use a dedicated analysis VM ([07](./07-defensive-security-part-3-hunting-forensics-malware.md#malware-analysis)).
+- For malware analysis: disconnect NAT adapter, disable shared folders and clipboard, take a fresh snapshot, and use a dedicated analysis VM ([07](./07-defensive-security-part-4-hunting-forensics-malware.md#malware-analysis)).
 - Check whether the machine is employer-managed before installing a hypervisor. "It is only a lab" is not a defense in a policy investigation.
 
 ---
@@ -362,6 +362,16 @@ Three traps. A failed `ping` does not mean the network is down; Windows Firewall
 - [ ] NAT disconnected for any malware/exploitation lab.
 - [ ] `targets.md` written with IPs and credentials.
 - [ ] One target app (DVWA or Juice Shop) running.
+
+## References
+
+Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
+
+- [VirtualBox user manual](https://www.virtualbox.org/manual/)
+- [Proxmox VE documentation](https://pve.proxmox.com/wiki/Main_Page)
+- [Splunk documentation](https://help.splunk.com)
+
+---
 
 ---
 

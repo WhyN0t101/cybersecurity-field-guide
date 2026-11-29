@@ -159,6 +159,14 @@ Before you leave this chapter, you should be able to:
 - [ ] Create your notes repository and one note using the template above.
 - [ ] Write down a realistic weekly time budget and protect it.
 
+## References
+
+Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
+
+- [NIST SP 800-61 Rev. 3, incident response recommendations](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
+
+---
+
 ---
 
 **Previous:** [Guide home](../README.md) · **Next:** [01 - Fundamental IT Skills](./01-fundamental-it-skills.md)

@@ -13,7 +13,7 @@ Nearly every security tool runs on Linux, most corporate endpoints run Windows, 
 - Privilege escalation, persistence, and forensics are **OS-specific**. A technique that works on Linux has a Windows and a macOS cousin, and an investigator who knows only one misses evidence.
 - Logs, permissions, processes, and scheduled tasks differ by OS, so "what does normal look like" is a per-platform question.
 - A lab that is not isolated can damage your host or leak traffic to your real network.
-- Understanding hypervisors is a prerequisite for [cloud security](./08-cloud-security.md) and [malware analysis](./07-defensive-security-part-3-hunting-forensics-malware.md#malware-analysis). Every cloud instance is a VM, and every sandbox is a VM that you hope contains the sample.
+- Understanding hypervisors is a prerequisite for [cloud security](./08-cloud-security.md) and [malware analysis](./07-defensive-security-part-4-hunting-forensics-malware.md#malware-analysis). Every cloud instance is a VM, and every sandbox is a VM that you hope contains the sample.
 
 ---
 
@@ -377,7 +377,7 @@ Troubleshooting sequence on any OS: **identify → theory → test → fix → v
 
 ## 8. Common commands
 
-These appear again in [03](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#troubleshooting-tools) and [07](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools), so learn them here once. For each, know what it asks the system, not just what it prints.
+These appear again in [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#troubleshooting-tools) and [07](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools), so learn them here once. For each, know what it asks the system, not just what it prints.
 
 | Command | What it actually queries | Example |
 | --- | --- | --- |
@@ -587,12 +587,24 @@ For each command in the table above, run the Linux and Windows variant (where it
 - [ ] esxi
 - [ ] proxmox
 
-**Troubleshooting tools (first pass; deep dive in [03](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#troubleshooting-tools))**
+**Troubleshooting tools (first pass; deep dive in [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#troubleshooting-tools))**
 
 - [ ] Packet Sniffers
 - [ ] Port Scanners
 - [ ] Protocol Analyzers
 - [ ] Troubleshooting Tools
+
+## References
+
+Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
+
+- [Linux man pages (man7.org)](https://man7.org/linux/man-pages/)
+- [systemd manual pages](https://www.freedesktop.org/software/systemd/man/)
+- [icacls command reference (Microsoft Learn)](https://learn.microsoft.com/windows-server/administration/windows-commands/icacls)
+- [Apple Platform Security guide](https://support.apple.com/guide/security/welcome/web)
+- [VirtualBox user manual](https://www.virtualbox.org/manual/)
+
+---
 
 ---
 

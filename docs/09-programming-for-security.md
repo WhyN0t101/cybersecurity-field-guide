@@ -94,6 +94,19 @@ Put all scripts in a Git repo with a README, examples, and tests. This becomes e
 - [ ] Bash
 - [ ] Power Shell
 
+## References
+
+Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
+
+- [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/)
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org)
+- [Python subprocess documentation](https://docs.python.org/3/library/subprocess.html)
+- [PowerShell documentation (Microsoft Learn)](https://learn.microsoft.com/powershell/)
+- [Go security policy and reporting](https://go.dev/security)
+- [GNU Bash manual](https://www.gnu.org/software/bash/manual/)
+
+---
+
 ---
 
 **Previous:** [08 Cloud Security](./08-cloud-security.md) · **Next:** [10 - Specializations & Career](./10-specializations-and-career.md)
