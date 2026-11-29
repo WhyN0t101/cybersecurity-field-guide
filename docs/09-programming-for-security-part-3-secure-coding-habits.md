@@ -21,7 +21,7 @@ Whatever the language:
 7. **Log security events, not sensitive data**.
 8. **Keep functions small and testable**.
 
-These habits directly prevent the OWASP issues in [06](./06-offensive-security.md#web-based-attacks-and-owasp10).
+These habits directly prevent the OWASP issues in [06](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10).
 
 ### Three defenses people confuse
 
@@ -87,6 +87,12 @@ except Exception:
 **7. Log security events, not sensitive data.** Log the event, actor, resource, result, and a correlation ID. Never log passwords, session tokens, full card numbers, or complete request bodies. Logs are widely readable, shipped to third parties, and retained for years.
 
 **8. Keep functions small and testable.** A 300-line function that parses, validates, authorizes, and writes cannot be tested in pieces, so nobody tests it. Pure functions with explicit inputs and outputs are the ones that get covered, and covered code is where bugs are caught before deployment.
+
+---
+
+### Secret scanning in practice
+
+Run a secret scanner (gitleaks or trufflehog are common) as a pre-commit hook and in CI, and scan existing history once to find past leaks. The design and rotation rules for secrets are in [08 part 2](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#secrets-design-rotation-and-leaks).
 
 ---
 

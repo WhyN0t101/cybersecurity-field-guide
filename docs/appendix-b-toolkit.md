@@ -40,14 +40,14 @@ A catalogue of the tools referenced in the guide, grouped by job. Learn **one to
 
 | Tool | Purpose | Where |
 | --- | --- | --- |
-| Kali Linux / ParrotOS | Attacker distro | [06](./06-offensive-security.md#hacking-distros-and-tools) |
+| Kali Linux / ParrotOS | Attacker distro | [06](./06-offensive-security-part-1-attacks-and-web.md#hacking-distros-and-tools) |
 | Burp Suite / OWASP ZAP | Web proxy and request manipulation | [06](./06-offensive-security.md#lab-62-web-attacks-in-dvwa--owasp-juice-shop) |
-| Metasploit Framework | Exploitation framework | [06](./06-offensive-security.md#exploit-frameworks) |
-| searchsploit / ExploitDB | Public exploit lookup | [06](./06-offensive-security.md#exploit-frameworks) |
-| Hashcat / John the Ripper | Password cracking (lab only) | [06](./06-offensive-security.md#attack-types) |
-| LinPEAS / WinPEAS | Privilege escalation enumeration | [06](./06-offensive-security.md#privilege-escalation) |
-| sqlmap | SQL injection automation | [06](./06-offensive-security.md#web-based-attacks-and-owasp10) |
-| Feroxbuster / dirsearch | Content discovery | [06](./06-offensive-security.md#hacking-distros-and-tools) |
+| Metasploit Framework | Exploitation framework | [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md#exploit-frameworks) |
+| searchsploit / ExploitDB | Public exploit lookup | [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md#exploit-frameworks) |
+| Hashcat / John the Ripper | Password cracking (lab only) | [06](./06-offensive-security-part-1-attacks-and-web.md#attack-types) |
+| LinPEAS / WinPEAS | Privilege escalation enumeration | [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md#privilege-escalation) |
+| sqlmap | SQL injection automation | [06](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10) |
+| Feroxbuster / dirsearch | Content discovery | [06](./06-offensive-security-part-1-attacks-and-web.md#hacking-distros-and-tools) |
 | pwntools | Exploit development in Python | [09](./09-programming-for-security-part-1-python-and-bash.md#python) |
 | DVWA / Juice Shop / Metasploitable | Vulnerable targets | [Appendix A](./appendix-a-lab-setup.md#install-the-target-applications) |
 
@@ -75,12 +75,12 @@ A catalogue of the tools referenced in the guide, grouped by job. Learn **one to
 
 | Tool | Purpose | Where |
 | --- | --- | --- |
-| Terraform | Infrastructure as Code | [08](./08-cloud-security.md#infrastructure-as-code) |
+| Terraform | Infrastructure as Code | [08](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#infrastructure-as-code) |
 | Prowler / ScoutSuite | Cloud configuration auditing | [08](./08-cloud-security.md#lab-82-public-bucket-audit) |
-| checkov / tfsec | IaC security scanning | [08](./08-cloud-security.md#infrastructure-as-code) |
+| checkov / trivy config | IaC security scanning (tfsec is now part of Trivy) | [08](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#infrastructure-as-code) |
 | CloudGoat | Deliberately vulnerable AWS lab | [08](./08-cloud-security.md#lab-85-cloudgoat-scenario) |
 | AWS CloudTrail / Azure Activity / GCP Audit Logs | Cloud audit logging | [08](./08-cloud-security.md#lab-83-cloudtrail--audit-log-investigation) |
-| GuardDuty / Defender for Cloud / SCC | Cloud threat detection | [08](./08-cloud-security.md#common-environments) |
+| GuardDuty / Defender for Cloud / SCC | Cloud threat detection | [08](./08-cloud-security-part-1-services-and-environments.md#common-environments) |
 | Snyk / Dependabot | Dependency scanning | [09](./09-programming-for-security-part-3-secure-coding-habits.md#secure-coding-habits) |
 
 ---
@@ -110,6 +110,16 @@ A catalogue of the tools referenced in the guide, grouped by job. Learn **one to
 | pwn.college | Low-level exploitation | [04](./04-certifications-and-deliberate-practice.md#ctf-platforms) |
 | PortSwigger Web Security Academy | Free web security labs | [04](./04-certifications-and-deliberate-practice.md#ctf-platforms) |
 | OverTheWire | CLI/CTF fundamentals | [04](./04-certifications-and-deliberate-practice.md#ctf-platforms) |
+
+---
+
+## Areas outside the core chapters
+
+Mobile and embedded security get no full chapter here. Start with the standards and guides below:
+
+- **OWASP MASVS and MASTG**: mobile app verification standard and testing guide.
+- **Android** and **Apple platform** security documentation: the authoritative description of each OS's controls.
+- **OWASP IoT Top 10**: common flaws in connected devices.
 
 ---
 

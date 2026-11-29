@@ -12,7 +12,7 @@
 
 An incident is an event that has actually harmed, or is about to harm, confidentiality, integrity, or availability. Response is the organized attempt to limit that harm and learn from it.
 
-The six-phase model below is the **SANS** breakdown, which is what most operational teams use. NIST SP 800-61 groups the same work into four phases (Preparation; Detection and Analysis; Containment, Eradication and Recovery; Post-Incident Activity). The phases are the same work; only the grouping differs. Know both, because interviewers ask.
+The six-phase model below is the **SANS** breakdown, which is what most operational teams use. NIST SP 800-61 Rev. 2 groups the same work into four phases (Preparation; Detection and Analysis; Containment, Eradication and Recovery; Post-Incident Activity). Rev. 3 (2025) moves incident response onto the CSF 2.0 functions. The phases are the same work; only the grouping differs. Know both, because interviewers ask.
 
 ```mermaid
 flowchart LR
@@ -119,6 +119,15 @@ A middle path is common: contain the *outbound* channel (block the C2 domain) wh
 
 <a id="incident-response-tools"></a>
 
+### Communicating during an incident
+
+Three audiences need three different messages from the same facts:
+- **Responders:** timeline, indicators, actions taken, and the owner of each open action.
+- **Executives:** impact, decisions needed from them, and the time of the next update.
+- **External parties (customers, regulators, the public):** what is confirmed, what is not yet known, and what you are doing. Legal reviews these before release.
+
+Rules that hold across incidents: one incident commander who makes the decisions; a fixed update cadence during active response (for example hourly); separate confirmed facts from hypotheses in every message; no public speculation about cause or attacker identity; and a dated log of decisions. Some regulators set disclosure deadlines measured in days, and the clock can start before the investigation finishes. Check which rules apply to you before the incident, not during it.
+
 ## 7. Tools for incident response and discovery
 
 You should be comfortable with both the Linux/Windows CLI tools and the GUI tools listed in [02](./02-operating-systems-and-virtualization.md#common-commands).
@@ -147,7 +156,10 @@ You should be comfortable with both the Linux/Windows CLI tools and the GUI tool
 ```bash
 # Identify the device, then image it to a file on separate, larger storage
 lsblk
-dd if=/dev/sdb of=/evidence/host01.dd bs=64K conv=noerror,sync status=progress
+dd if=/dev/sdb of=/evidence/host01.dd bs=64K status=progress
+
+# Failing media: use ddrescue, which keeps a log of bad sectors
+ddrescue -n /dev/sdb /evidence/host01.dd /evidence/host01.log
 
 # Hash the source and the image; they must match
 sha256sum /dev/sdb
@@ -156,7 +168,7 @@ sha256sum /evidence/host01.dd
 
 - `if=` and `of=` are input and output. The input is the *device*, not a mounted filesystem - never image a mounted volume, because the OS writes to it while you read.
 - `bs=64K` sets the block size. Larger blocks are faster; the exact value does not affect correctness.
-- `conv=noerror,sync` keeps going past read errors and pads short reads with zeros, so the output stays aligned with the source. Without it, a single bad sector aborts the whole image.
+- Plain `dd` stops at the first read error. `conv=noerror,sync` looks like a fix, but `sync` pads failed reads with zeros, so the image silently differs from the source where sectors were unreadable. On failing media use `ddrescue` with a log file, and record every bad sector in your notes: a hash match then means something.
 - `status=progress` prints throughput, which matters when you are imaging a terabyte under time pressure.
 
 Hashing twice serves two purposes. The hash of the source proves what you copied; the hash of the image proves the copy is identical. Recording both, with timestamps, is what lets you say in court or in an audit that the evidence was not altered. A **write blocker** - a hardware bridge that permits reads and physically refuses writes - is what makes the first hash meaningful on a live device.
@@ -206,6 +218,22 @@ This is why "sandbox says clean" is a data point, not a clearance.
 **Caution:** submitting files or URLs to public services can leak sensitive data to a third party and notify the attacker (via VT "livehunt" signals). Check your organization's policy first.
 
 ---
+
+### Email authentication: SPF, DKIM, DMARC
+
+SMTP does not check who sends a message. Three DNS-published checks add that, and they answer different questions:
+
+- **SPF** lists the hosts allowed to send for a domain. The receiver checks the connecting IP against the list. It checks the envelope sender (`MAIL FROM`), not the `From:` header a user sees. Limit: ten DNS lookups per evaluation.
+- **DKIM** signs headers and body with a private key. The public key sits in DNS under a selector. A valid signature proves the content was not altered and which domain signed it. It survives forwarding better than SPF.
+- **DMARC** ties the two to the visible `From:` domain. It requires SPF or DKIM to *align* with that domain, then applies a policy (`none`, `quarantine`, `reject`) and sends reports to `rua`. DMARC is the only one of the three that addresses the header the user reads.
+
+```dns
+example.com.                  TXT "v=spf1 include:_spf.mail.example -all"
+mail._domainkey.example.com.  TXT "v=DKIM1; k=rsa; p=<public key>"
+_dmarc.example.com.           TXT "v=DMARC1; p=reject; rua=mailto:dmarc@example.com"
+```
+
+Roll DMARC out in stages: `p=none` with reports for a few weeks, then `quarantine`, then `reject`, fixing legitimate senders at each step. Spoofed mail against your domain should fail DMARC; that failure is also your detection signal.
 
 <a id="threat-intelligence-and-osint"></a>
 

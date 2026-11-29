@@ -241,7 +241,7 @@ iface vmbr1 inet static
 4. Verify from a guest: `ping 10.10.10.1` works, and `ping 8.8.8.8` fails once `net0` is disconnected.
 5. Snapshot before installing anything: `qm snapshot <vmid> baseline --description "clean install"`. Restore with `qm rollback <vmid> baseline`.
 
-Use ZFS for storage if you can (cheap checksummed snapshots); otherwise `local-lvm` snapshots are fine. Do not add VLAN-aware bridges until you are ready for [VLAN hopping](./06-offensive-security.md#common-attacks) exercises: a misconfigured trunk is a real path between segments.
+Use ZFS for storage if you can (cheap checksummed snapshots); otherwise `local-lvm` snapshots are fine. Do not add VLAN-aware bridges until you are ready for [VLAN hopping](./06-offensive-security-part-1-attacks-and-web.md#common-attacks) exercises: a misconfigured trunk is a real path between segments.
 
 ---
 
@@ -252,7 +252,7 @@ Use ZFS for storage if you can (cheap checksummed snapshots); otherwise `local-l
 | Target | Install | Used in |
 | --- | --- | --- |
 | DVWA | LAMP stack + DVWA source on Ubuntu | [06 Lab 6.2](./06-offensive-security.md#lab-62-web-attacks-in-dvwa--owasp-juice-shop) |
-| OWASP Juice Shop | `docker run -p 3000:3000 bkimminich/juice-shop:v20.1.1` (pin the tag; check Docker Hub for newer) | [06](./06-offensive-security.md#web-based-attacks-and-owasp10) |
+| OWASP Juice Shop | `docker run -p 3000:3000 bkimminich/juice-shop:v20.1.1` (pin the tag; check Docker Hub for newer) | [06](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10) |
 | Metasploitable 3 | Built from Rapid7's GitHub repo with Vagrant (needs ~65 GB free disk, 4.5 GB RAM); Metasploitable 2 is a lighter fallback | [06 Lab 6.3](./06-offensive-security.md#lab-63-exploitation-with-metasploit) |
 | VulnHub images | Download OVA, import, set network to labnet | [04](./04-certifications-and-deliberate-practice.md#ctf-platforms) |
 | Splunk Free / Wazuh | Install on a fourth VM or host | [07 Lab 7.1](./07-defensive-security.md#lab-71-log-analysis-in-splunk--wazuh) |

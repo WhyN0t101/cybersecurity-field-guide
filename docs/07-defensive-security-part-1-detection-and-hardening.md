@@ -4,6 +4,10 @@
 
 > Covers sections 1-5: IDS/IPS, hardening, logs, SIEM/SOAR, detection engineering.
 
+**Why it matters.** Detection is only as good as the data behind it and the sensor that sees the traffic. This part explains what each control sees and misses, so you can read an alert critically rather than trust it.
+
+**Before you start:** [03 part 1](./03-networking-knowledge-part-1-models-and-addressing.md) (addresses, ports) and [05 part 2](./05-security-foundations-part-2-cryptography.md) (TLS basics) make sections 1 and 3 easier.
+
 ---
 
 <a id="ids-ips"></a>
@@ -551,6 +555,14 @@ falsepositives:
 Why `-enc ` has a trailing space: PowerShell accepts any unambiguous prefix of `-EncodedCommand`, so `-enc`, `-enco`, and `-e` all work. Matching `-enc` without a space would also match `-EncodedCommand` (fine) but a bare `-e` would match far too much, so the trailing space bounds it. The known false positives are real: SCCM, Intune, and several backup products routinely pass Base64 scripts, and an installer that calls PowerShell with encoded arguments is not an attack. The tuning path is to exclude the specific parent process (`Image|endswith: '\ccmexec.exe'`) rather than dropping the rule.
 
 The general principle: **detections should describe behavior, not artifacts.** A rule for a specific file hash is dead the next time the malware is rebuilt. A rule for "Office spawns PowerShell which makes an outbound connection" survives because the behavior is the attack.
+
+---
+
+### Detection as code and coverage
+
+Treat detection rules as software. Store them in git, review changes in pull requests, test each rule against recorded events (a known attack that must fire, and a benign sample that must not), and deploy through CI. Each release gate needs a false-positive note, a test, and a severity.
+
+Coverage: tag each rule with its ATT&CK technique, then export the mapping as a layer for **ATT&CK Navigator** to see gaps. Rules are portable when written in Sigma and converted to each SIEM's query language at deploy time. Warning: a coverage percentage measures rules written, not attacks caught. Confirm coverage with purple-team tests.
 
 ---
 

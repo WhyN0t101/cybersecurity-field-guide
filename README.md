@@ -64,7 +64,7 @@ Labs are **optional**. A topic counts as understood when you can explain it in y
 | 03 | [Networking](./docs/03-networking-knowledge.md) | OSI, IP and subnetting, DNS/DHCP/NAT, protocols, TLS, troubleshooting |
 | 04 | [Certifications & practice](./docs/04-certifications-and-deliberate-practice.md) | Cert paths, CTFs, deliberate practice |
 | 05 | [Security foundations](./docs/05-security-foundations.md) | CIA, authentication, zero trust, risk, backups, frameworks, metrics |
-| 05b | [Cryptography](./docs/05-security-foundations-part-2-cryptography.md) | Hashing, KDFs, modes, key exchange, signatures, certificates |
+| 05 P2 | [Cryptography (part 2 of 2)](./docs/05-security-foundations-part-2-cryptography.md) | Hashing, KDFs, modes, key exchange, signatures, certificates |
 | 06 | [Offensive security](./docs/06-offensive-security.md) | Rules of engagement, attack types, web attacks, privilege escalation, malware |
 | 07 | [Defensive security](./docs/07-defensive-security.md) | Detection, logs, SIEM, incident response, forensics, threat intel |
 | 08 | [Cloud security](./docs/08-cloud-security.md) | Shared responsibility, IAM, storage, IaC, AWS / Azure / GCP |
@@ -78,7 +78,7 @@ Labs are **optional**. A topic counts as understood when you can explain it in y
 | E | [Acronyms](./docs/appendix-e-acronyms.md) | Every acronym in the guide, expanded |
 | – | [Topic index](./docs/topic-index.md) | Every subtopic, mapped to its section |
 
-Chapters 03, 07 and 09 are split into parts, and chapter 05 has a cryptography part. Each chapter page lists its parts.
+Chapters 03, 06, 07, 08 and 09 are split into parts, and chapter 05 has a cryptography part. Each chapter page lists its parts.
 
 ---
 
@@ -115,7 +115,7 @@ Read one section at a time. Explain it back in two sentences. Write a five-minut
 - `- [x]` you can explain the concept in your own words, including how it works and why it matters
 - Add a `📓` note next to items you have written a note or writeup for
 
-Labs are optional practice. A topic counts as understood once you can explain it; you do not need a lab to tick a box. The [topic index](./docs/topic-index.md) is the flattened checklist (about 320 checkboxes, including group headings).
+Labs are optional practice. A topic counts as understood once you can explain it; you do not need a lab to tick a box. The [topic index](./docs/topic-index.md) is the flattened checklist (about 336 checkboxes, including group headings).
 
 ---
 
@@ -143,7 +143,7 @@ python tools/check_links.py
 
 ## Ethics and scope
 
-Everything here assumes **authorized lab environments or systems you own**. The offensive chapters state rules of engagement on purpose: see [06 - Rules of engagement](./docs/06-offensive-security.md#rules-of-engagement). Never scan, probe, or exploit systems you do not own or have written permission to test.
+Everything here assumes **authorized lab environments or systems you own**. The offensive chapters state rules of engagement on purpose: see [06 - Rules of engagement](./docs/06-offensive-security-part-1-attacks-and-web.md#rules-of-engagement). Never scan, probe, or exploit systems you do not own or have written permission to test.
 
 ---
 

@@ -228,7 +228,7 @@ You do not need to memorize release history. You do need to know:
 - which build you are testing against (write it in every report),
 - feature differences that change security behavior, e.g. SMBv1 defaults, TLS versions, PowerShell versions, kernel features.
 
-Support windows are where people get it wrong. Windows client versions get roughly a decade of servicing, Windows Server gets five years mainstream plus five extended, Linux distributions range from 9 months to 5 years depending on release model, and macOS gets about three years of security updates. An out-of-support machine will never receive a fix for the next vulnerability, so the only remediation is replacement.
+Support windows are where people get it wrong. a Windows client feature release gets 24 months of servicing on Home and Pro, and 36 months on Enterprise and Education; Windows Server gets five years mainstream plus five extended, Linux distributions range from 9 months to 5 years depending on release model, and macOS gets about three years of security updates. An out-of-support machine will never receive a fix for the next vulnerability, so the only remediation is replacement.
 
 Version differences also change what you can test. SMBv1 disabled by default changes which exploits work. PowerShell 5.1 versus 7 changes logging. A kernel with KASLR and SMEP changes which privilege escalation techniques succeed. Recording `uname -a`, `sw_vers`, or `winver` in every lab note costs ten seconds and prevents a class of "it worked yesterday" confusion.
 
@@ -507,8 +507,8 @@ See [Appendix A](./appendix-a-lab-setup.md) for a concrete build, including the 
 
 1. Install VirtualBox or Proxmox.
 2. Create:
-   - **Kali Linux** (attacker), 2-4 GB RAM, 40 GB disk.
-   - **Ubuntu Server** (target), 2 GB RAM, 20 GB disk.
+   - **Kali Linux** (attacker), 4 GB RAM, 50 GB disk.
+   - **Ubuntu Server** (target), 2 GB RAM, 25 GB disk.
    - **Windows evaluation** (enterprise target), 4 GB RAM, 80 GB disk (Windows 11 requires at least 64 GB).
 3. For each: enable NAT for internet, add a host-only/inner network for lab traffic.
 4. Take a clean snapshot named `baseline`.

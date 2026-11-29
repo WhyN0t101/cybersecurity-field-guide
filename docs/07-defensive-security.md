@@ -121,7 +121,7 @@ Scan your lab subnet with OpenVAS/Nessus. Take the top 10 findings and rank them
 - [ ] Basics of Threat Intel, OSINT
 - [ ] Basics of Vulnerability Management
 - [ ] Operating System Hardening (see [02](./02-operating-systems-and-virtualization.md#permissions))
-- [ ] Learn how Malware works and Types (see [06](./06-offensive-security.md#malware))
+- [ ] Learn how Malware works and Types (see [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md#malware))
 
 ---
 

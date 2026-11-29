@@ -61,7 +61,7 @@ Every capstone lives in your [portfolio repo](./10-specializations-and-career.md
 
 **Steps:**
 
-1. Write a rules-of-engagement document for your own app ([06](./06-offensive-security.md#rules-of-engagement)).
+1. Write a rules-of-engagement document for your own app ([06](./06-offensive-security-part-1-attacks-and-web.md#rules-of-engagement)).
 2. Deploy OWASP Juice Shop or DVWA in an isolated VM.
 3. Recon: enumerate endpoints, parameters, technologies, and headers.
 4. Test at least 6 vulnerability classes: SQLi, XSS, CSRF, IDOR, SSRF (if available), broken auth.
@@ -86,7 +86,7 @@ Every capstone lives in your [portfolio repo](./10-specializations-and-career.md
 
 **Goal:** analyze a sample safely and produce actionable detections.
 
-**Build on:** [07](./07-defensive-security-part-3-hunting-forensics-malware.md#malware-analysis), [06](./06-offensive-security.md#reverse-engineering).
+**Build on:** [07](./07-defensive-security-part-3-hunting-forensics-malware.md#malware-analysis), [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md#reverse-engineering).
 
 **Steps:**
 

@@ -68,7 +68,7 @@ The attack each weakness enables:
 | Open or WPS-enabled network | WPS PIN brute force, or plaintext capture | Disable WPS, never use open Wi-Fi for credentials |
 | Rogue AP with the same SSID | Credential capture, traffic interception | WIPS, 802.1X, client certificate validation |
 
-Weak Wi-Fi config leads to [evil twin, deauth, and rogue AP attacks](./06-offensive-security.md#common-attacks). The pattern to remember: the wireless layer authenticates the *device to the network*, and only 802.1X with server certificate validation also authenticates the *network to the device*. Without that second direction, an evil twin is always possible.
+An attacker can run an [evil twin, deauth, and rogue AP attacks](./06-offensive-security-part-1-attacks-and-web.md#common-attacks). The pattern to remember: the wireless layer authenticates the *device to the network*, and only 802.1X with server certificate validation also authenticates the *network to the device*. Without that second direction, an evil twin is always possible.
 
 ---
 
@@ -171,7 +171,7 @@ example.com.        300     IN      A       203.0.113.10
 
 (That address is from a documentation range, used for illustration.) Read the header: `rd` means recursion desired, `ra` means recursion available, `status: NOERROR` means the name exists. `NXDOMAIN` means it does not. An empty answer with `NOERROR` means the name exists but has no record of that type.
 
-**Attacks.** DNS has no built-in authentication, so an on-path attacker who can guess the transaction ID and source port can inject a forged answer before the real one arrives - **cache poisoning**. **DNS tunneling** encodes data in query names (long random labels, TXT or NULL records) to exfiltrate or to reach a command-and-control server; the tell is unusual query volume and label length, not a blocked port. **Typosquatting** registers names one keystroke away. **DNSSEC** signs records so a resolver can verify them, but it does not encrypt anything and is far from universally deployed. **DoH/DoT** encrypt the query in transit, which protects privacy and simultaneously defeats DNS-based monitoring - a genuine trade-off, not a free win. See [attacks](./06-offensive-security.md#common-attacks) and [DNSSEC](./05-security-foundations.md#secure-vs-unsecure-protocols).
+**Attacks.** DNS has no built-in authentication, so an on-path attacker who can guess the transaction ID and source port can inject a forged answer before the real one arrives - **cache poisoning**. **DNS tunneling** encodes data in query names (long random labels, TXT or NULL records) to exfiltrate or to reach a command-and-control server; the tell is unusual query volume and label length, not a blocked port. **Typosquatting** registers names one keystroke away. **DNSSEC** signs records so a resolver can verify them, but it does not encrypt anything and is far from universally deployed. **DoH/DoT** encrypt the query in transit, which protects privacy and simultaneously defeats DNS-based monitoring - a genuine trade-off, not a free win. See [attacks](./06-offensive-security-part-1-attacks-and-web.md#common-attacks) and [DNSSEC](./05-security-foundations.md#secure-vs-unsecure-protocols).
 
 ### NTP: why time is a security dependency
 
@@ -358,6 +358,23 @@ You do not need to memorize hundreds of ports. Three sources, in order of author
 3. **Nmap's `nmap-services`** - frequency data ("how often is this port open in the wild"), which is more useful than the official assignment when you are prioritizing a scan.
 
 If a port is not in any list, it is unassigned, which does not mean unused - it means the assignment is unofficial.
+
+---
+
+### Industrial networks (OT and ICS) in one picture
+
+Industrial control systems drive physical processes through controllers (PLCs), supervised by HMIs and SCADA servers. The Purdue model separates them by level:
+
+| Level | What lives there | Boundary to the level above |
+| --- | --- | --- |
+| 0 | Sensors and actuators | Field wiring |
+| 1 | PLCs and controllers | Control network |
+| 2 | HMI and SCADA supervision | OT DMZ |
+| 3 | Site operations, historians | Firewall to enterprise |
+| 3.5 | DMZ between IT and OT | Strict rules both ways |
+| 4-5 | Enterprise IT | Internet edge |
+
+**Modbus** (TCP port 502) has no authentication and no encryption: any client that can reach it can read and write coils and registers. Controls: segment at each boundary, use a DMZ and unidirectional gateways where data should only leave the plant, allowlist function codes, and never expose port 502 to the internet (internet scans find these routinely). Availability outranks confidentiality here: a running process cannot be patched on a whim, so compensating controls and maintenance windows carry the load.
 
 ---
 

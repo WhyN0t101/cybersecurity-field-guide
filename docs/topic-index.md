@@ -4,7 +4,7 @@
 
 Every **subtopic label** in the guide, mapped to the chapter and section where it is covered. Use this as the master progress checklist. A topic is done when you can explain it in your own words. The labs are optional practice, not a completion requirement.
 
-> This index has one checkbox per subtopic and per group heading (322 checkboxes). Labels recur across branches (for example `DNS`, `Firewall`); each is listed under the section where it is taught, not once per occurrence.
+> This index has one checkbox per subtopic and per group heading (336 checkboxes). Labels recur across branches (for example `DNS`, `Firewall`); each is listed under the section where it is taught, not once per occurrence.
 
 ## [01 - Fundamental IT Skills](./01-fundamental-it-skills.md)
 
@@ -183,6 +183,8 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 - [ ] [Port Scanners](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#troubleshooting-tools)
 - [ ] [Protocol Analyzers](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#troubleshooting-tools)
 - [ ] [Troubleshooting Tools](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#troubleshooting-tools)
+- [ ] [Industrial networks (OT and ICS)](./03-networking-knowledge-part-2-services-and-protocols.md#industrial-networks-ot-and-ics-in-one-picture)
+
 
 ## [04 - Certifications & Deliberate Practice](./04-certifications-and-deliberate-practice.md)
 
@@ -317,93 +319,101 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 ### Runbooks
 
 - [ ] [Understand Concept of Runbooks](./05-security-foundations.md#runbooks)
+- [ ] [Threat modeling: STRIDE and LINDDUN](./05-security-foundations.md#threat-modeling-with-stride-and-linddun)
+- [ ] [OAuth 2.0 and OpenID Connect](./05-security-foundations.md#oauth-20-and-openid-connect-delegated-access-and-token-theft)
+- [ ] [Third-party and vendor risk](./05-security-foundations.md#third-party-and-vendor-risk)
+- [ ] [Post-quantum transition](./05-security-foundations-part-2-cryptography.md#post-quantum-transition)
+
 
 ## [06 - Offensive Security](./06-offensive-security.md)
 
 ### Hacking Distros And Tools
 
-- [ ] [Kali Linux](./06-offensive-security.md#hacking-distros-and-tools)
-- [ ] [ParrotOS](./06-offensive-security.md#hacking-distros-and-tools)
-- [ ] [Common Distros for hacking](./06-offensive-security.md#hacking-distros-and-tools)
-- [ ] [Understand Common Hacking Tools](./06-offensive-security.md#hacking-distros-and-tools)
+- [ ] [Kali Linux](./06-offensive-security-part-1-attacks-and-web.md#hacking-distros-and-tools)
+- [ ] [ParrotOS](./06-offensive-security-part-1-attacks-and-web.md#hacking-distros-and-tools)
+- [ ] [Common Distros for hacking](./06-offensive-security-part-1-attacks-and-web.md#hacking-distros-and-tools)
+- [ ] [Understand Common Hacking Tools](./06-offensive-security-part-1-attacks-and-web.md#hacking-distros-and-tools)
 
 ### Exploit Frameworks
 
-- [ ] [Understand Common Exploit Frameworks](./06-offensive-security.md#exploit-frameworks)
+- [ ] [Understand Common Exploit Frameworks](./06-offensive-security-part-2-exploitation-malware-and-ai.md#exploit-frameworks)
 
 ### Rules Of Engagement
 
-- [ ] [Penetration Testing Rules of Engagement](./06-offensive-security.md#rules-of-engagement)
+- [ ] [Penetration Testing Rules of Engagement](./06-offensive-security-part-1-attacks-and-web.md#rules-of-engagement)
 
 ### Threat Classification
 
-- [ ] [Zero Day](./06-offensive-security.md#threat-classification)
-- [ ] [Known vs Unknown](./06-offensive-security.md#threat-classification)
-- [ ] [APT](./06-offensive-security.md#threat-classification)
-- [ ] [Understand Threat Classification](./06-offensive-security.md#threat-classification)
-- [ ] [Zero day](./06-offensive-security.md#threat-classification)
+- [ ] [Zero Day](./06-offensive-security-part-1-attacks-and-web.md#threat-classification)
+- [ ] [Known vs Unknown](./06-offensive-security-part-1-attacks-and-web.md#threat-classification)
+- [ ] [APT](./06-offensive-security-part-1-attacks-and-web.md#threat-classification)
+- [ ] [Understand Threat Classification](./06-offensive-security-part-1-attacks-and-web.md#threat-classification)
+- [ ] [Zero day](./06-offensive-security-part-1-attacks-and-web.md#threat-classification)
 
 ### Attack Types
 
-- [ ] [Phishing](./06-offensive-security.md#attack-types)
-- [ ] [Whaling](./06-offensive-security.md#attack-types)
-- [ ] [Whishing](./06-offensive-security.md#attack-types)
-- [ ] [Smishing](./06-offensive-security.md#attack-types)
-- [ ] [Spam vs Spim](./06-offensive-security.md#attack-types)
-- [ ] [Impersonation](./06-offensive-security.md#attack-types)
-- [ ] [Reconnaissance](./06-offensive-security.md#attack-types)
-- [ ] [Social Engineering](./06-offensive-security.md#attack-types)
-- [ ] [Shoulder Surfing](./06-offensive-security.md#attack-types)
-- [ ] [Tailgating](./06-offensive-security.md#attack-types)
-- [ ] [Dumpster Diving](./06-offensive-security.md#attack-types)
-- [ ] [Watering Hole Attack](./06-offensive-security.md#attack-types)
-- [ ] [Drive by Attack](./06-offensive-security.md#attack-types)
-- [ ] [Typo Squatting](./06-offensive-security.md#attack-types)
-- [ ] [Brute Force vs Password Spray](./06-offensive-security.md#attack-types)
-- [ ] [Attack Types and Differences](./06-offensive-security.md#attack-types)
-- [ ] [Pass the Hash](./06-offensive-security.md#attack-types)
+- [ ] [Phishing](./06-offensive-security-part-1-attacks-and-web.md#attack-types)
+- [ ] [Whaling](./06-offensive-security-part-1-attacks-and-web.md#attack-types)
+- [ ] [Vishing (listed as "Whishing" in the reference list)](./06-offensive-security-part-1-attacks-and-web.md#attack-types)
+- [ ] [Smishing](./06-offensive-security-part-1-attacks-and-web.md#attack-types)
+- [ ] [Spam vs Spim](./06-offensive-security-part-1-attacks-and-web.md#attack-types)
+- [ ] [Impersonation](./06-offensive-security-part-1-attacks-and-web.md#attack-types)
+- [ ] [Reconnaissance](./06-offensive-security-part-1-attacks-and-web.md#attack-types)
+- [ ] [Social Engineering](./06-offensive-security-part-1-attacks-and-web.md#attack-types)
+- [ ] [Shoulder Surfing](./06-offensive-security-part-1-attacks-and-web.md#attack-types)
+- [ ] [Tailgating](./06-offensive-security-part-1-attacks-and-web.md#attack-types)
+- [ ] [Dumpster Diving](./06-offensive-security-part-1-attacks-and-web.md#attack-types)
+- [ ] [Watering Hole Attack](./06-offensive-security-part-1-attacks-and-web.md#attack-types)
+- [ ] [Drive by Attack](./06-offensive-security-part-1-attacks-and-web.md#attack-types)
+- [ ] [Typo Squatting](./06-offensive-security-part-1-attacks-and-web.md#attack-types)
+- [ ] [Brute Force vs Password Spray](./06-offensive-security-part-1-attacks-and-web.md#attack-types)
+- [ ] [Attack Types and Differences](./06-offensive-security-part-1-attacks-and-web.md#attack-types)
+- [ ] [Pass the Hash](./06-offensive-security-part-1-attacks-and-web.md#attack-types)
 
 ### Common Attacks
 
-- [ ] [DoS vs DDoS](./06-offensive-security.md#common-attacks)
-- [ ] [MITM](./06-offensive-security.md#common-attacks)
-- [ ] [CSRF](./06-offensive-security.md#common-attacks)
-- [ ] [Spoofing](./06-offensive-security.md#common-attacks)
-- [ ] [SQL Injection](./06-offensive-security.md#common-attacks)
-- [ ] [XSS](./06-offensive-security.md#common-attacks)
-- [ ] [Evil Twin](./06-offensive-security.md#common-attacks)
-- [ ] [VLAN Hopping](./06-offensive-security.md#common-attacks)
-- [ ] [Deauth Attack](./06-offensive-security.md#common-attacks)
-- [ ] [DNS Poisoning](./06-offensive-security.md#common-attacks)
-- [ ] [Replay Attack](./06-offensive-security.md#common-attacks)
-- [ ] [Rogue Access Point](./06-offensive-security.md#common-attacks)
-- [ ] [Buffer Overflow](./06-offensive-security.md#common-attacks)
-- [ ] [Memory Leak](./06-offensive-security.md#common-attacks)
-- [ ] [Directory Traversal](./06-offensive-security.md#common-attacks)
-- [ ] [Common Attacks](./06-offensive-security.md#common-attacks)
+- [ ] [DoS vs DDoS](./06-offensive-security-part-1-attacks-and-web.md#common-attacks)
+- [ ] [MITM](./06-offensive-security-part-1-attacks-and-web.md#common-attacks)
+- [ ] [CSRF](./06-offensive-security-part-1-attacks-and-web.md#common-attacks)
+- [ ] [Spoofing](./06-offensive-security-part-1-attacks-and-web.md#common-attacks)
+- [ ] [SQL Injection](./06-offensive-security-part-1-attacks-and-web.md#common-attacks)
+- [ ] [XSS](./06-offensive-security-part-1-attacks-and-web.md#common-attacks)
+- [ ] [Evil Twin](./06-offensive-security-part-1-attacks-and-web.md#common-attacks)
+- [ ] [VLAN Hopping](./06-offensive-security-part-1-attacks-and-web.md#common-attacks)
+- [ ] [Deauth Attack](./06-offensive-security-part-1-attacks-and-web.md#common-attacks)
+- [ ] [DNS Poisoning](./06-offensive-security-part-1-attacks-and-web.md#common-attacks)
+- [ ] [Replay Attack](./06-offensive-security-part-1-attacks-and-web.md#common-attacks)
+- [ ] [Rogue Access Point](./06-offensive-security-part-1-attacks-and-web.md#common-attacks)
+- [ ] [Buffer Overflow](./06-offensive-security-part-1-attacks-and-web.md#common-attacks)
+- [ ] [Memory Leak](./06-offensive-security-part-1-attacks-and-web.md#common-attacks)
+- [ ] [Directory Traversal](./06-offensive-security-part-1-attacks-and-web.md#common-attacks)
+- [ ] [Common Attacks](./06-offensive-security-part-1-attacks-and-web.md#common-attacks)
 
 ### Web Based Attacks And Owasp10
 
-- [ ] [Web Based Attacks and OWASP10](./06-offensive-security.md#web-based-attacks-and-owasp10)
+- [ ] [Web Based Attacks and OWASP10](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10)
 
 ### Privilege Escalation
 
-- [ ] [Privilege Escalation](./06-offensive-security.md#privilege-escalation)
+- [ ] [Privilege Escalation](./06-offensive-security-part-2-exploitation-malware-and-ai.md#privilege-escalation)
 
 ### Malware
 
-- [ ] [Learn how Malware works and Types](./06-offensive-security.md#malware)
+- [ ] [Learn how Malware works and Types](./06-offensive-security-part-2-exploitation-malware-and-ai.md#malware)
 
 ### Reverse Engineering
 
-- [ ] [Basics of Reverse Engineering](./06-offensive-security.md#reverse-engineering)
+- [ ] [Basics of Reverse Engineering](./06-offensive-security-part-2-exploitation-malware-and-ai.md#reverse-engineering)
 
 ### Unintended Purposes
 
-- [ ] [LOLBAS](./06-offensive-security.md#unintended-purposes)
-- [ ] [GTFOBINS](./06-offensive-security.md#unintended-purposes)
-- [ ] [WADCOMS](./06-offensive-security.md#unintended-purposes)
-- [ ] [Using tools for Unintended Purposes](./06-offensive-security.md#unintended-purposes)
+- [ ] [LOLBAS](./06-offensive-security-part-2-exploitation-malware-and-ai.md#unintended-purposes)
+- [ ] [GTFOBINS](./06-offensive-security-part-2-exploitation-malware-and-ai.md#unintended-purposes)
+- [ ] [WADCOMS](./06-offensive-security-part-2-exploitation-malware-and-ai.md#unintended-purposes)
+- [ ] [Using tools for Unintended Purposes](./06-offensive-security-part-2-exploitation-malware-and-ai.md#unintended-purposes)
+- [ ] [API security](./06-offensive-security-part-1-attacks-and-web.md#api-security)
+- [ ] [AI and LLM application security](./06-offensive-security-part-2-exploitation-malware-and-ai.md#12-ai-and-llm-application-security)
+
 
 ## [07 - Defensive Security](./07-defensive-security.md)
 
@@ -499,73 +509,82 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 
 - [ ] [Understand Basics of Forensics](./07-defensive-security-part-3-hunting-forensics-malware.md#forensics)
 
-### Malware Analysis
+### Endpoint and Network Controls
 
-- [ ] [Antivirus](./07-defensive-security-part-3-hunting-forensics-malware.md#malware-analysis)
-- [ ] [Antimalware](./07-defensive-security-part-3-hunting-forensics-malware.md#malware-analysis)
-- [ ] [EDR](./07-defensive-security-part-3-hunting-forensics-malware.md#malware-analysis)
-- [ ] [DLP](./07-defensive-security-part-3-hunting-forensics-malware.md#malware-analysis)
-- [ ] [HIPS](./07-defensive-security-part-3-hunting-forensics-malware.md#malware-analysis)
-- [ ] [NIDS](./07-defensive-security-part-3-hunting-forensics-malware.md#malware-analysis)
-- [ ] [NIPS](./07-defensive-security-part-3-hunting-forensics-malware.md#malware-analysis)
-- [ ] [Host Based Firewall](./07-defensive-security-part-3-hunting-forensics-malware.md#malware-analysis)
-- [ ] [Sandboxing](./07-defensive-security-part-3-hunting-forensics-malware.md#malware-analysis)
-- [ ] [Firewall & Nextgen Firewall](./07-defensive-security-part-3-hunting-forensics-malware.md#malware-analysis)
-- [ ] [Understand the following Terms](./07-defensive-security-part-3-hunting-forensics-malware.md#malware-analysis)
+- [ ] [Antivirus](./07-defensive-security-part-1-detection-and-hardening.md#endpoint-security-terms)
+- [ ] [Antimalware](./07-defensive-security-part-1-detection-and-hardening.md#endpoint-security-terms)
+- [ ] [EDR](./07-defensive-security-part-1-detection-and-hardening.md#endpoint-security-terms)
+- [ ] [DLP](./07-defensive-security-part-1-detection-and-hardening.md#endpoint-security-terms)
+- [ ] [HIPS](./07-defensive-security-part-1-detection-and-hardening.md#endpoint-security-terms)
+- [ ] [NIDS](./07-defensive-security-part-1-detection-and-hardening.md#ids-ips)
+- [ ] [NIPS](./07-defensive-security-part-1-detection-and-hardening.md#ids-ips)
+- [ ] [Host Based Firewall](./07-defensive-security-part-1-detection-and-hardening.md#host-firewalls-and-os-hardening)
+- [ ] [Sandboxing](./07-defensive-security-part-1-detection-and-hardening.md#endpoint-security-terms)
+- [ ] [Firewall & Nextgen Firewall](./07-defensive-security-part-1-detection-and-hardening.md#host-firewalls-and-os-hardening)
+- [ ] [Understand the following Terms](./07-defensive-security-part-1-detection-and-hardening.md#endpoint-security-terms)
 
 ### Vulnerability Management
 
 - [ ] [Basics of Vulnerability Management](./07-defensive-security-part-3-hunting-forensics-malware.md#vulnerability-management)
+- [ ] [Email authentication: SPF, DKIM, DMARC](./07-defensive-security-part-2-incident-response-and-intel.md#email-authentication-spf-dkim-dmarc)
+- [ ] [Detection as code and coverage](./07-defensive-security-part-1-detection-and-hardening.md#detection-as-code-and-coverage)
+- [ ] [Linux forensic artifacts](./07-defensive-security-part-3-hunting-forensics-malware.md#linux-forensic-artifacts)
+- [ ] [Prioritizing what to patch first](./07-defensive-security-part-3-hunting-forensics-malware.md#prioritizing-what-to-patch-first)
+- [ ] [Communicating during an incident](./07-defensive-security-part-2-incident-response-and-intel.md#communicating-during-an-incident)
+- [ ] [Containers and Kubernetes](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#containers-and-kubernetes)
+- [ ] [Software supply chain](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#software-supply-chain-dependencies-provenance-and-signing)
+- [ ] [Secrets: design, rotation, and leaks](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#secrets-design-rotation-and-leaks)
+
 
 ## [08 - Cloud Security](./08-cloud-security.md)
 
 ### Cloud Services
 
-- [ ] [SaaS](./08-cloud-security.md#cloud-services)
-- [ ] [PaaS](./08-cloud-security.md#cloud-services)
-- [ ] [IaaS](./08-cloud-security.md#cloud-services)
-- [ ] [Understand Cloud Services](./08-cloud-security.md#cloud-services)
+- [ ] [SaaS](./08-cloud-security-part-1-services-and-environments.md#cloud-services)
+- [ ] [PaaS](./08-cloud-security-part-1-services-and-environments.md#cloud-services)
+- [ ] [IaaS](./08-cloud-security-part-1-services-and-environments.md#cloud-services)
+- [ ] [Understand Cloud Services](./08-cloud-security-part-1-services-and-environments.md#cloud-services)
 
 ### Cloud Models
 
-- [ ] [Private](./08-cloud-security.md#cloud-models)
-- [ ] [Public](./08-cloud-security.md#cloud-models)
-- [ ] [Hybrid](./08-cloud-security.md#cloud-models)
-- [ ] [Cloud Models](./08-cloud-security.md#cloud-models)
+- [ ] [Private](./08-cloud-security-part-1-services-and-environments.md#cloud-models)
+- [ ] [Public](./08-cloud-security-part-1-services-and-environments.md#cloud-models)
+- [ ] [Hybrid](./08-cloud-security-part-1-services-and-environments.md#cloud-models)
+- [ ] [Cloud Models](./08-cloud-security-part-1-services-and-environments.md#cloud-models)
 
 ### Serverless
 
-- [ ] [Understand the Concept of Serverless](./08-cloud-security.md#serverless)
+- [ ] [Understand the Concept of Serverless](./08-cloud-security-part-1-services-and-environments.md#serverless)
 
 ### Deployment Flow
 
-- [ ] [Understand the basics and general flow of deploying in the cloud](./08-cloud-security.md#deployment-flow)
+- [ ] [Understand the basics and general flow of deploying in the cloud](./08-cloud-security-part-1-services-and-environments.md#deployment-flow)
 
 ### Common Environments
 
-- [ ] [AWS](./08-cloud-security.md#common-environments)
-- [ ] [GCP](./08-cloud-security.md#common-environments)
-- [ ] [Azure](./08-cloud-security.md#common-environments)
-- [ ] [Common Cloud Environments](./08-cloud-security.md#common-environments)
+- [ ] [AWS](./08-cloud-security-part-1-services-and-environments.md#common-environments)
+- [ ] [GCP](./08-cloud-security-part-1-services-and-environments.md#common-environments)
+- [ ] [Azure](./08-cloud-security-part-1-services-and-environments.md#common-environments)
+- [ ] [Common Cloud Environments](./08-cloud-security-part-1-services-and-environments.md#common-environments)
 
 ### Cloud Storage
 
-- [ ] [S3](./08-cloud-security.md#cloud-storage)
-- [ ] [Dropbox](./08-cloud-security.md#cloud-storage)
-- [ ] [Box](./08-cloud-security.md#cloud-storage)
-- [ ] [OneDrive](./08-cloud-security.md#cloud-storage)
-- [ ] [Google Drive](./08-cloud-security.md#cloud-storage)
-- [ ] [Common Cloud Storage](./08-cloud-security.md#cloud-storage)
+- [ ] [S3](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#cloud-storage)
+- [ ] [Dropbox](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#cloud-storage)
+- [ ] [Box](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#cloud-storage)
+- [ ] [OneDrive](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#cloud-storage)
+- [ ] [Google Drive](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#cloud-storage)
+- [ ] [Common Cloud Storage](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#cloud-storage)
 
 ### Infrastructure As Code
 
-- [ ] [Understand the concept of Infrastructure as Code](./08-cloud-security.md#infrastructure-as-code)
+- [ ] [Understand the concept of Infrastructure as Code](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#infrastructure-as-code)
 
 ### Concept Of Cloud Security
 
-- [ ] [Understand the Concept of Security in the Cloud](./08-cloud-security.md#concept-of-cloud-security)
-- [ ] [Understand the differences between cloud and on-premises](./08-cloud-security.md#concept-of-cloud-security)
-- [ ] [Cloud Skills and Knowledge](./08-cloud-security.md#concept-of-cloud-security)
+- [ ] [Understand the Concept of Security in the Cloud](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#concept-of-cloud-security)
+- [ ] [Understand the differences between cloud and on-premises](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#concept-of-cloud-security)
+- [ ] [Cloud Skills and Knowledge](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#concept-of-cloud-security)
 
 ## [09 - Programming for Security](./09-programming-for-security.md)
 
@@ -592,6 +611,11 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 ### Powershell
 
 - [ ] [Power Shell](./09-programming-for-security-part-2-powershell-js-go-c.md#powershell)
+
+
+### Appendix B
+
+- [ ] [Mobile and IoT pointers](./appendix-b-toolkit.md#areas-outside-the-core-chapters)
 
 ## Completion
 

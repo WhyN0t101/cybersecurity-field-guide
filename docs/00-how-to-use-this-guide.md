@@ -133,7 +133,7 @@ Every core chapter has the same shape:
 
 Anchors are explicit (e.g. `#rules-of-engagement`) so the [topic index](./topic-index.md) links stay stable.
 
-Very long chapters ([03](./03-networking-knowledge.md), [07](./07-defensive-security.md), [09](./09-programming-for-security.md)) are split into numbered parts, and [05](./05-security-foundations.md) moves its cryptography section into a part of its own. The chapter page keeps the introduction, the labs, the common mistakes and the checklist, and links to each part in order.
+Very long chapters ([03](./03-networking-knowledge.md), [06](./06-offensive-security.md), [07](./07-defensive-security.md), [08](./08-cloud-security.md), [09](./09-programming-for-security.md)) are split into numbered parts, and [05](./05-security-foundations.md) moves its cryptography section into a part of its own. The chapter page keeps the introduction, the labs, the common mistakes and the checklist, and links to each part in order.
 
 ---
 
@@ -145,7 +145,7 @@ Very long chapters ([03](./03-networking-knowledge.md), [07](./07-defensive-secu
 | Tutorial hopping           | Finish a chapter's labs before opening another resource                                              |
 | No notes                   | Write the 5-minute note even when the lab "went fine"                                                |
 | Copy-pasting commands      | Type commands manually twice; read `--help` once                                                     |
-| Testing without permission | Use only your lab or written-scope targets; see [06](./06-offensive-security.md#rules-of-engagement) |
+| Testing without permission | Use only your lab or written-scope targets; see [06](./06-offensive-security-part-1-attacks-and-web.md#rules-of-engagement) |
 | Cert-first ordering        | Take [04](./04-certifications-and-deliberate-practice.md) *alongside* 01-03, not instead of labs     |
 
 ---
