@@ -25,13 +25,14 @@ A second theme runs through everything here: **you are making trade-offs, not el
 
 ## Parts
 
-This chapter is split into 3 parts. Read them in order. The hands-on labs, common mistakes and checklist stay on this page.
+This chapter is split into 4 parts. Read them in order. The hands-on labs, common mistakes and checklist stay on this page.
 
-| Part | Covers | Sections |
-| --- | --- | --- |
-| [Part 1 - Detection and hardening](./07-defensive-security-part-1-detection-and-hardening.md) | IDS/IPS, hardening, logs, SIEM/SOAR, detection engineering | 1-5 |
-| [Part 2 - Incident response and intelligence](./07-defensive-security-part-2-incident-response-and-intel.md) | IR process, IR tools, triage tools, threat intel and OSINT | 6-9 |
-| [Part 3 - Hunting, forensics, malware and vulnerabilities](./07-defensive-security-part-3-hunting-forensics-malware.md) | Threat hunting, forensics, malware analysis, vulnerability management, runbooks | 10-14 |
+| Part | Covers |
+| --- | --- |
+| [Part 1 - Hardening and IDS/IPS](./07-defensive-security-part-1-detection-and-hardening.md) | sections 1-2: IDS and IPS, hardening concepts, email authentication |
+| [Part 2 - Logs, SIEM and detection](./07-defensive-security-part-2-logs-siem-and-detection.md) | sections 3-5: logs, SIEM and SOAR, detection engineering |
+| [Part 3 - Incident response and intelligence](./07-defensive-security-part-3-incident-response-and-intel.md) | sections 6-9: incident response, tools, triage, threat intel |
+| [Part 4 - Hunting, forensics, malware and vulnerabilities](./07-defensive-security-part-4-hunting-forensics-malware.md) | sections 10-14: threat hunting, forensics, malware, vulnerabilities, runbooks |
 
 ---
 
@@ -122,6 +123,24 @@ Scan your lab subnet with OpenVAS/Nessus. Take the top 10 findings and rank them
 - [ ] Basics of Vulnerability Management
 - [ ] Operating System Hardening (see [02](./02-operating-systems-and-virtualization.md#permissions))
 - [ ] Learn how Malware works and Types (see [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md#malware))
+
+## References
+
+Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
+
+- [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
+- [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+- [FIRST EPSS](https://www.first.org/epss)
+- [FIRST CVSS](https://www.first.org/cvss/)
+- [Sigma rules](https://github.com/SigmaHQ/sigma)
+- [Sysmon (Microsoft Learn)](https://learn.microsoft.com/sysinternals/downloads/sysmon)
+- [YARA documentation](https://virustotal.github.io/yara/)
+- [RFC 7208, SPF](https://www.rfc-editor.org/rfc/rfc7208)
+- [RFC 6376, DKIM](https://www.rfc-editor.org/rfc/rfc6376)
+- [RFC 7489, DMARC](https://www.rfc-editor.org/rfc/rfc7489)
+- [MITRE ATT&CK](https://attack.mitre.org)
+
+---
 
 ---
 

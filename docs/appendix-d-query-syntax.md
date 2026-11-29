@@ -1,6 +1,6 @@
 # Appendix D - Detection Query Syntax
 
-[Guide home](../README.md) · [Previous: Appendix C - Glossary](./appendix-c-glossary.md) · [Chapter 07 part 1](./07-defensive-security-part-1-detection-and-hardening.md#siem-soar)
+[Guide home](../README.md) · [Previous: Appendix C - Glossary](./appendix-c-glossary.md) · [Chapter 07 part 1](./07-defensive-security-part-2-logs-siem-and-detection.md#siem-soar)
 
 Side-by-side query examples for the detection described in chapter 07. Read the SPL clauses first, then compare the KQL version. The same logic appears in every SIEM; only the syntax changes.
 
@@ -64,6 +64,15 @@ Both queries answer the same question and both have the same weakness: a legitim
 ## Further reading
 
 - [Must Learn KQL](https://github.com/rod-trent/MustLearnKQL) by Rod Trent (MIT license): a 21-part KQL series with examples and an eBook. Part 20 covers a first Microsoft Sentinel analytics rule. Most parts cover general KQL rather than security detection, so use it for query syntax and pair it with the detection logic in this appendix.
+
+## References
+
+Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
+
+- [Splunk SPL search reference](https://docs.splunk.com/Documentation/Splunk/latest/SearchReference)
+- [Kusto Query Language (Microsoft Learn)](https://learn.microsoft.com/kusto/query/)
+
+---
 
 ---
 

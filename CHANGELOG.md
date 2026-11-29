@@ -12,6 +12,45 @@ All notable changes to the guide. Dates are when the change was made.
 - Appendix C (glossary) checked for accuracy but not every term.
 - Chapters 10 and 11 read once; rubric wording and tool names not all verified.
 
+## 2026-11-29 (split round)
+
+### Split
+
+- `03` networking: five parts (models and addressing; topologies and devices; LAN, DHCP and DNS; VLAN, NAT and ports; handshakes, storage and troubleshooting).
+- `05` security foundations: four parts plus cryptography (principles and identity; governance and operations; cryptography; protocols, audience and runbooks).
+- `07` defensive security: four parts (hardening and IDS/IPS, now including email authentication; logs, SIEM and detection; incident response and intelligence; hunting, forensics, malware and vulnerabilities).
+- `08` cloud security: three parts (services and models; serverless and deployment; storage, IaC, containers, supply chain, secrets, scenarios).
+
+### Fixed
+
+- Anchors, file links, and topic index remapped to the new part files; link check reports 0 broken.
+- A section lost during the `08` split (AWS, Azure, GCP scenarios) was restored from the original text.
+- Azure and GCP commands verified against vendor docs; `iam.managed.disableServiceAccountKeyCreation` added as the managed successor.
+- Dead reference (PTES) removed.
+
+## 2026-11-29 (depth round)
+
+### Added
+
+- Detection: Sysmon event guide (`07` part 1); YARA rules with tuning (`07` part 3).
+- Cloud: AWS, Azure, and GCP attack and incident scenarios with detection and response (`08` part 2).
+- AppSec: secure SDLC, SAST, DAST, dependency security (`09` part 3).
+- Identity: Active Directory and Entra ID attack paths and defenses (`06` part 2, section 13); enterprise network layout.
+- Practice: appendix F, lab ladder in three levels across seven tracks.
+- Validation: a References section on every chapter hub, linking RFCs, NIST, OWASP, MITRE, and vendor documentation.
+
+### Fixed
+
+- Forward references: EPSS and BOLA defined before use.
+- Runbook definition kept in one place (`07` part 3, section 14).
+- Topic index: entries placed in chapter sections; checkbox count corrected.
+
+### Open items
+
+- External reference URLs were chosen from memory and are not checked by `tools/check_links.py`; check them before publishing.
+- Word-count guideline still exceeded in 05 main, 07 part 1, 08 part 1, 03 parts 1-2.
+- Email authentication still sits under "Common tools" in `07` part 2.
+
 ## 2026-11-29 (second round)
 
 ### Added

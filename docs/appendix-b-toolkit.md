@@ -10,14 +10,14 @@ A catalogue of the tools referenced in the guide, grouped by job. Learn **one to
 
 | Tool | Purpose | Where |
 | --- | --- | --- |
-| Wireshark | GUI protocol analyzer | [03](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#troubleshooting-tools), [07](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools) |
+| Wireshark | GUI protocol analyzer | [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#troubleshooting-tools), [07](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools) |
 | tcpdump | CLI packet capture | [02](./02-operating-systems-and-virtualization.md#common-commands) |
-| `dig` / `nslookup` | DNS queries | [03](./03-networking-knowledge-part-2-services-and-protocols.md#functions-of-each) |
-| `ping` / `traceroute` | Reachability and path | [03](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#troubleshooting-tools) |
+| `dig` / `nslookup` | DNS queries | [03](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md#functions-of-each) |
+| `ping` / `traceroute` | Reachability and path | [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#troubleshooting-tools) |
 | `netstat` / `ss` | Connections and listeners | [02](./02-operating-systems-and-virtualization.md#common-commands) |
-| `arp` | IP ↔ MAC mapping | [03](./03-networking-knowledge-part-2-services-and-protocols.md#vlan-dmz-arp-nat) |
+| `arp` | IP ↔ MAC mapping | [03](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#vlan-dmz-arp-nat) |
 | `curl` | HTTP requests | [02](./02-operating-systems-and-virtualization.md#common-commands) |
-| Nmap | Host discovery and port scanning | [03](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#troubleshooting-tools), [06](./06-offensive-security.md#lab-61-nmap-and-service-enumeration) |
+| Nmap | Host discovery and port scanning | [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#troubleshooting-tools), [06](./06-offensive-security.md#lab-61-nmap-and-service-enumeration) |
 | ipcalc / subnet calculator | Subnetting verification | [03](./03-networking-knowledge-part-1-models-and-addressing.md#subnetting) |
 
 ---
@@ -57,17 +57,17 @@ A catalogue of the tools referenced in the guide, grouped by job. Learn **one to
 
 | Tool | Purpose | Where |
 | --- | --- | --- |
-| Splunk Free / Microsoft Sentinel / Wazuh | SIEM | [07](./07-defensive-security-part-1-detection-and-hardening.md#siem-soar) |
-| Sigma | Generic detection rule format | [07](./07-defensive-security-part-1-detection-and-hardening.md#detection-engineering) |
+| Splunk Free / Microsoft Sentinel / Wazuh | SIEM | [07](./07-defensive-security-part-2-logs-siem-and-detection.md#siem-soar) |
+| Sigma | Generic detection rule format | [07](./07-defensive-security-part-2-logs-siem-and-detection.md#detection-engineering) |
 | Sysmon | Detailed Windows telemetry | [07](./07-defensive-security-part-1-detection-and-hardening.md#logs) |
-| YARA | Malware pattern matching | [07](./07-defensive-security-part-3-hunting-forensics-malware.md#malware-analysis) |
+| YARA | Malware pattern matching | [07](./07-defensive-security-part-4-hunting-forensics-malware.md#malware-analysis) |
 | Snort / Suricata | IDS/IPS | [07](./07-defensive-security-part-1-detection-and-hardening.md#ids-ips) |
 | OSSEC / Wazuh agent | HIDS | [07](./07-defensive-security-part-1-detection-and-hardening.md#ids-ips) |
 | Autopsy | Disk forensics | [07](./07-defensive-security.md#lab-74-disk-image-and-timeline) |
-| FTK Imager / `dd` | Forensic imaging | [07](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools) |
-| WinPmem / `memdump` | Memory acquisition | [07](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools) |
+| FTK Imager / `dd` | Forensic imaging | [07](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools) |
+| WinPmem / `memdump` | Memory acquisition | [07](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools) |
 | OpenVAS / Nessus | Vulnerability scanning | [07](./07-defensive-security.md#lab-75-vulnerability-scan-and-prioritization) |
-| VirusTotal / urlscan / any.run / Joe Sandbox | Enrichment and sandboxing | [07](./07-defensive-security-part-2-incident-response-and-intel.md#common-tools) |
+| VirusTotal / urlscan / any.run / Joe Sandbox | Enrichment and sandboxing | [07](./07-defensive-security-part-3-incident-response-and-intel.md#common-tools) |
 
 ---
 
@@ -75,12 +75,12 @@ A catalogue of the tools referenced in the guide, grouped by job. Learn **one to
 
 | Tool | Purpose | Where |
 | --- | --- | --- |
-| Terraform | Infrastructure as Code | [08](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#infrastructure-as-code) |
+| Terraform | Infrastructure as Code | [08](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#infrastructure-as-code) |
 | Prowler / ScoutSuite | Cloud configuration auditing | [08](./08-cloud-security.md#lab-82-public-bucket-audit) |
-| checkov / trivy config | IaC security scanning (tfsec is now part of Trivy) | [08](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#infrastructure-as-code) |
+| checkov / trivy config | IaC security scanning (tfsec is now part of Trivy) | [08](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#infrastructure-as-code) |
 | CloudGoat | Deliberately vulnerable AWS lab | [08](./08-cloud-security.md#lab-85-cloudgoat-scenario) |
 | AWS CloudTrail / Azure Activity / GCP Audit Logs | Cloud audit logging | [08](./08-cloud-security.md#lab-83-cloudtrail--audit-log-investigation) |
-| GuardDuty / Defender for Cloud / SCC | Cloud threat detection | [08](./08-cloud-security-part-1-services-and-environments.md#common-environments) |
+| GuardDuty / Defender for Cloud / SCC | Cloud threat detection | [08](./08-cloud-security-part-2-serverless-and-deployment.md#common-environments) |
 | Snyk / Dependabot | Dependency scanning | [09](./09-programming-for-security-part-3-secure-coding-habits.md#secure-coding-habits) |
 
 ---

@@ -90,9 +90,27 @@ except Exception:
 
 ---
 
+## Secure development lifecycle and testing
+
+### Secure SDLC
+
+Security is a set of gates in the development flow, not a final review. The gates that pay off most: a threat model at design time (see [05, threat modeling](./05-security-foundations-part-1-principles-and-identity.md#threat-modeling-with-stride-and-linddun)), security requirements written as testable acceptance criteria, code review with a security checklist, automated scanning in CI, and a release decision that records any accepted risk and its owner. The OWASP Application Security Verification Standard (ASVS) gives the test requirements to write those criteria against.
+
+### Static analysis (SAST)
+
+SAST reads source code (or compiled code) without running it. It finds patterns: string-built SQL, `shell=True` with user input, unchecked deserialization. Strengths: early, fast, points at a line. Limits: it cannot see runtime configuration or business logic, and it reports false positives that teams stop reading unless triage is fast. Run it on every pull request, track each rule's false-positive rate, and suppress only with a recorded reason.
+
+### Dynamic analysis (DAST)
+
+DAST tests the running application from outside, as an attacker would: it sends crafted requests and checks responses. It sees configuration, headers, and real routing that SAST misses, but only finds what its probes reach. Run it against a staging environment with authenticated scans enabled, because most interesting endpoints sit behind login.
+
+### Dependency security
+
+Most application code is third-party. Use a software composition analysis tool (or the ecosystem's audit command) on every build, pin versions with a lockfile, review new direct dependencies before adding them, and prefer packages with a maintained release history. A vulnerability in a transitive dependency is still your vulnerability; the SBOM from [08 part 2](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#software-supply-chain-dependencies-provenance-and-signing) tells you where it sits.
+
 ### Secret scanning in practice
 
-Run a secret scanner (gitleaks or trufflehog are common) as a pre-commit hook and in CI, and scan existing history once to find past leaks. The design and rotation rules for secrets are in [08 part 2](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#secrets-design-rotation-and-leaks).
+Run a secret scanner (gitleaks or trufflehog are common) as a pre-commit hook and in CI, and scan existing history once to find past leaks. The design and rotation rules for secrets are in [08 part 2](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#secrets-design-rotation-and-leaks).
 
 ---
 

@@ -64,7 +64,7 @@ Labs are **optional**. A topic counts as understood when you can explain it in y
 | 03 | [Networking](./docs/03-networking-knowledge.md) | OSI, IP and subnetting, DNS/DHCP/NAT, protocols, TLS, troubleshooting |
 | 04 | [Certifications & practice](./docs/04-certifications-and-deliberate-practice.md) | Cert paths, CTFs, deliberate practice |
 | 05 | [Security foundations](./docs/05-security-foundations.md) | CIA, authentication, zero trust, risk, backups, frameworks, metrics |
-| 05 P2 | [Cryptography (part 2 of 2)](./docs/05-security-foundations-part-2-cryptography.md) | Hashing, KDFs, modes, key exchange, signatures, certificates |
+| 05 P3 | [Cryptography (part 3 of 4)](./docs/05-security-foundations-part-3-cryptography.md) | Hashing, KDFs, modes, key exchange, signatures, certificates |
 | 06 | [Offensive security](./docs/06-offensive-security.md) | Rules of engagement, attack types, web attacks, privilege escalation, malware |
 | 07 | [Defensive security](./docs/07-defensive-security.md) | Detection, logs, SIEM, incident response, forensics, threat intel |
 | 08 | [Cloud security](./docs/08-cloud-security.md) | Shared responsibility, IAM, storage, IaC, AWS / Azure / GCP |
@@ -76,6 +76,7 @@ Labs are **optional**. A topic counts as understood when you can explain it in y
 | C | [Glossary](./docs/appendix-c-glossary.md) | Terms with short definitions |
 | D | [Detection query syntax](./docs/appendix-d-query-syntax.md) | SPL and KQL side by side |
 | E | [Acronyms](./docs/appendix-e-acronyms.md) | Every acronym in the guide, expanded |
+| F | [Lab ladder](./docs/appendix-f-lab-ladder.md) | Labs in three levels, by track |
 | – | [Topic index](./docs/topic-index.md) | Every subtopic, mapped to its section |
 
 Chapters 03, 06, 07, 08 and 09 are split into parts, and chapter 05 has a cryptography part. Each chapter page lists its parts.

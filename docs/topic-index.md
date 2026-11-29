@@ -102,23 +102,23 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 
 ### Protocols And Ports
 
-- [ ] [Common Protocols and their Uses](./03-networking-knowledge-part-2-services-and-protocols.md#protocols-and-ports)
-- [ ] [Common Ports and their Uses](./03-networking-knowledge-part-2-services-and-protocols.md#protocols-and-ports)
-- [ ] [SSH](./03-networking-knowledge-part-2-services-and-protocols.md#protocols-and-ports)
-- [ ] [RDP](./03-networking-knowledge-part-2-services-and-protocols.md#protocols-and-ports)
-- [ ] [FTP](./03-networking-knowledge-part-2-services-and-protocols.md#protocols-and-ports)
-- [ ] [SFTP](./03-networking-knowledge-part-2-services-and-protocols.md#protocols-and-ports)
-- [ ] [HTTP / HTTPS](./03-networking-knowledge-part-2-services-and-protocols.md#protocols-and-ports)
-- [ ] [SSL / TLS](./03-networking-knowledge-part-2-services-and-protocols.md#protocols-and-ports)
-- [ ] [Network Protocols](./03-networking-knowledge-part-2-services-and-protocols.md#protocols-and-ports)
+- [ ] [Common Protocols and their Uses](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#protocols-and-ports)
+- [ ] [Common Ports and their Uses](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#protocols-and-ports)
+- [ ] [SSH](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#protocols-and-ports)
+- [ ] [RDP](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#protocols-and-ports)
+- [ ] [FTP](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#protocols-and-ports)
+- [ ] [SFTP](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#protocols-and-ports)
+- [ ] [HTTP / HTTPS](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#protocols-and-ports)
+- [ ] [SSL / TLS](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#protocols-and-ports)
+- [ ] [Network Protocols](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#protocols-and-ports)
 
 ### Ssl Tls Basics
 
-- [ ] [SSL and TLS Basics](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#ssl-tls-basics)
+- [ ] [SSL and TLS Basics](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#ssl-tls-basics)
 
 ### Nas San
 
-- [ ] [Basics of NAS and SAN](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#nas-san)
+- [ ] [Basics of NAS and SAN](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#nas-san)
 
 ### Ip Terminology
 
@@ -137,53 +137,53 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 
 ### Vlan Dmz Arp Nat
 
-- [ ] [VLAN](./03-networking-knowledge-part-2-services-and-protocols.md#vlan-dmz-arp-nat)
-- [ ] [DMZ](./03-networking-knowledge-part-2-services-and-protocols.md#vlan-dmz-arp-nat)
-- [ ] [ARP](./03-networking-knowledge-part-2-services-and-protocols.md#vlan-dmz-arp-nat)
-- [ ] [DHCP](./03-networking-knowledge-part-2-services-and-protocols.md#vlan-dmz-arp-nat)
-- [ ] [DNS](./03-networking-knowledge-part-2-services-and-protocols.md#vlan-dmz-arp-nat)
-- [ ] [NAT](./03-networking-knowledge-part-2-services-and-protocols.md#vlan-dmz-arp-nat)
-- [ ] [Understand the Terminology](./03-networking-knowledge-part-2-services-and-protocols.md#vlan-dmz-arp-nat)
+- [ ] [VLAN](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#vlan-dmz-arp-nat)
+- [ ] [DMZ](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#vlan-dmz-arp-nat)
+- [ ] [ARP](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#vlan-dmz-arp-nat)
+- [ ] [DHCP](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#vlan-dmz-arp-nat)
+- [ ] [DNS](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#vlan-dmz-arp-nat)
+- [ ] [NAT](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#vlan-dmz-arp-nat)
+- [ ] [Understand the Terminology](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#vlan-dmz-arp-nat)
 
 ### Devices
 
-- [ ] [Switch](./03-networking-knowledge-part-1-models-and-addressing.md#devices)
-- [ ] [Router](./03-networking-knowledge-part-1-models-and-addressing.md#devices)
-- [ ] [VPN](./03-networking-knowledge-part-1-models-and-addressing.md#devices)
+- [ ] [Switch](./03-networking-knowledge-part-2-topologies-and-devices.md#devices)
+- [ ] [Router](./03-networking-knowledge-part-2-topologies-and-devices.md#devices)
+- [ ] [VPN](./03-networking-knowledge-part-2-topologies-and-devices.md#devices)
 
 ### Lan Wan
 
-- [ ] [MAN](./03-networking-knowledge-part-2-services-and-protocols.md#lan-wan)
-- [ ] [LAN](./03-networking-knowledge-part-2-services-and-protocols.md#lan-wan)
-- [ ] [WAN](./03-networking-knowledge-part-2-services-and-protocols.md#lan-wan)
-- [ ] [WLAN](./03-networking-knowledge-part-2-services-and-protocols.md#lan-wan)
+- [ ] [MAN](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md#lan-wan)
+- [ ] [LAN](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md#lan-wan)
+- [ ] [WAN](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md#lan-wan)
+- [ ] [WLAN](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md#lan-wan)
 
 ### Functions Of Each
 
-- [ ] [NTP](./03-networking-knowledge-part-2-services-and-protocols.md#functions-of-each)
-- [ ] [IPAM](./03-networking-knowledge-part-2-services-and-protocols.md#functions-of-each)
-- [ ] [Functions of each](./03-networking-knowledge-part-2-services-and-protocols.md#functions-of-each)
-- [ ] [Understand these](./03-networking-knowledge-part-2-services-and-protocols.md#functions-of-each)
+- [ ] [NTP](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md#functions-of-each)
+- [ ] [IPAM](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md#functions-of-each)
+- [ ] [Functions of each](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md#functions-of-each)
+- [ ] [Understand these](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md#functions-of-each)
 
 ### Network Topologies
 
-- [ ] [Star](./03-networking-knowledge-part-1-models-and-addressing.md#network-topologies)
-- [ ] [Ring](./03-networking-knowledge-part-1-models-and-addressing.md#network-topologies)
-- [ ] [Mesh](./03-networking-knowledge-part-1-models-and-addressing.md#network-topologies)
-- [ ] [Bus](./03-networking-knowledge-part-1-models-and-addressing.md#network-topologies)
-- [ ] [Network Topologies](./03-networking-knowledge-part-1-models-and-addressing.md#network-topologies)
+- [ ] [Star](./03-networking-knowledge-part-2-topologies-and-devices.md#network-topologies)
+- [ ] [Ring](./03-networking-knowledge-part-2-topologies-and-devices.md#network-topologies)
+- [ ] [Mesh](./03-networking-knowledge-part-2-topologies-and-devices.md#network-topologies)
+- [ ] [Bus](./03-networking-knowledge-part-2-topologies-and-devices.md#network-topologies)
+- [ ] [Network Topologies](./03-networking-knowledge-part-2-topologies-and-devices.md#network-topologies)
 
 ### Tcp Handshake
 
-- [ ] [Understand Handshakes](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#tcp-handshake)
+- [ ] [Understand Handshakes](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#tcp-handshake)
 
 ### Troubleshooting Tools
 
-- [ ] [Packet Sniffers](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#troubleshooting-tools)
-- [ ] [Port Scanners](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#troubleshooting-tools)
-- [ ] [Protocol Analyzers](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#troubleshooting-tools)
-- [ ] [Troubleshooting Tools](./03-networking-knowledge-part-3-handshakes-storage-troubleshooting.md#troubleshooting-tools)
-- [ ] [Industrial networks (OT and ICS)](./03-networking-knowledge-part-2-services-and-protocols.md#industrial-networks-ot-and-ics-in-one-picture)
+- [ ] [Packet Sniffers](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#troubleshooting-tools)
+- [ ] [Port Scanners](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#troubleshooting-tools)
+- [ ] [Protocol Analyzers](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#troubleshooting-tools)
+- [ ] [Troubleshooting Tools](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#troubleshooting-tools)
+- [ ] [Industrial networks (OT and ICS)](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#industrial-networks-ot-and-ics-in-one-picture)
 
 
 ## [04 - Certifications & Deliberate Practice](./04-certifications-and-deliberate-practice.md)
@@ -224,105 +224,105 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 
 ### Cia Triad
 
-- [ ] [Understand CIA Triad](./05-security-foundations.md#cia-triad)
+- [ ] [Understand CIA Triad](./05-security-foundations-part-1-principles-and-identity.md#cia-triad)
 
 ### Authentication Vs Authorization
 
-- [ ] [Authentication vs Authorization](./05-security-foundations.md#authentication-vs-authorization)
-- [ ] [Kerberos](./05-security-foundations.md#authentication-vs-authorization)
-- [ ] [LDAP](./05-security-foundations.md#authentication-vs-authorization)
-- [ ] [SSO](./05-security-foundations.md#authentication-vs-authorization)
-- [ ] [RADIUS](./05-security-foundations.md#authentication-vs-authorization)
-- [ ] [Local Auth](./05-security-foundations.md#authentication-vs-authorization)
+- [ ] [Authentication vs Authorization](./05-security-foundations-part-1-principles-and-identity.md#authentication-vs-authorization)
+- [ ] [Kerberos](./05-security-foundations-part-1-principles-and-identity.md#authentication-vs-authorization)
+- [ ] [LDAP](./05-security-foundations-part-1-principles-and-identity.md#authentication-vs-authorization)
+- [ ] [SSO](./05-security-foundations-part-1-principles-and-identity.md#authentication-vs-authorization)
+- [ ] [RADIUS](./05-security-foundations-part-1-principles-and-identity.md#authentication-vs-authorization)
+- [ ] [Local Auth](./05-security-foundations-part-1-principles-and-identity.md#authentication-vs-authorization)
 
 ### Mfa
 
-- [ ] [MFA & 2FA](./05-security-foundations.md#mfa)
+- [ ] [MFA & 2FA](./05-security-foundations-part-1-principles-and-identity.md#mfa)
 
 ### Zero Trust
 
-- [ ] [Core Concepts of Zero Trust](./05-security-foundations.md#zero-trust)
+- [ ] [Core Concepts of Zero Trust](./05-security-foundations-part-1-principles-and-identity.md#zero-trust)
 
 ### Defense In Depth
 
-- [ ] [Understand Concept of Defense in Depth](./05-security-foundations.md#defense-in-depth)
-- [ ] [Perimiter vs DMZ vs Segmentation](./05-security-foundations.md#defense-in-depth)
-- [ ] [Understand Concept of Isolation](./05-security-foundations.md#defense-in-depth)
+- [ ] [Understand Concept of Defense in Depth](./05-security-foundations-part-1-principles-and-identity.md#defense-in-depth)
+- [ ] [Perimiter vs DMZ vs Segmentation](./05-security-foundations-part-1-principles-and-identity.md#defense-in-depth)
+- [ ] [Understand Concept of Isolation](./05-security-foundations-part-1-principles-and-identity.md#defense-in-depth)
 
 ### Risk And Compliance
 
-- [ ] [Understand the Definition of Risk](./05-security-foundations.md#risk-and-compliance)
-- [ ] [Roles of Compliance and Auditors](./05-security-foundations.md#risk-and-compliance)
-- [ ] [Compliance](./05-security-foundations.md#risk-and-compliance)
+- [ ] [Understand the Definition of Risk](./05-security-foundations-part-2-governance.md#risk-and-compliance)
+- [ ] [Roles of Compliance and Auditors](./05-security-foundations-part-2-governance.md#risk-and-compliance)
+- [ ] [Compliance](./05-security-foundations-part-2-governance.md#risk-and-compliance)
 
 ### Backups And Resiliency
 
-- [ ] [Understand Backups and Resiliency](./05-security-foundations.md#backups-and-resiliency)
+- [ ] [Understand Backups and Resiliency](./05-security-foundations-part-2-governance.md#backups-and-resiliency)
 
 ### Teams
 
-- [ ] [Blue / Red / Purple Teams](./05-security-foundations.md#teams)
+- [ ] [Blue / Red / Purple Teams](./05-security-foundations-part-2-governance.md#teams)
 
 ### Frameworks
 
-- [ ] [Diamond Model](./05-security-foundations.md#frameworks)
-- [ ] [Kill Chain](./05-security-foundations.md#frameworks)
-- [ ] [ATT&CK](./05-security-foundations.md#frameworks)
-- [ ] [Understand Frameworks](./05-security-foundations.md#frameworks)
-- [ ] [Cyber Kill Chain](./05-security-foundations.md#frameworks)
+- [ ] [Diamond Model](./05-security-foundations-part-2-governance.md#frameworks)
+- [ ] [Kill Chain](./05-security-foundations-part-2-governance.md#frameworks)
+- [ ] [ATT&CK](./05-security-foundations-part-2-governance.md#frameworks)
+- [ ] [Understand Frameworks](./05-security-foundations-part-2-governance.md#frameworks)
+- [ ] [Cyber Kill Chain](./05-security-foundations-part-2-governance.md#frameworks)
 
 ### Standards
 
-- [ ] [ISO](./05-security-foundations.md#standards)
-- [ ] [RMF](./05-security-foundations.md#standards)
-- [ ] [NIST](./05-security-foundations.md#standards)
-- [ ] [CIS](./05-security-foundations.md#standards)
-- [ ] [CSF](./05-security-foundations.md#standards)
-- [ ] [Understand Common Standards](./05-security-foundations.md#standards)
+- [ ] [ISO](./05-security-foundations-part-2-governance.md#standards)
+- [ ] [RMF](./05-security-foundations-part-2-governance.md#standards)
+- [ ] [NIST](./05-security-foundations-part-2-governance.md#standards)
+- [ ] [CIS](./05-security-foundations-part-2-governance.md#standards)
+- [ ] [CSF](./05-security-foundations-part-2-governance.md#standards)
+- [ ] [Understand Common Standards](./05-security-foundations-part-2-governance.md#standards)
 
 ### Metrics
 
-- [ ] [True Negative / True Positive](./05-security-foundations.md#metrics)
-- [ ] [False Negative / False Positive](./05-security-foundations.md#metrics)
+- [ ] [True Negative / True Positive](./05-security-foundations-part-2-governance.md#metrics)
+- [ ] [False Negative / False Positive](./05-security-foundations-part-2-governance.md#metrics)
 
 ### Cryptography Basics
 
-- [ ] [Salting](./05-security-foundations.md#cryptography-basics)
-- [ ] [Hashing](./05-security-foundations.md#cryptography-basics)
-- [ ] [Key Exchange](./05-security-foundations.md#cryptography-basics)
-- [ ] [Private vs Public Keys](./05-security-foundations.md#cryptography-basics)
-- [ ] [PKI](./05-security-foundations.md#cryptography-basics)
-- [ ] [Obfuscation](./05-security-foundations.md#cryptography-basics)
-- [ ] [Basics of Cryptography](./05-security-foundations.md#cryptography-basics)
-- [ ] [Certificates](./05-security-foundations.md#cryptography-basics)
+- [ ] [Salting](./05-security-foundations-part-3-cryptography.md#cryptography-basics)
+- [ ] [Hashing](./05-security-foundations-part-3-cryptography.md#cryptography-basics)
+- [ ] [Key Exchange](./05-security-foundations-part-3-cryptography.md#cryptography-basics)
+- [ ] [Private vs Public Keys](./05-security-foundations-part-3-cryptography.md#cryptography-basics)
+- [ ] [PKI](./05-security-foundations-part-3-cryptography.md#cryptography-basics)
+- [ ] [Obfuscation](./05-security-foundations-part-3-cryptography.md#cryptography-basics)
+- [ ] [Basics of Cryptography](./05-security-foundations-part-3-cryptography.md#cryptography-basics)
+- [ ] [Certificates](./05-security-foundations-part-3-cryptography.md#cryptography-basics)
 
 ### Secure Vs Unsecure Protocols
 
-- [ ] [FTP vs SFTP](./05-security-foundations.md#secure-vs-unsecure-protocols)
-- [ ] [SSL vs TLS](./05-security-foundations.md#secure-vs-unsecure-protocols)
-- [ ] [IPSEC](./05-security-foundations.md#secure-vs-unsecure-protocols)
-- [ ] [DNSSEC](./05-security-foundations.md#secure-vs-unsecure-protocols)
-- [ ] [LDAPS](./05-security-foundations.md#secure-vs-unsecure-protocols)
-- [ ] [SRTP](./05-security-foundations.md#secure-vs-unsecure-protocols)
-- [ ] [S/MIME](./05-security-foundations.md#secure-vs-unsecure-protocols)
-- [ ] [Secure vs Unsecure Protocols](./05-security-foundations.md#secure-vs-unsecure-protocols)
+- [ ] [FTP vs SFTP](./05-security-foundations-part-4-protocols-audience-runbooks.md#secure-vs-unsecure-protocols)
+- [ ] [SSL vs TLS](./05-security-foundations-part-4-protocols-audience-runbooks.md#secure-vs-unsecure-protocols)
+- [ ] [IPSEC](./05-security-foundations-part-4-protocols-audience-runbooks.md#secure-vs-unsecure-protocols)
+- [ ] [DNSSEC](./05-security-foundations-part-4-protocols-audience-runbooks.md#secure-vs-unsecure-protocols)
+- [ ] [LDAPS](./05-security-foundations-part-4-protocols-audience-runbooks.md#secure-vs-unsecure-protocols)
+- [ ] [SRTP](./05-security-foundations-part-4-protocols-audience-runbooks.md#secure-vs-unsecure-protocols)
+- [ ] [S/MIME](./05-security-foundations-part-4-protocols-audience-runbooks.md#secure-vs-unsecure-protocols)
+- [ ] [Secure vs Unsecure Protocols](./05-security-foundations-part-4-protocols-audience-runbooks.md#secure-vs-unsecure-protocols)
 
 ### Audience
 
-- [ ] [Stakeholders](./05-security-foundations.md#audience)
-- [ ] [HR](./05-security-foundations.md#audience)
-- [ ] [Legal](./05-security-foundations.md#audience)
-- [ ] [Compliance](./05-security-foundations.md#audience)
-- [ ] [Management](./05-security-foundations.md#audience)
-- [ ] [Understand Audience](./05-security-foundations.md#audience)
+- [ ] [Stakeholders](./05-security-foundations-part-4-protocols-audience-runbooks.md#audience)
+- [ ] [HR](./05-security-foundations-part-4-protocols-audience-runbooks.md#audience)
+- [ ] [Legal](./05-security-foundations-part-4-protocols-audience-runbooks.md#audience)
+- [ ] [Compliance](./05-security-foundations-part-4-protocols-audience-runbooks.md#audience)
+- [ ] [Management](./05-security-foundations-part-4-protocols-audience-runbooks.md#audience)
+- [ ] [Understand Audience](./05-security-foundations-part-4-protocols-audience-runbooks.md#audience)
 
 ### Runbooks
 
-- [ ] [Understand Concept of Runbooks](./05-security-foundations.md#runbooks)
-- [ ] [Threat modeling: STRIDE and LINDDUN](./05-security-foundations.md#threat-modeling-with-stride-and-linddun)
-- [ ] [OAuth 2.0 and OpenID Connect](./05-security-foundations.md#oauth-20-and-openid-connect-delegated-access-and-token-theft)
-- [ ] [Third-party and vendor risk](./05-security-foundations.md#third-party-and-vendor-risk)
-- [ ] [Post-quantum transition](./05-security-foundations-part-2-cryptography.md#post-quantum-transition)
+- [ ] [Understand Concept of Runbooks](./05-security-foundations-part-4-protocols-audience-runbooks.md#runbooks)
+- [ ] [Threat modeling: STRIDE and LINDDUN](./05-security-foundations-part-1-principles-and-identity.md#threat-modeling-with-stride-and-linddun)
+- [ ] [OAuth 2.0 and OpenID Connect](./05-security-foundations-part-1-principles-and-identity.md#oauth-20-and-openid-connect-delegated-access-and-token-theft)
+- [ ] [Third-party and vendor risk](./05-security-foundations-part-2-governance.md#third-party-and-vendor-risk)
+- [ ] [Post-quantum transition](./05-security-foundations-part-3-cryptography.md#post-quantum-transition)
 
 
 ## [06 - Offensive Security](./06-offensive-security.md)
@@ -413,6 +413,7 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 - [ ] [Using tools for Unintended Purposes](./06-offensive-security-part-2-exploitation-malware-and-ai.md#unintended-purposes)
 - [ ] [API security](./06-offensive-security-part-1-attacks-and-web.md#api-security)
 - [ ] [AI and LLM application security](./06-offensive-security-part-2-exploitation-malware-and-ai.md#12-ai-and-llm-application-security)
+- [ ] [Active Directory and Entra ID attack paths](./06-offensive-security-part-2-exploitation-malware-and-ai.md#13-active-directory-and-entra-id-attack-paths)
 
 
 ## [07 - Defensive Security](./07-defensive-security.md)
@@ -450,64 +451,64 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 
 ### Siem Soar
 
-- [ ] [SIEM](./07-defensive-security-part-1-detection-and-hardening.md#siem-soar)
-- [ ] [SOAR](./07-defensive-security-part-1-detection-and-hardening.md#siem-soar)
-- [ ] [Understand the following](./07-defensive-security-part-1-detection-and-hardening.md#siem-soar)
+- [ ] [SIEM](./07-defensive-security-part-2-logs-siem-and-detection.md#siem-soar)
+- [ ] [SOAR](./07-defensive-security-part-2-logs-siem-and-detection.md#siem-soar)
+- [ ] [Understand the following](./07-defensive-security-part-2-logs-siem-and-detection.md#siem-soar)
 
 ### Incident Response Process
 
-- [ ] [Preparation](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-process)
-- [ ] [Identification](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-process)
-- [ ] [Containment](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-process)
-- [ ] [Eradication](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-process)
-- [ ] [Recovery](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-process)
-- [ ] [Lessons Learned](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-process)
-- [ ] [Understand the Incident Response Process](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-process)
+- [ ] [Preparation](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-process)
+- [ ] [Identification](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-process)
+- [ ] [Containment](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-process)
+- [ ] [Eradication](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-process)
+- [ ] [Recovery](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-process)
+- [ ] [Lessons Learned](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-process)
+- [ ] [Understand the Incident Response Process](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-process)
 
 ### Incident Response Tools
 
-- [ ] [dig](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [nmap](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [ping](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [arp](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [cat](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [dd](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [tail](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [hping](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [head](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [grep](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [nslookup](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [tracert](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [winhex](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [autopsy](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [memdump](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [ipconfig](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [curl](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [wireshark](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [FTK Imager](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
-- [ ] [Tools for Incident Response and Discovery](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-tools)
+- [ ] [dig](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [nmap](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [ping](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [arp](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [cat](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [dd](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [tail](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [hping](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [head](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [grep](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [nslookup](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [tracert](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [winhex](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [autopsy](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [memdump](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [ipconfig](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [curl](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [wireshark](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [FTK Imager](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
+- [ ] [Tools for Incident Response and Discovery](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)
 
 ### Common Tools
 
-- [ ] [VirusTotal](./07-defensive-security-part-2-incident-response-and-intel.md#common-tools)
-- [ ] [urlscan](./07-defensive-security-part-2-incident-response-and-intel.md#common-tools)
-- [ ] [urlvoid](./07-defensive-security-part-2-incident-response-and-intel.md#common-tools)
-- [ ] [any.run](./07-defensive-security-part-2-incident-response-and-intel.md#common-tools)
-- [ ] [Joe Sandbox](./07-defensive-security-part-2-incident-response-and-intel.md#common-tools)
-- [ ] [WHOIS](./07-defensive-security-part-2-incident-response-and-intel.md#common-tools)
-- [ ] [Understand Common Tools](./07-defensive-security-part-2-incident-response-and-intel.md#common-tools)
+- [ ] [VirusTotal](./07-defensive-security-part-3-incident-response-and-intel.md#common-tools)
+- [ ] [urlscan](./07-defensive-security-part-3-incident-response-and-intel.md#common-tools)
+- [ ] [urlvoid](./07-defensive-security-part-3-incident-response-and-intel.md#common-tools)
+- [ ] [any.run](./07-defensive-security-part-3-incident-response-and-intel.md#common-tools)
+- [ ] [Joe Sandbox](./07-defensive-security-part-3-incident-response-and-intel.md#common-tools)
+- [ ] [WHOIS](./07-defensive-security-part-3-incident-response-and-intel.md#common-tools)
+- [ ] [Understand Common Tools](./07-defensive-security-part-3-incident-response-and-intel.md#common-tools)
 
 ### Threat Intelligence And Osint
 
-- [ ] [Basics of Threat Intel, OSINT](./07-defensive-security-part-2-incident-response-and-intel.md#threat-intelligence-and-osint)
+- [ ] [Basics of Threat Intel, OSINT](./07-defensive-security-part-2-logs-siem-and-detection.md#threat-intelligence-and-osint)
 
 ### Threat Hunting
 
-- [ ] [Basics and Concepts of Threat Hunting](./07-defensive-security-part-3-hunting-forensics-malware.md#threat-hunting)
+- [ ] [Basics and Concepts of Threat Hunting](./07-defensive-security-part-4-hunting-forensics-malware.md#threat-hunting)
 
 ### Forensics
 
-- [ ] [Understand Basics of Forensics](./07-defensive-security-part-3-hunting-forensics-malware.md#forensics)
+- [ ] [Understand Basics of Forensics](./07-defensive-security-part-4-hunting-forensics-malware.md#forensics)
 
 ### Endpoint and Network Controls
 
@@ -525,15 +526,17 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 
 ### Vulnerability Management
 
-- [ ] [Basics of Vulnerability Management](./07-defensive-security-part-3-hunting-forensics-malware.md#vulnerability-management)
-- [ ] [Email authentication: SPF, DKIM, DMARC](./07-defensive-security-part-2-incident-response-and-intel.md#email-authentication-spf-dkim-dmarc)
-- [ ] [Detection as code and coverage](./07-defensive-security-part-1-detection-and-hardening.md#detection-as-code-and-coverage)
-- [ ] [Linux forensic artifacts](./07-defensive-security-part-3-hunting-forensics-malware.md#linux-forensic-artifacts)
-- [ ] [Prioritizing what to patch first](./07-defensive-security-part-3-hunting-forensics-malware.md#prioritizing-what-to-patch-first)
-- [ ] [Communicating during an incident](./07-defensive-security-part-2-incident-response-and-intel.md#communicating-during-an-incident)
-- [ ] [Containers and Kubernetes](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#containers-and-kubernetes)
-- [ ] [Software supply chain](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#software-supply-chain-dependencies-provenance-and-signing)
-- [ ] [Secrets: design, rotation, and leaks](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#secrets-design-rotation-and-leaks)
+- [ ] [Basics of Vulnerability Management](./07-defensive-security-part-4-hunting-forensics-malware.md#vulnerability-management)
+- [ ] [Email authentication: SPF, DKIM, DMARC](./07-defensive-security-part-1-detection-and-hardening.md#email-authentication-spf-dkim-dmarc)
+- [ ] [Detection as code and coverage](./07-defensive-security-part-2-logs-siem-and-detection.md#detection-as-code-and-coverage)
+- [ ] [Linux forensic artifacts](./07-defensive-security-part-4-hunting-forensics-malware.md#linux-forensic-artifacts)
+- [ ] [Prioritizing what to patch first](./07-defensive-security-part-4-hunting-forensics-malware.md#prioritizing-what-to-patch-first)
+- [ ] [Communicating during an incident](./07-defensive-security-part-3-incident-response-and-intel.md#communicating-during-an-incident)
+- [ ] [Containers and Kubernetes](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#containers-and-kubernetes)
+- [ ] [Software supply chain](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#software-supply-chain-dependencies-provenance-and-signing)
+- [ ] [Secrets: design, rotation, and leaks](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#secrets-design-rotation-and-leaks)
+- [ ] [Sysmon: endpoint telemetry](./07-defensive-security-part-2-logs-siem-and-detection.md#sysmon-endpoint-telemetry)
+- [ ] [YARA rules](./07-defensive-security-part-4-hunting-forensics-malware.md#yara-rules)
 
 
 ## [08 - Cloud Security](./08-cloud-security.md)
@@ -554,37 +557,39 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 
 ### Serverless
 
-- [ ] [Understand the Concept of Serverless](./08-cloud-security-part-1-services-and-environments.md#serverless)
+- [ ] [Understand the Concept of Serverless](./08-cloud-security-part-2-serverless-and-deployment.md#serverless)
 
 ### Deployment Flow
 
-- [ ] [Understand the basics and general flow of deploying in the cloud](./08-cloud-security-part-1-services-and-environments.md#deployment-flow)
+- [ ] [Understand the basics and general flow of deploying in the cloud](./08-cloud-security-part-2-serverless-and-deployment.md#deployment-flow)
 
 ### Common Environments
 
-- [ ] [AWS](./08-cloud-security-part-1-services-and-environments.md#common-environments)
-- [ ] [GCP](./08-cloud-security-part-1-services-and-environments.md#common-environments)
-- [ ] [Azure](./08-cloud-security-part-1-services-and-environments.md#common-environments)
-- [ ] [Common Cloud Environments](./08-cloud-security-part-1-services-and-environments.md#common-environments)
+- [ ] [AWS](./08-cloud-security-part-2-serverless-and-deployment.md#common-environments)
+- [ ] [GCP](./08-cloud-security-part-2-serverless-and-deployment.md#common-environments)
+- [ ] [Azure](./08-cloud-security-part-2-serverless-and-deployment.md#common-environments)
+- [ ] [Common Cloud Environments](./08-cloud-security-part-2-serverless-and-deployment.md#common-environments)
 
 ### Cloud Storage
 
-- [ ] [S3](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#cloud-storage)
-- [ ] [Dropbox](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#cloud-storage)
-- [ ] [Box](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#cloud-storage)
-- [ ] [OneDrive](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#cloud-storage)
-- [ ] [Google Drive](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#cloud-storage)
-- [ ] [Common Cloud Storage](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#cloud-storage)
+- [ ] [S3](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#cloud-storage)
+- [ ] [Dropbox](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#cloud-storage)
+- [ ] [Box](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#cloud-storage)
+- [ ] [OneDrive](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#cloud-storage)
+- [ ] [Google Drive](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#cloud-storage)
+- [ ] [Common Cloud Storage](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#cloud-storage)
 
 ### Infrastructure As Code
 
-- [ ] [Understand the concept of Infrastructure as Code](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#infrastructure-as-code)
+- [ ] [Understand the concept of Infrastructure as Code](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#infrastructure-as-code)
 
 ### Concept Of Cloud Security
 
-- [ ] [Understand the Concept of Security in the Cloud](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#concept-of-cloud-security)
-- [ ] [Understand the differences between cloud and on-premises](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#concept-of-cloud-security)
-- [ ] [Cloud Skills and Knowledge](./08-cloud-security-part-2-storage-iac-and-cloud-native.md#concept-of-cloud-security)
+- [ ] [Understand the Concept of Security in the Cloud](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#concept-of-cloud-security)
+- [ ] [Understand the differences between cloud and on-premises](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#concept-of-cloud-security)
+- [ ] [Cloud Skills and Knowledge](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#concept-of-cloud-security)
+- [ ] [Attack and incident scenarios: AWS, Azure, GCP](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#attack-and-incident-scenarios)
+
 
 ## [09 - Programming for Security](./09-programming-for-security.md)
 
@@ -616,6 +621,8 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 ### Appendix B
 
 - [ ] [Mobile and IoT pointers](./appendix-b-toolkit.md#areas-outside-the-core-chapters)
+- [ ] [Secure SDLC, SAST, DAST, dependency security](./09-programming-for-security-part-3-secure-coding-habits.md#secure-development-lifecycle-and-testing)
+
 
 ## Completion
 

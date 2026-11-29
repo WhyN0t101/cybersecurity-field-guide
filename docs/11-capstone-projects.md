@@ -36,7 +36,7 @@ Every capstone lives in your [portfolio repo](./10-specializations-and-career.md
    - 5+ failed SSH logons from one IP in 5 minutes,
    - Windows Event ID 4720 (user created),
    - RDP brute force (4625 burst),
-   - LSASS access (from [07](./07-defensive-security-part-1-detection-and-hardening.md#detection-engineering)).
+   - LSASS access (from [07](./07-defensive-security-part-2-logs-siem-and-detection.md#detection-engineering)).
 4. Build a dashboard with: events over time, top source IPs, top alerts, affected hosts.
 5. Run the phishing tabletop from [07](./07-defensive-security.md#lab-73-incident-tabletop) and write an incident report.
 
@@ -86,7 +86,7 @@ Every capstone lives in your [portfolio repo](./10-specializations-and-career.md
 
 **Goal:** analyze a sample safely and produce actionable detections.
 
-**Build on:** [07](./07-defensive-security-part-3-hunting-forensics-malware.md#malware-analysis), [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md#reverse-engineering).
+**Build on:** [07](./07-defensive-security-part-4-hunting-forensics-malware.md#malware-analysis), [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md#reverse-engineering).
 
 **Steps:**
 
@@ -192,6 +192,16 @@ Every capstone lives in your [portfolio repo](./10-specializations-and-career.md
 - [ ] One artifact published publicly (with sensitive data removed).
 - [ ] Three STAR stories written from lab notes.
 - [ ] [Skill matrix](./10-specializations-and-career.md#skill-matrix) re-rated.
+
+## References
+
+Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
+
+- [NIST SP 800-115, technical security testing guide](https://csrc.nist.gov/pubs/sp/800/115/final)
+- [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
+- [MITRE ATT&CK](https://attack.mitre.org)
+
+---
 
 ---
 

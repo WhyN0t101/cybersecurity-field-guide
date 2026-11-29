@@ -20,12 +20,13 @@ That is the actual skill. A cloud environment is a contract with a precise divis
 
 ## Parts
 
-This chapter is split into 2 parts. Read them in order. The hands-on labs, common mistakes and checklist stay on this page.
+This chapter is split into 3 parts. Read them in order. The hands-on labs, common mistakes and checklist stay on this page.
 
-| Part | Covers | Sections |
-| --- | --- | --- |
-| [Part 1 - Services and environments](./08-cloud-security-part-1-services-and-environments.md) | sections 1-5: service models, cloud models, serverless, deployment flow, providers | |
-| [Part 2 - Storage, IaC and cloud-native](./08-cloud-security-part-2-storage-iac-and-cloud-native.md) | sections 6-8: storage, infrastructure as code, security in the cloud | |
+| Part | Covers |
+| --- | --- |
+| [Part 1 - Services and models](./08-cloud-security-part-1-services-and-environments.md) | sections 1-2: service models and cloud deployment models |
+| [Part 2 - Serverless and deployment](./08-cloud-security-part-2-serverless-and-deployment.md) | sections 3-5: serverless, deployment flow, provider environments |
+| [Part 3 - Storage, IaC and cloud-native](./08-cloud-security-part-3-storage-iac-and-cloud-native.md) | sections 6-8: storage, infrastructure as code, security in the cloud, containers, supply chain, secrets, scenarios |
 
 ---
 
@@ -62,7 +63,7 @@ Labs run in **your own account** and can cost money if you forget to clean up. S
 1. Enable audit logging for your account.
 2. Perform actions: create user, change policy, start instance.
 3. Search the log for `CreateUser`, `PutUserPolicy`, `RunInstances`.
-4. Write a timeline like the IR exercise in [07](./07-defensive-security-part-2-incident-response-and-intel.md#incident-response-process).
+4. Write a timeline like the IR exercise in [07](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-process).
 
 **What good looks like:** a UTC timeline with source IPs and the identity behind each call, plus one sentence on what the log does not tell you.
 
@@ -116,6 +117,20 @@ Run a [CloudGoat](https://github.com/RhinoSecurityLabs/cloudgoat) scenario in a 
 - [ ] Box
 - [ ] OneDrive
 - [ ] Google Drive
+
+## References
+
+Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
+
+- [NIST SP 800-145, cloud computing definition](https://csrc.nist.gov/pubs/sp/800/145/final)
+- [AWS shared responsibility model](https://aws.amazon.com/compliance/shared-responsibility-model/)
+- [Azure shared responsibility](https://learn.microsoft.com/azure/security/fundamentals/shared-responsibility)
+- [Google Cloud shared fate](https://cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate)
+- [Kubernetes Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
+- [SLSA specification v1.0](https://slsa.dev/spec/v1.0/levels)
+- [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks)
+
+---
 
 ---
 
