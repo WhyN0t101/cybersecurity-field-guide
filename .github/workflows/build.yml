@@ -1,0 +1,124 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check internal links
+        run: python tools/check_links.py
+      - name: Check acronym and glossary coverage
+        run: python tools/check_terms.py
+      - name: Lint Markdown
+        run: npx --yes markdownlint-cli2 "README.md" "CONTRIBUTING.md" "CHANGELOG.md" "docs/*.md"
+
+  pdf:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pandoc and LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc texlive-xetex texlive-fonts-recommended texlive-latex-extra fonts-dejavu
+
+      - name: Assemble guide in reading order
+        run: |
+          mkdir -p build
+          : > build/guide.md
+          for f in \
+            docs/00-how-to-use-this-guide.md \
+            docs/01-fundamental-it-skills.md \
+            docs/02-operating-systems-and-virtualization.md \
+            docs/03-networking-knowledge.md \
+            docs/03-networking-knowledge-part-1-models-and-addressing.md \
+            docs/03-networking-knowledge-part-2-topologies-and-devices.md \
+            docs/03-networking-knowledge-part-3-lan-dhcp-and-dns.md \
+            docs/03-networking-knowledge-part-4-vlan-nat-and-ports.md \
+            docs/03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md \
+            docs/04-certifications-and-deliberate-practice.md \
+            docs/05-security-foundations.md \
+            docs/05-security-foundations-part-1-principles-and-identity.md \
+            docs/05-security-foundations-part-2-governance.md \
+            docs/05-security-foundations-part-3-cryptography.md \
+            docs/05-security-foundations-part-4-protocols-audience-runbooks.md \
+            docs/06-offensive-security.md \
+            docs/06-offensive-security-part-1-attacks-and-web.md \
+            docs/06-offensive-security-part-2-exploitation-malware-and-ai.md \
+            docs/07-defensive-security.md \
+            docs/07-defensive-security-part-1-detection-and-hardening.md \
+            docs/07-defensive-security-part-2-logs-siem-and-detection.md \
+            docs/07-defensive-security-part-3-incident-response-and-intel.md \
+            docs/07-defensive-security-part-4-hunting-forensics-malware.md \
+            docs/08-cloud-security.md \
+            docs/08-cloud-security-part-1-services-and-environments.md \
+            docs/08-cloud-security-part-2-serverless-and-deployment.md \
+            docs/08-cloud-security-part-3-storage-iac-and-cloud-native.md \
+            docs/09-programming-for-security.md \
+            docs/09-programming-for-security-part-1-python-and-bash.md \
+            docs/09-programming-for-security-part-2-powershell-js-go-c.md \
+            docs/09-programming-for-security-part-3-secure-coding-habits.md \
+            docs/10-specializations-and-career.md \
+            docs/11-capstone-projects.md \
+            docs/appendix-a-lab-setup.md \
+            docs/appendix-b-toolkit.md \
+            docs/appendix-c-glossary.md \
+            docs/appendix-d-query-syntax.md \
+            docs/appendix-e-acronyms.md \
+            docs/appendix-f-lab-ladder.md \
+            docs/appendix-g-self-test.md \
+            docs/topic-index.md; do
+            cat "$f" >> build/guide.md
+            printf '\n\n\\newpage\n\n' >> build/guide.md
+          done
+          # Explicit anchor tags print as text in PDF; drop them.
+          sed -i -E '/^<a id="[^"]*"><\/a>$/d' build/guide.md
+
+      - name: Build PDF
+        run: |
+          pandoc build/guide.md \
+            --from markdown \
+            --pdf-engine=xelatex \
+            --toc \
+            --number-sections \
+            -V mainfont="DejaVu Serif" \
+            -V monofont="DejaVu Sans Mono" \
+            -V geometry:margin=2cm \
+            -V colorlinks=true \
+            -o build/cybersecurity-field-guide.pdf
+          ls -lh build/cybersecurity-field-guide.pdf
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cybersecurity-field-guide-pdf
+          path: build/cybersecurity-field-guide.pdf
+          retention-days: 30
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: pdf
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: cybersecurity-field-guide-pdf
+          path: build
+      - name: Create GitHub Release with PDF
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" build/cybersecurity-field-guide.pdf --title "$TAG" --generate-notes

@@ -1,0 +1,15 @@
+# Tokens that look like acronyms but are not terms in this guide.
+# One token per line, followed by an optional reason after #.
+# Keep this list short. Add a token only when it is a code, a numeral, a
+# product name, or a proper name that does not belong in Appendix E.
+
+GET      # HTTP method
+II       # phase or war numeral
+MIT      # MIT License
+NET      # .NET
+NULL     # null value
+README   # file name
+REP      # repeated marker in a sample
+SA       # security association / sample label
+SYSTEM   # Windows SYSTEM account
+V8       # CompTIA exam version

@@ -4,6 +4,15 @@
 
 > Covers sections 3-5: logs, SIEM and SOAR, detection engineering.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Identify which log source answers a given investigative question.
+- Explain normalization, correlation, and the cost of ingestion.
+- Write a detection rule and test it against known-good and known-bad data.
+- Distinguish a detection rule from an automation playbook.
+
 ---
 
 <a id="threat-intelligence-and-osint"></a>
@@ -115,7 +124,7 @@ These three are often conflated and they answer different questions.
 
 Every log source has an opinion about time. Windows writes local time in the event viewer display but stores UTC internally. Linux syslog writes local time by default. Network devices often write local time with no offset at all. Cloud providers write UTC. Add daylight saving transitions and you get a one-hour hole where events appear out of order, and a two-hour hole across time zones.
 
-The rule: **normalize everything to UTC at ingestion, and keep the original timestamp alongside it.** Then when a user says "it happened around 3", you know which 3 you are looking for. NTP matters for the same reason ([03](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md#functions-of-each)): a host whose clock is four minutes off will place its events in the wrong order relative to every other host, and four minutes is enough to make a causal chain look impossible.
+The rule: **normalize everything to UTC at ingestion, and keep the original timestamp alongside it.** Then when a user says "it happened around 3", you know which 3 you are looking for. NTP matters for the same reason ([03](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md)): a host whose clock is four minutes off will place its events in the wrong order relative to every other host, and four minutes is enough to make a causal chain look impossible.
 
 ### Building a timeline
 
@@ -183,7 +192,7 @@ flowchart LR
 
 **Parsing.** The raw line is split into fields. `"2026-03-04T14:31:52Z web01 sshd[28471]: Failed password for invalid user admin from 203.0.113.44 port 51224"` becomes `time`, `host`, `process`, `pid`, `action`, `user`, `src_ip`, `src_port`. Parsing failures are silent and expensive: an unparsed field means every rule that depends on it never fires, and the log still looks present in the console.
 
-**Normalization.** Different vendors name the same concept differently: `src_ip`, `source_address`, `client_ip`, `SourceIP`. Normalization maps them to one schema - Splunk's **Common Information Model (CIM)**, Elastic's **ECS**, or the newer **OCSF** - so a rule can be written once. This is the least glamorous and most important step in the pipeline.
+**Normalization.** Different vendors name the same concept differently: `src_ip`, `source_address`, `client_ip`, `SourceIP`. Normalization maps them to one schema - Splunk's **Common Information Model (CIM)**, Elastic's **ECS (Elastic Common Schema)**, or the newer **OCSF (Open Cybersecurity Schema Framework)** - so a rule can be written once. This is the least glamorous and most important step in the pipeline.
 
 **Enrichment.** The event is joined with context: which asset is this IP, who owns it, is it internet-facing, is the hash on a threat feed, is the user in HR. Enrichment is what turns "connection to 198.51.100.9" into "connection from the CFO's laptop to a known C2 address".
 
@@ -290,7 +299,7 @@ Field by field:
 | `tags` | ATT&CK mapping. `attack.t1003.001` is OS Credential Dumping: LSASS Memory, which lets the rule appear in coverage reports |
 | `falsepositives` | Documented known-benign causes. This is documentation for the analyst, not an exclusion mechanism |
 
-**How Sigma becomes a backend query.** Sigma is a vendor-neutral format; a converter (pySigma, or the older `sigmac`) reads the YAML and emits a query for a specific backend. The `logsource` selects the target index, the field modifiers become backend syntax, and the condition becomes boolean logic:
+**How Sigma becomes a backend query.** Sigma is a vendor-neutral format; a converter (pySigma, or the older `sigmac`) reads the YAML (YAML Ain't Markup Language) and emits a query for a specific backend. The `logsource` selects the target index, the field modifiers become backend syntax, and the condition becomes boolean logic:
 
 ```text
 Splunk:   index=sysmon EventCode=10 TargetImage="*\\lsass.exe"
@@ -333,7 +342,7 @@ falsepositives:
   - Administrative scripts that avoid quoting problems by encoding
 ```
 
-Why `-enc ` has a trailing space: PowerShell accepts any unambiguous prefix of `-EncodedCommand`, so `-enc`, `-enco`, and `-e` all work. Matching `-enc` without a space would also match `-EncodedCommand` (fine) but a bare `-e` would match far too much, so the trailing space bounds it. The known false positives are real: SCCM, Intune, and several backup products routinely pass Base64 scripts, and an installer that calls PowerShell with encoded arguments is not an attack. The tuning path is to exclude the specific parent process (`Image|endswith: '\ccmexec.exe'`) rather than dropping the rule.
+Why the rule matches `-enc` plus a trailing space: PowerShell accepts any unambiguous prefix of `-EncodedCommand`, so `-enc`, `-enco`, and `-e` all work. Matching `-enc` without a space would also match `-EncodedCommand` (fine) but a bare `-e` would match far too much, so the trailing space bounds it. The known false positives are real: SCCM (System Center Configuration Manager), Intune, and several backup products routinely pass Base64 scripts, and an installer that calls PowerShell with encoded arguments is not an attack. The tuning path is to exclude the specific parent process (`Image|endswith: '\ccmexec.exe'`) rather than dropping the rule.
 
 The general principle: **detections should describe behavior, not artifacts.** A rule for a specific file hash is dead the next time the malware is rebuilt. A rule for "Office spawns PowerShell which makes an outbound connection" survives because the behavior is the attack.
 
@@ -344,7 +353,3 @@ The general principle: **detections should describe behavior, not artifacts.** A
 Treat detection rules as software. Store them in git, review changes in pull requests, test each rule against recorded events (a known attack that must fire, and a benign sample that must not), and deploy through CI. Each release gate needs a false-positive note, a test, and a severity.
 
 Coverage: tag each rule with its ATT&CK technique, then export the mapping as a layer for **ATT&CK Navigator** to see gaps. Rules are portable when written in Sigma and converted to each SIEM's query language at deploy time. Warning: a coverage percentage measures rules written, not attacks caught. Confirm coverage with purple-team tests.
-
----
-
-**Previous:** [Part 1](./07-defensive-security-part-1-detection-and-hardening.md) · **Next:** [Part 3](./07-defensive-security-part-3-incident-response-and-intel.md)

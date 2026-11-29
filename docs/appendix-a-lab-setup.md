@@ -241,7 +241,7 @@ iface vmbr1 inet static
 4. Verify from a guest: `ping 10.10.10.1` works, and `ping 8.8.8.8` fails once `net0` is disconnected.
 5. Snapshot before installing anything: `qm snapshot <vmid> baseline --description "clean install"`. Restore with `qm rollback <vmid> baseline`.
 
-Use ZFS for storage if you can (cheap checksummed snapshots); otherwise `local-lvm` snapshots are fine. Do not add VLAN-aware bridges until you are ready for [VLAN hopping](./06-offensive-security-part-1-attacks-and-web.md#common-attacks) exercises: a misconfigured trunk is a real path between segments.
+Use ZFS for storage if you can (cheap checksummed snapshots); otherwise `local-lvm` snapshots are fine. Do not add VLAN-aware bridges until you are ready for [VLAN hopping](./06-offensive-security-part-1-attacks-and-web.md) exercises: a misconfigured trunk is a real path between segments.
 
 ---
 
@@ -251,21 +251,21 @@ Use ZFS for storage if you can (cheap checksummed snapshots); otherwise `local-l
 
 | Target | Install | Used in |
 | --- | --- | --- |
-| DVWA | LAMP stack + DVWA source on Ubuntu | [06 Lab 6.2](./06-offensive-security.md#lab-62-web-attacks-in-dvwa--owasp-juice-shop) |
-| OWASP Juice Shop | `docker run -p 3000:3000 bkimminich/juice-shop:v20.1.1` (pin the tag; check Docker Hub for newer) | [06](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10) |
-| Metasploitable 3 | Built from Rapid7's GitHub repo with Vagrant (needs ~65 GB free disk, 4.5 GB RAM); Metasploitable 2 is a lighter fallback | [06 Lab 6.3](./06-offensive-security.md#lab-63-exploitation-with-metasploit) |
-| VulnHub images | Download OVA, import, set network to labnet | [04](./04-certifications-and-deliberate-practice.md#ctf-platforms) |
-| Splunk Free / Wazuh | Install on a fourth VM or host | [07 Lab 7.1](./07-defensive-security.md#lab-71-log-analysis-in-splunk--wazuh) |
+| DVWA | LAMP stack + DVWA source on Ubuntu | [06 Lab 6.2](./06-offensive-security.md) |
+| OWASP Juice Shop | `docker run --rm -p 192.168.56.20:3000:3000 bkimminich/juice-shop:v20.1.1` (pin the tag; check Docker Hub for newer) | [06](./06-offensive-security-part-1-attacks-and-web.md) |
+| Metasploitable 3 | Built from Rapid7's GitHub repo with Vagrant (needs ~65 GB free disk, 4.5 GB RAM); Metasploitable 2 is a lighter fallback | [06 Lab 6.3](./06-offensive-security.md) |
+| VulnHub images | Download OVA, import, set network to labnet | [04](./04-certifications-and-deliberate-practice.md) |
+| Splunk Free / Wazuh | Install on a fourth VM or host | [07 Lab 7.1](./07-defensive-security.md) |
 
-**DVWA** is a PHP and MySQL application that ships with deliberately broken code. Each module - SQL injection, reflected and stored XSS, command injection, file inclusion, file upload, CSRF - has a security level (low, medium, high, impossible). At "low" there are no defenses; at "impossible" you see the fixed version. Exploit it, then read the source to see what changed. It runs on the Ubuntu target behind Apache and PHP ([Lab 6.2](./06-offensive-security.md#lab-62-web-attacks-in-dvwa--owasp-juice-shop)).
+**DVWA** is a PHP and MySQL application that ships with deliberately broken code. Each module - SQL injection, reflected and stored XSS, command injection, file inclusion, file upload, CSRF - has a security level (low, medium, high, impossible). At "low" there are no defenses; at "impossible" you see the fixed version. Exploit it, then read the source to see what changed. It runs on the Ubuntu target behind Apache and PHP ([Lab 6.2](./06-offensive-security.md)).
 
 **OWASP Juice Shop** is a modern single-page application (Node.js backend, Angular frontend) built around the OWASP Top 10. A scoreboard tracks solved challenges, and it covers broken access control, injection, XSS, insecure deserialization, and JWT handling, with a real REST API to attack from `curl` or Burp. It is the better choice for practicing against something that looks like a current application rather than a 2010s one.
 
-**Metasploitable 3** is a deliberately vulnerable VM built by Rapid7 with Packer and Vagrant, in Ubuntu and Windows variants. It runs outdated network services, which makes it a realistic target for Metasploit and manual work. It is heavier than DVWA and closer to a real host, which is why [Lab 6.3](./06-offensive-security.md#lab-63-exploitation-with-metasploit) uses it. Metasploitable 2, the older Linux image, is still useful for quick practice but very dated.
+**Metasploitable 3** is a deliberately vulnerable VM built by Rapid7 with Packer and Vagrant, in Ubuntu and Windows variants. It runs outdated network services, which makes it a realistic target for Metasploit and manual work. It is heavier than DVWA and closer to a real host, which is why [Lab 6.3](./06-offensive-security.md) uses it. Metasploitable 2, the older Linux image, is still useful for quick practice but very dated.
 
 **VulnHub images** are community boot2root VMs distributed as OVAs, with wide variation in quality and difficulty. After importing one, always check the adapter - many default to bridged, and you must move them to labnet before booting.
 
-**Splunk Free and Wazuh** are the SIEM options for [Lab 7.1](./07-defensive-security.md#lab-71-log-analysis-in-splunk--wazuh). Splunk Free is easy to start with, but its free license caps indexing at 500 MB per day. Repeated violations (3 in a rolling 30 days) disable search, so size log sources to fit before designing a log-heavy exercise. Wazuh is open source, ships agent, manager, indexer, and dashboard, and is closer to what a small SOC runs. Give either its own VM and disk, because indexing is I/O heavy.
+**Splunk Free and Wazuh** are the SIEM options for [Lab 7.1](./07-defensive-security.md). Splunk Free is easy to start with, but its free license caps indexing at 500 MB per day. Repeated violations (3 in a rolling 30 days) disable search, so size log sources to fit before designing a log-heavy exercise. Wazuh is open source, ships agent, manager, indexer, and dashboard, and is closer to what a small SOC runs. Give either its own VM and disk, because indexing is I/O heavy.
 
 ### Pulling images safely
 
@@ -300,7 +300,7 @@ The lab is a collection of deliberately vulnerable software. The host is the one
 - Do not store real personal files in lab VMs.
 - Use a separate host user account for lab work if you can.
 - Keep hypervisor and guest additions updated.
-- For malware analysis: disconnect NAT adapter, disable shared folders and clipboard, take a fresh snapshot, and use a dedicated analysis VM ([07](./07-defensive-security-part-4-hunting-forensics-malware.md#malware-analysis)).
+- For malware analysis: disconnect NAT adapter, disable shared folders and clipboard, take a fresh snapshot, and use a dedicated analysis VM ([07](./07-defensive-security-part-4-hunting-forensics-malware.md)).
 - Check whether the machine is employer-managed before installing a hypervisor. "It is only a lab" is not a defense in a policy investigation.
 
 ---

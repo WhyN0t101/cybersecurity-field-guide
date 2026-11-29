@@ -4,19 +4,69 @@
   "showTags": false,
   "showAttachments": true,
   "hideUnresolved": true,
-  "showOrphans": true,
+  "showOrphans": false,
   "collapse-color-groups": true,
-  "colorGroups": [],
-  "collapse-display": true,
-  "showArrow": false,
-  "textFadeMultiplier": 0,
-  "nodeSizeMultiplier": 1,
-  "lineSizeMultiplier": 1,
-  "collapse-forces": true,
-  "centerStrength": 0.518713248970312,
-  "repelStrength": 10,
-  "linkStrength": 1,
-  "linkDistance": 250,
-  "scale": 1,
+  "colorGroups": [
+    {
+      "query": "file:\"03-networking\"",
+      "color": {
+        "a": 1,
+        "rgb": 4890367
+      }
+    },
+    {
+      "query": "file:\"05-security-foundations\"",
+      "color": {
+        "a": 1,
+        "rgb": 10906623
+      }
+    },
+    {
+      "query": "file:\"06-offensive\"",
+      "color": {
+        "a": 1,
+        "rgb": 16735324
+      }
+    },
+    {
+      "query": "file:\"07-defensive\"",
+      "color": {
+        "a": 1,
+        "rgb": 6084218
+      }
+    },
+    {
+      "query": "file:\"08-cloud\"",
+      "color": {
+        "a": 1,
+        "rgb": 4182228
+      }
+    },
+    {
+      "query": "file:\"09-programming\"",
+      "color": {
+        "a": 1,
+        "rgb": 16755021
+      }
+    },
+    {
+      "query": "file:\"appendix\"",
+      "color": {
+        "a": 1,
+        "rgb": 10133670
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": true,
+  "textFadeMultiplier": -0.8,
+  "nodeSizeMultiplier": 0.794331983805668,
+  "lineSizeMultiplier": 1.38031765805045,
+  "collapse-forces": false,
+  "centerStrength": 0,
+  "repelStrength": 13.3051123412569,
+  "linkStrength": 0,
+  "linkDistance": 500,
+  "scale": 0.0861928982286245,
   "close": false
 }

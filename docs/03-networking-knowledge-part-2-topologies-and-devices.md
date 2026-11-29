@@ -4,6 +4,15 @@
 
 > Covers sections 4-5: topologies, switches, routers, firewalls, VPNs.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Compare star, mesh, and hub-and-spoke topologies and their failure modes.
+- Explain what a switch, router, firewall, and VPN each decide, and at which layer.
+- Trace the path of a packet through a simple network diagram.
+- Choose the device or control that enforces a given segmentation goal.
+
 ---
 
 <a id="network-topologies"></a>
@@ -40,6 +49,12 @@ Security consequence: because every server-to-server flow crosses a spine, that 
 ---
 
 <a id="devices"></a>
+
+### BGP basics
+
+*Concept only: no lab. Read it once, then apply it in your own lab or project.*
+
+The internet is a set of autonomous systems (AS), each run by one organisation. The **Border Gateway Protocol (BGP)** exchanges which address prefixes each AS can reach, and each router picks a path based on policy and path length. BGP (Border Gateway Protocol) trusts its neighbours: a network that announces someone else's prefix can redirect traffic. Defences are route filtering, prefix limits, and Resource Public Key Infrastructure (RPKI) origin validation. For a home lab you will only see BGP in your ISP's routers and in the public route data, so treat this as background, not a lab task.
 
 ## 5. Switch, router, VPN
 
@@ -119,8 +134,4 @@ TLS VPN:
 
 The **inner** packet keeps its original private addresses. That is the point: the two VPN endpoints behave as if they were on the same network, and the outer network only sees encrypted bytes between two public IPs. A site-to-site VPN connects two gateways; a remote-access VPN terminates on a concentrator and gives each client an address from a pool.
 
-Security consequences: the tunnel authenticates endpoints, not users, unless you add user authentication on top. Split tunneling (only some traffic goes through the tunnel) can leak traffic around your inspection. And a VPN concentrator exposed to the internet is a high-value target - it is internet-facing, it terminates authentication, and a vulnerability there bypasses the perimeter entirely. Common protocols: WireGuard, IPsec, OpenVPN, TLS-based SSL VPN. See [secure vs insecure protocols](./05-security-foundations-part-4-protocols-audience-runbooks.md#secure-vs-unsecure-protocols).
-
----
-
-**Previous:** [Part 1](./03-networking-knowledge-part-1-models-and-addressing.md) · **Next:** [Part 3](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md)
+Security consequences: the tunnel authenticates endpoints, not users, unless you add user authentication on top. Split tunneling (only some traffic goes through the tunnel) can leak traffic around your inspection. And a VPN concentrator exposed to the internet is a high-value target - it is internet-facing, it terminates authentication, and a vulnerability there bypasses the perimeter entirely. Common protocols: WireGuard, IPsec, OpenVPN, TLS-based SSL VPN. See [secure vs insecure protocols](./05-security-foundations-part-4-protocols-audience-runbooks.md).

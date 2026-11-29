@@ -4,7 +4,14 @@
 
 > Covers sections 1-3: OSI model, IP terminology, subnetting.
 
-[03 - Networking Knowledge hub](./03-networking-knowledge.md) · **Part 1 of 3: Models and addressing** · [Part 2](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md)
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Name the seven OSI layers and place a protocol or device at each layer.
+- Explain encapsulation and identify the header each layer adds.
+- Convert between CIDR notation and a subnet mask, and compute the usable host range.
+- Distinguish public from private addressing and explain why NAT exists.
 
 ---
 
@@ -28,19 +35,13 @@ Think of shipping a parcel. You write the contents (application), pack it so it 
 
 ### What each layer actually solves
 
-**Layer 7, application.** The problem: two programs need a shared vocabulary for a task ("fetch this page", "resolve this name"). Layer 7 is that vocabulary plus its data. A concrete header field: the `Host:` header in an HTTP request, which tells a server hosting many sites which one you want. Attacks live here because this is where meaning exists - an injection payload is valid HTTP.
-
-**Layer 6, presentation.** The problem: both ends must agree on how bytes represent information - character encoding, compression, serialization, encryption. A concrete field: the TLS record `content_type` byte, where `0x16` means handshake and `0x17` means application data. If the two sides disagree about this layer, you get garbled data rather than an error, which is why encoding bugs are so confusing to debug.
-
-**Layer 5, session.** The problem: a conversation has state - who started it, how to resume it, when it ends. A concrete field: the TLS session ID or session ticket, which lets a client resume a previous encrypted session without a full handshake. Session handling is where token theft and session fixation live.
-
-**Layer 4, transport.** The problem: many programs share one IP address, and some data must arrive complete and in order while other data must arrive fast. Layer 4 solves both with ports and with two protocols: TCP for ordered, retransmitted streams; UDP for fire-and-forget datagrams. A concrete field: the TCP destination port, 16 bits, which selects the receiving process. This layer is where port scanning, SYN floods, and most firewall rules operate.
-
-**Layer 3, network.** The problem: deliver a packet across many independent networks that do not share a link technology, using an address that is globally meaningful. A concrete field: the IPv4 **TTL** (time to live), 8 bits, decremented by every router; when it hits zero the packet is dropped and an ICMP Time Exceeded is returned - which is exactly how `traceroute` works. Source IP spoofing is a layer 3 attack.
-
-**Layer 2, data link.** The problem: move a frame across one physical link to the next device, using an address that is local to that link. A concrete field: the Ethernet **EtherType**, 2 bytes, where `0x0800` means "the payload is IPv4", `0x86DD` means IPv6, and `0x8100` means "there is an 802.1Q VLAN tag next". MAC spoofing and VLAN tag manipulation are layer 2 attacks.
-
-**Layer 1, physical.** The problem: turn bits into a signal that survives the medium - voltage on copper, light in fiber, radio in air. There is no header here; the "field" is the line code, speed, and duplex setting. Cable taps, jamming, and bad optics are layer 1 problems, and a surprising number of "network outages" are a duplex mismatch or a failing cable.
+- **Layer 7, application:** a shared vocabulary for one task, such as fetching a page or resolving a name.
+- **Layer 6, presentation:** agreement on how bytes are encoded, compressed, serialized or encrypted.
+- **Layer 5, session:** conversation state, such as who started it, how to resume it, and when it ends.
+- **Layer 4, transport:** many programs sharing one address (ports), and reliable or fast delivery (TCP or UDP).
+- **Layer 3, network:** delivery across many independent networks, using a globally meaningful address.
+- **Layer 2, data link:** delivery across one physical link, using an address local to that link (MAC).
+- **Layer 1, physical:** bits turned into a signal the medium can carry: voltage, light, or radio.
 
 ### Encapsulation, shown as a real request
 
@@ -77,7 +78,7 @@ Three things in that diagram are worth memorizing, because they explain most beg
 
 **Decapsulation** is the reverse. The receiving NIC checks the frame check sequence, the kernel matches the destination MAC (or accepts it as broadcast), strips Ethernet, checks the IP header and confirms the destination IP is local, strips IP, matches the TCP port to a socket, strips TCP, and writes the 37 bytes into the web server's read buffer. If any check fails at a layer, the packet dies there and the failure is reported at that layer.
 
-Between the laptop and the server, the frame is rebuilt at every hop. The router strips the Ethernet header, decrements TTL, consults its routing table, then builds a **new** Ethernet header for the next link with its own MAC as source. The IP addresses never change (unless NAT rewrites them - see [NAT](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#vlan-dmz-arp-nat)). This is why `traceroute` can see each hop but a packet capture in the middle shows different MACs than the sender's capture.
+Between the laptop and the server, the frame is rebuilt at every hop. The router strips the Ethernet header, decrements TTL, consults its routing table, then builds a **new** Ethernet header for the next link with its own MAC as source. The IP addresses never change (unless NAT rewrites them - see [NAT](./03-networking-knowledge-part-4-vlan-nat-and-ports.md)). This is why `traceroute` can see each hop but a packet capture in the middle shows different MACs than the sender's capture.
 
 **Gotcha:** people say "the packet has a MAC address". It does not. A packet has IP addresses; the frame carrying it has MAC addresses, and those change every hop.
 
@@ -104,7 +105,7 @@ Each device can only enforce policy on fields it can see:
 
 That table is the whole argument for defense in depth. A switch cannot block "port 445" because it never reads ports. A router cannot tell a benign HTTP GET from an SQL injection. A firewall that only sees encrypted bytes cannot inspect the request inside TLS unless it terminates and re-originates the connection, which is a policy decision with its own risks.
 
-When troubleshooting, ask "at which layer does the symptom first appear?" - that is the [OS-independent method](./01-fundamental-it-skills.md#troubleshooting) from chapter 01. Link light but no ping is layer 1 or 2. Ping works but the web page does not is layer 4 or 7. Everything works for small transfers but large ones hang is usually MTU.
+When troubleshooting, ask "at which layer does the symptom first appear?" - that is the [OS-independent method](./01-fundamental-it-skills.md) from chapter 01. Link light but no ping is layer 1 or 2. Ping works but the web page does not is layer 4 or 7. Everything works for small transfers but large ones hang is usually MTU.
 
 **Mnemonic:** *Please Do Not Throw Sausage Pizza Away* (Physical, Data link, Network, Transport, Session, Presentation, Application).
 
@@ -179,13 +180,13 @@ If the prefix is shorter than /24, the split octet is earlier and the later octe
 | 127.0.0.0 - 127.255.255.255 | 127.0.0.0/8 | Loopback |
 | 169.254.0.0 - 169.254.255.255 | 169.254.0.0/16 | Link-local (DHCP failed) |
 
-**Private** addresses (RFC 1918) are not routable on the internet. Every organization can reuse them because edge devices translate them to public addresses with [NAT](./03-networking-knowledge-part-4-vlan-nat-and-ports.md#vlan-dmz-arp-nat). That saves IPv4 space and gives a side benefit: internal addressing is invisible from outside, so an attacker cannot directly address an internal host. The cost is that NAT breaks end-to-end connectivity, which is a security and operational trade-off you will meet repeatedly.
+**Private** addresses (RFC 1918) are not routable on the internet. Every organization can reuse them because edge devices translate them to public addresses with [NAT](./03-networking-knowledge-part-4-vlan-nat-and-ports.md). That saves IPv4 space and gives a side benefit: internal addressing is invisible from outside, so an attacker cannot directly address an internal host. The cost is that NAT breaks end-to-end connectivity, which is a security and operational trade-off you will meet repeatedly.
 
-A **169.254.x.x** address is **APIPA** (Automatic Private IP Addressing). It means the host sent DHCPDISCOVER, waited, and got no DHCPOFFER, so it self-assigned a link-local address and can only talk to other hosts on the same physical segment. It has no gateway, no DNS, and no route off the link. In practice: "connected, no internet", and the cause is a dead DHCP server, a VLAN mismatch, a blocked DHCP relay, or an exhausted scope. Do not treat it as a valid address in an incident - a host with a 169.254 address is a host that never joined the network.
+A **169.254.x.x** address is **APIPA** (Automatic Private IP Addressing). It means the host sent DHCPDISCOVER (DHCP Discover message), waited, and got no DHCPOFFER (DHCP Offer message), so it self-assigned a link-local address and can only talk to other hosts on the same physical segment. It has no gateway, no DNS, and no route off the link. In practice: "connected, no internet", and the cause is a dead DHCP server, a VLAN mismatch, a blocked DHCP relay, or an exhausted scope. Do not treat it as a valid address in an incident - a host with a 169.254 address is a host that never joined the network.
 
 Other ranges worth recognizing: `100.64.0.0/10` is carrier-grade NAT space (you will see it on mobile and some ISP links); `192.0.2.0/24`, `198.51.100.0/24`, and `203.0.113.0/24` are documentation ranges used in examples like this chapter; `224.0.0.0/4` is multicast; `255.255.255.255` is local broadcast.
 
-**IPv6 in one paragraph:** 128 bits written as eight hex groups. There is no NAT requirement because the address space is large enough to give every device a globally unique address, though firewalls still filter. `fe80::/10` is link-local (the IPv6 equivalent of APIPA, but always present, not a failure). Hosts commonly get addresses by **SLAAC** (router advertisements) rather than DHCP. Security consequences: no NAT means no accidental hiding, so host firewalls and ingress filtering matter more; ICMPv6 is not optional (neighbor discovery depends on it), so blocking all ICMPv6 breaks the network.
+**IPv6 in one paragraph:** 128 bits written as eight hex groups. There is no NAT requirement because the address space is large enough to give every device a globally unique address, though firewalls still filter. `fe80::/10` is link-local (the IPv6 equivalent of APIPA, but always present, not a failure). Hosts commonly get addresses by **SLAAC (Stateless Address Autoconfiguration)** (router advertisements) rather than DHCP. Security consequences: no NAT means no accidental hiding, so host firewalls and ingress filtering matter more; ICMPv6 is not optional (neighbor discovery depends on it), so blocking all ICMPv6 breaks the network.
 
 **Gotcha:** a `10.x` or `192.168.x` address tells you nothing about where a host is. Two companies can use `10.0.0.0/8` identically. Location comes from routing and inventory, not from the number.
 
@@ -287,7 +288,3 @@ VLSM is where subnetting stops being an exam exercise and becomes design. The se
 **Why security people care:** VLANs, firewall rules, scopes, and incident scoping all depend on knowing which addresses belong together. "Is `10.20.30.44` in the server VLAN or the user VLAN?" is a question you will ask at 2 a.m., and the answer comes from the mask.
 
 **Gotcha:** a /24 has 256 addresses but 254 usable hosts, and the two unusable ones are not "reserved for the router". They are the network address (all host bits 0) and the broadcast (all host bits 1). The gateway is just one of the usable addresses that everyone agreed to point at.
-
----
-
-**Previous:** [Chapter hub](./03-networking-knowledge.md) · **Next:** [Part 2](./03-networking-knowledge-part-2-topologies-and-devices.md)

@@ -4,7 +4,14 @@
 
 > Covers sections 1-2: service models and cloud deployment models.
 
-[08 Cloud Security hub](./08-cloud-security.md) · **Part 1 of 2: Services and environments** · [Part 2](./08-cloud-security-part-3-storage-iac-and-cloud-native.md)
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Assign each control to the customer or the provider for SaaS, PaaS, and IaaS.
+- Explain the shared responsibility boundary with a concrete example.
+- Compare private, public, hybrid, and multi-cloud trade-offs.
+- Locate the identity boundary in a cloud design.
 
 ---
 
@@ -111,17 +118,17 @@ Two forces drive placement. **Data residency** is legal and contractual: some ju
 
 **Hybrid** means part of the system is in your data center and part in the cloud. The security questions are all about the seam.
 
-A **site-to-site VPN** runs IPsec over the public internet between your gateway and the provider's. It is encrypted, cheap, and can be stood up in an afternoon, but bandwidth and latency vary with conditions you do not control. A **dedicated interconnect** (AWS Direct Connect, Azure ExpressRoute, GCP Cloud Interconnect) is a private circuit from your facility or a colocation provider into the provider's network. It gives predictable latency and high bandwidth, takes weeks to provision, and costs real money.
+A **site-to-site VPN** runs IPsec over the public internet between your gateway and the provider's. It is encrypted, cheap, and can be stood up in an afternoon, but bandwidth and latency vary with conditions you do not control. A **dedicated interconnect** (AWS Direct Connect, Azure ExpressRoute, GCP (Google Cloud Platform) Cloud Interconnect) is a private circuit from your facility or a colocation provider into the provider's network. It gives predictable latency and high bandwidth, takes weeks to provision, and costs real money.
 
 The gotcha with a dedicated circuit is encryption. Private is not encrypted: traffic is separated from the internet but still crosses a third party's fiber, so regulated workloads usually run an IPsec tunnel or MACsec over it anyway.
 
-Both use BGP to exchange routes, which creates a second gotcha: **asymmetric routing**. If the VPN advertises `10.0.0.0/8` and the circuit advertises `10.1.0.0/16`, traffic can leave by one path and return by another. Stateful firewalls drop the return packets, and you spend a day debugging an application that "randomly times out." Draw the routing table before you draw the security policy.
+Both use BGP (Border Gateway Protocol) to exchange routes, which creates a second gotcha: **asymmetric routing**. If the VPN advertises `10.0.0.0/8` and the circuit advertises `10.1.0.0/16`, traffic can leave by one path and return by another. Stateful firewalls drop the return packets, and you spend a day debugging an application that "randomly times out." Draw the routing table before you draw the security policy.
 
 ### The identity federation problem
 
 The seam that causes the most incidents is identity, not network.
 
-Your staff exist in an on-premises directory; the cloud has its own identity system. **Federation** connects them through SAML or OIDC assertions, or by synchronizing accounts and password hashes into the cloud directory. Four problems recur:
+Your staff exist in an on-premises directory; the cloud has its own identity system. **Federation** connects them through SAML (Security Assertion Markup Language) or OIDC assertions, or by synchronizing accounts and password hashes into the cloud directory. Four problems recur:
 
 1. **The planes drift apart.** A user disabled on-premises may stay active in the cloud if the sync is one-way, broken, or filtered by an excluded organizational unit. Nobody is watching that account.
 2. **Group nesting does not survive.** On-premises groups nest; many cloud role mappings do not follow nesting, so a user who is effectively an administrator through three levels may end up with no role, or with a broad default role someone added to make the error go away.
@@ -131,7 +138,3 @@ Your staff exist in an on-premises directory; the cloud has its own identity sys
 **Cloud vs on-premises:** on-prem you control physical and network layers; in cloud you trade that for APIs, elasticity, and provider-managed infrastructure. Many on-prem habits (flat networks, static IPs, perimeter-only trust) translate badly. The perimeter habit is the worst: in a data center, "inside the network" meant trust. In a cloud VPC, any compromised workload is inside the network, and the only meaningful signal is the identity attached to the request.
 
 **Gotcha:** hybrid rarely means "best of both." It usually means two logging systems, two identity planes, and two change processes, and the gaps between them are where incidents live.
-
----
-
-**Previous:** [Chapter hub](./08-cloud-security.md) · **Next:** [Part 2](./08-cloud-security-part-2-serverless-and-deployment.md)

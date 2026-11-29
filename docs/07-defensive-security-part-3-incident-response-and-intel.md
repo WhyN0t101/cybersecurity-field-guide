@@ -4,6 +4,15 @@
 
 > Covers sections 6-9: incident response, tools, triage, threat intel.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Walk through prepare, identify, contain, eradicate, recover, and lessons learned.
+- Preserve evidence and maintain chain of custody.
+- Enrich an indicator and judge its confidence and freshness.
+- Communicate the same incident to responders, executives, and external parties.
+
 ---
 
 <a id="incident-response-process"></a>
@@ -12,7 +21,7 @@
 
 An incident is an event that has actually harmed, or is about to harm, confidentiality, integrity, or availability. Response is the organized attempt to limit that harm and learn from it.
 
-The six-phase model below is the **SANS** breakdown, which is what most operational teams use. NIST SP 800-61 Rev. 2 groups the same work into four phases (Preparation; Detection and Analysis; Containment, Eradication and Recovery; Post-Incident Activity). Rev. 3 (2025) moves incident response onto the CSF 2.0 functions. The phases are the same work; only the grouping differs. Know both, because interviewers ask.
+The six-phase model below is the **SANS (SysAdmin, Audit, Network, and Security)** breakdown, which is what most operational teams use. NIST SP 800-61 Rev. 2 groups the same work into four phases (Preparation; Detection and Analysis; Containment, Eradication and Recovery; Post-Incident Activity). Rev. 3 (2025) moves incident response onto the CSF 2.0 functions. The phases are the same work; only the grouping differs. Know both, because interviewers ask.
 
 ```mermaid
 flowchart LR
@@ -47,29 +56,17 @@ flowchart LR
     L -.->|update playbooks and detections| P
 ```
 
-### Evidence volatility
-
-| Rank | Evidence | Lifetime | Why it sits here |
-| --- | --- | --- | --- |
-| 1 | CPU registers and cache | Until the next instruction | Changes continuously |
-| 2 | RAM and running processes | Until shutdown or reboot | Decrypted keys and injected code live here |
-| 3 | Network connections | Seconds to minutes | Sessions close and sockets get reused |
-| 4 | Pagefile and hibernation file | Until overwritten | Copies of memory pages |
-| 5 | Disk and filesystem | Until overwritten | Persists, but deletion leaves traces |
-| 6 | Logs and backups | Until rotated | Kept longest, but attackers clear logs |
-
 ### Order of volatility, and why memory goes first
 
-**Order of volatility** (from RFC 3227) ranks evidence by how quickly it disappears:
+**Order of volatility** (from [RFC 3227](https://www.rfc-editor.org/rfc/rfc3227), section 2.1) ranks evidence by how quickly it disappears:
 
-1. CPU registers and cache - gone in nanoseconds
-2. RAM and running processes - gone on power loss
-3. Swap and page files - overwritten as the system runs
-4. Network state: connections, ARP cache, routing table - changes constantly
-5. Running system state: logged-in users, open files
-6. Disk - persists until overwritten
-7. Remote logs and monitoring data - persists, but may rotate
-8. Backups and archival media - the most persistent
+1. Registers and cache - gone in nanoseconds
+2. Routing table, ARP cache, process table, kernel statistics and memory - change constantly or vanish on power loss
+3. Temporary file systems
+4. Disk - persists until overwritten
+5. Remote logging and monitoring data - persists, but may rotate
+6. Physical configuration and network topology
+7. Archival media - the most persistent
 
 Memory goes first because it holds things nothing else does: decryption keys for ransomware and for TLS sessions, injected code that was never written to disk, the command-and-control socket that is open *right now*, and credentials in plaintext. A disk image taken after a reboot captures the malware's files but not the process that was running, and the encryption key may exist only in RAM. This is why "reboot it and see if it comes back" is the most expensive sentence in incident response.
 
@@ -100,7 +97,7 @@ Severity is set high: execution plus credential access plus lateral movement.
 
 **Recovery.** `WS-0421` is reimaged rather than cleaned, because the implant had administrative rights and "cleaned" is a claim you cannot verify. The service account password is rotated and moved to a managed service account. Monitoring is increased on the file server for 30 days.
 
-**Lessons learned.** Timeline assembled, root cause stated (macro-enabled document from an external sender reached a user; no attachment sandboxing on that file type). Control gaps: no LAPS, so the local admin password was shared across the fleet; the service account had interactive logon rights it did not need; the newly registered domain was not blocked by category. Action items with owners and dates.
+**Lessons learned.** Timeline assembled, root cause stated (macro-enabled document from an external sender reached a user; no attachment sandboxing on that file type). Control gaps: no LAPS (Local Administrator Password Solution), so the local admin password was shared across the fleet; the service account had interactive logon rights it did not need; the newly registered domain was not blocked by category. Action items with owners and dates.
 
 ### Containment trade-offs: isolate vs monitor
 
@@ -122,6 +119,7 @@ A middle path is common: contain the *outbound* channel (block the C2 domain) wh
 ### Communicating during an incident
 
 Three audiences need three different messages from the same facts:
+
 - **Responders:** timeline, indicators, actions taken, and the owner of each open action.
 - **Executives:** impact, decisions needed from them, and the time of the next update.
 - **External parties (customers, regulators, the public):** what is confirmed, what is not yet known, and what you are doing. Legal reviews these before release.
@@ -132,7 +130,7 @@ Rules that hold across incidents: one incident commander who makes the decisions
 
 ## 7. Tools for incident response and discovery
 
-You should be comfortable with both the Linux/Windows CLI tools and the GUI tools listed in [02](./02-operating-systems-and-virtualization.md#common-commands).
+You should be comfortable with both the Linux/Windows CLI tools and the GUI tools listed in [02](./02-operating-systems-and-virtualization.md).
 
 | Tool | IR use | The exact question it answers |
 | --- | --- | --- |
@@ -196,7 +194,7 @@ Minimum fields: evidence ID, description, source device and serial, collector, c
 | Joe Sandbox | Detailed automated malware analysis |
 | WHOIS | Domain registration and infrastructure data |
 
-**What VirusTotal actually aggregates.** VT runs a submitted file, URL, domain, or IP against dozens of independent antivirus engines, several sandboxes, and a set of static analyzers, and shows each engine's verdict alongside relations: what domains the sample contacted, what files it dropped, what other samples share its infrastructure, and passive DNS history.
+**What VirusTotal actually aggregates.** VT (VirusTotal) runs a submitted file, URL, domain, or IP against dozens of independent antivirus engines, several sandboxes, and a set of static analyzers, and shows each engine's verdict alongside relations: what domains the sample contacted, what files it dropped, what other samples share its infrastructure, and passive DNS history.
 
 Its limits matter more than its features:
 
@@ -216,7 +214,6 @@ Its limits matter more than its features:
 This is why "sandbox says clean" is a data point, not a clearance.
 
 **The operational security risk of public submission.** Uploading a file to a public service is a disclosure. The file leaves your control, may contain customer data, credentials, or internal documents, and is typically shared with the service's partners and, depending on terms, other customers. It can also alert the attacker: a paid threat-intelligence account can configure rules that notify them when a matching sample appears, so submitting a unique implant can tell the adversary that you found it. Check your organization's policy, prefer a private scanning tier, strip what you can, and when in doubt, analyze in your own lab first.
-
 
 ---
 
@@ -255,7 +252,7 @@ This is why "sandbox says clean" is a data point, not a clearance.
 | Tough | Tool | Rebuild the tool |
 | Painful | **TTP** | Retrain people, rebuild process |
 
-The practical consequence: block the hash because it is free, but build your detections around TTPs, because that is where the durability is. Map intel to ATT&CK so it becomes actionable ([05](./05-security-foundations-part-2-governance.md#frameworks)).
+The practical consequence: block the hash because it is free, but build your detections around TTPs, because that is where the durability is. Map intel to ATT&CK so it becomes actionable ([05](./05-security-foundations-part-2-governance.md)).
 
 ### Passive recon on your own domain
 
@@ -268,7 +265,3 @@ You should know what the internet knows about you. This is legitimate, non-intru
 5. **Breach and paste data.** Check whether corporate credentials appear in public breach corpora, which tells you whether to force resets and enforce MFA.
 
 The output is not a list, it is a comparison: **what the internet sees versus what you think you have.** The gap is your attack surface.
-
----
-
-**Previous:** [Part 2](./07-defensive-security-part-2-logs-siem-and-detection.md) · **Next:** [Part 4](./07-defensive-security-part-4-hunting-forensics-malware.md)

@@ -4,6 +4,15 @@
 
 > Covers sections 1-6: rules of engagement, tools, threat classification, attack types, web and API attacks.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- State the authorization, scope, and limits a penetration test requires.
+- Classify a threat by actor, motivation, and capability.
+- Match a finding to an OWASP Top 10 category.
+- Describe BOLA, injection, XSS, and SSRF, and the control that stops each.
+
 ---
 
 <a id="rules-of-engagement"></a>
@@ -42,14 +51,14 @@ You do not need every tool. Learn one per job:
 
 | Job | Tool | Chapter |
 | --- | --- | --- |
-| Network discovery | Nmap | [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#troubleshooting-tools) |
-| Packet capture | Wireshark / tcpdump | [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#troubleshooting-tools) |
-| Web proxy | Burp Suite / OWASP ZAP | [web attacks](#web-based-attacks-and-owasp10) |
-| Exploitation | Metasploit Framework | [exploit frameworks](./06-offensive-security-part-2-exploitation-malware-and-ai.md#exploit-frameworks) |
-| Directory brute force | Feroxbuster / dirsearch | [web attacks](#web-based-attacks-and-owasp10) |
-| Password attacks | Hashcat / John the Ripper | [password attacks](#password-attacks) |
-| Reverse engineering | Ghidra / radare2 | [reverse engineering](./06-offensive-security-part-2-exploitation-malware-and-ai.md#reverse-engineering) |
-| Post-exploitation | Mimikatz (Windows), LinPEAS | [privilege escalation](./06-offensive-security-part-2-exploitation-malware-and-ai.md#privilege-escalation) |
+| Network discovery | Nmap | [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md) |
+| Packet capture | Wireshark / tcpdump | [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md) |
+| Web proxy | Burp Suite / OWASP ZAP | web attacks |
+| Exploitation | Metasploit Framework | [exploit frameworks](./06-offensive-security-part-2-exploitation-malware-and-ai.md) |
+| Directory brute force | Feroxbuster / dirsearch | web attacks |
+| Password attacks | Hashcat / John the Ripper | password attacks |
+| Reverse engineering | Ghidra / radare2 | [reverse engineering](./06-offensive-security-part-2-exploitation-malware-and-ai.md) |
+| Post-exploitation | Mimikatz (Windows), LinPEAS | [privilege escalation](./06-offensive-security-part-2-exploitation-malware-and-ai.md) |
 
 **Understand the tool category, not just the command.** When a tool is blocked, you should know what to reach for next.
 
@@ -67,7 +76,7 @@ You do not need every tool. Learn one per job:
 | Known vs unknown | Known threats match signatures; unknown threats need behavior/anomaly detection |
 | TTPs | Tactics, Techniques, and Procedures - how an actor operates |
 
-See [05 - Frameworks](./05-security-foundations-part-2-governance.md#frameworks) for ATT&CK and Diamond Model.
+See [05 - Frameworks](./05-security-foundations-part-2-governance.md) for ATT&CK and Diamond Model.
 
 ---
 
@@ -75,7 +84,7 @@ See [05 - Frameworks](./05-security-foundations-part-2-governance.md#frameworks)
 
 ### Known vs unknown
 
-Detection splits on this question. **Signature** rules match known bytes, strings, or hashes: cheap, precise, and blind to anything new. **Behavior** rules match what a process or user does (a macro launching PowerShell, a service writing to `System32`): they catch unknown tools at the price of more false positives. Zero days and APT tooling are mostly unknown on first sight, which is why behavior detection and [threat hunting](./07-defensive-security-part-4-hunting-forensics-malware.md#threat-hunting) carry most of the weight against them. Mechanics are in [07 part 1, section 1](./07-defensive-security-part-1-detection-and-hardening.md#1-basics-of-ids-and-ips).
+Detection splits on this question. **Signature** rules match known bytes, strings, or hashes: cheap, precise, and blind to anything new. **Behavior** rules match what a process or user does (a macro launching PowerShell, a service writing to `System32`): they catch unknown tools at the price of more false positives. Zero days and APT tooling are mostly unknown on first sight, which is why behavior detection and [threat hunting](./07-defensive-security-part-4-hunting-forensics-malware.md) carry most of the weight against them. Mechanics are in [07 part 1, section 1](./07-defensive-security-part-1-detection-and-hardening.md).
 
 ---
 
@@ -100,7 +109,7 @@ Detection splits on this question. **Signature** rules match known bytes, string
 | Drive-by attack | Malware from visiting a page (often via browser exploit) |
 | Typosquatting | Lookalike domains (`rn` vs `m`) |
 
-**Reconnaissance** precedes most of these: passive (OSINT, WHOIS, search engines) or active (scanning, calls). See [OSINT](./07-defensive-security-part-2-logs-siem-and-detection.md#threat-intelligence-and-osint).
+**Reconnaissance** precedes most of these: passive (OSINT, WHOIS, search engines) or active (scanning, calls). See [OSINT](./07-defensive-security-part-2-logs-siem-and-detection.md).
 
 ### Delivery through websites and physical access
 
@@ -154,7 +163,7 @@ Defense: MFA, rate limiting, lockout policy, password managers, detection of imp
 | Memory leak | Sensitive data remains in memory/logs/errors |
 | Zero day | Unknown, unpatched flaw |
 
-Detailed in [web attacks](#web-based-attacks-and-owasp10).
+Detailed in web attacks.
 
 ### Kerberos in one picture
 
@@ -180,9 +189,9 @@ Almost every Windows domain compromise runs through identity, not malware. The c
 - **Kerberoasting.** Any domain user can request a service ticket for an account with a Service Principal Name. Part of that ticket is encrypted with the service account's password hash, so it can be taken offline and cracked. Weak, old service-account passwords are the root cause; long random passwords or gMSAs make it impractical.
 - **DCSync.** A principal with replication rights on the domain (commonly Domain Admins or an account given `DS-Replication-Get-Changes-All`) asks a domain controller to replicate secrets, including the `krbtgt` hash, as a legitimate DC would. No code runs on the DC.
 - **Golden and silver tickets.** A forged Kerberos ticket. A golden ticket is signed with the `krbtgt` key, so it works for any service in the domain; a silver ticket is signed with a service account key and only works against that one service. Both survive password resets of the user they impersonate, which is why `krbtgt` must be rotated twice after a suspected compromise.
-- **Token impersonation and LOLBAS.** Once local, an attacker can reuse another logged-on user's access token, or use built-in signed binaries (see [section 11](./06-offensive-security-part-2-exploitation-malware-and-ai.md#unintended-purposes)) to avoid dropping new tools.
+- **Token impersonation and LOLBAS.** Once local, an attacker can reuse another logged-on user's access token, or use built-in signed binaries (see [section 11](./06-offensive-security-part-2-exploitation-malware-and-ai.md)) to avoid dropping new tools.
 
-Defensive detections for each are in [07 - Detection engineering](./07-defensive-security-part-2-logs-siem-and-detection.md#detection-engineering). The lab exercise is in [Lab 6.4](./06-offensive-security.md#lab-64---privilege-escalation-practice).
+Defensive detections for each are in [07 - Detection engineering](./07-defensive-security-part-2-logs-siem-and-detection.md). There is no lab for these yet. [Lab 6.4](./06-offensive-security.md) covers Linux privilege escalation, not Windows identity.
 
 ---
 
@@ -205,7 +214,7 @@ The [OWASP Top 10](https://owasp.org/Top10/2025/) is the most widely referenced 
 | A09 Security Logging and Alerting Failures | No detection, no forensic trail |
 | A10 Mishandling of Exceptional Conditions | Error paths that fail open, leak stack traces, or leave state half-changed |
 
-Mapping from 2021 for orientation: SSRF moved from its own entry into A01; Injection and Cryptographic Failures kept their meaning; Security Misconfiguration moved up from A05 to A02.
+Mapping from 2021 for orientation: SSRF moved from its own entry into A01; Injection and Cryptographic Failures kept their meaning; Security Misconfiguration moved from A05 to A02.
 
 ### SQL injection - the mental model
 
@@ -242,7 +251,8 @@ Also: least-privilege DB accounts, input validation, WAF as defense in depth.
 ### API security
 
 APIs expose the same business logic as the web app, with fewer visual checks. Common risks:
-- **Broken object-level authorization (BOLA):** the IDOR pattern in [IDOR / BOLA](#idor--bola), on every endpoint.
+
+- **Broken object-level authorization (BOLA):** the IDOR pattern in IDOR / BOLA, on every endpoint.
 - **Broken function-level authorization:** administrative endpoints reachable by ordinary tokens.
 - **Excessive data exposure:** the response includes fields the client should never see. Filter on the server; do not rely on the client to hide them.
 - **Mass assignment:** the framework binds every JSON field, so a client sets `"role": "admin"` in a profile update.
@@ -278,6 +288,15 @@ Change `4812` to a neighbouring ID owned by another customer. A `200` with someo
 
 Fix: check ownership or permission on the object in the handler (`if invoice.owner_id != current_user.id: deny`), on every read, write and delete. Hiding the ID in the UI or using UUIDs does not fix it; UUIDs only make guessing harder.
 
----
+### Defensive notes: SSRF, file upload, deserialization, JWT
 
-**Previous:** [Chapter hub](./06-offensive-security.md) · **Next:** [Part 2](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
+*Concept only: no lab. Read it once, then apply it in your own lab or project.*
+
+These flaws are common in lab targets and in real code. For each, the test is to confirm the flaw in your own lab app, then confirm the fix.
+
+- **Server-side request forgery (SSRF).** The server fetches a URL that the user supplies. Fix: allow-list destinations, block link-local and metadata addresses (for example `169.254.169.254`), and do not return raw response bodies to the caller. OWASP lists SSRF under A01 in the 2025 Top 10.
+- **Unrestricted file upload.** Fix: check type on the server by content, not only by extension; store uploads outside the web root with a random name; never execute them.
+- **Insecure deserialization.** Fix: do not deserialize untrusted data into rich object graphs. Use data-only formats (JSON with a fixed schema) and verify integrity before parsing.
+- **JSON Web Token (JWT) mistakes.** Fix: pin the accepted algorithm on the server, reject `alg: none`, verify the signature and the `exp` and `aud` claims, and never trust a token's header to choose the key.
+
+Detection: log the rejected requests, watch for outbound connections from web servers to internal ranges (SSRF), and alert on uploads that are then requested as scripts.

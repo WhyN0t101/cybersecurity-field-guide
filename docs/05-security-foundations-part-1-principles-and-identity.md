@@ -4,7 +4,14 @@
 
 > Covers sections 1-5: CIA, authentication, MFA, zero trust, defense in depth.
 
-[05 - Security Foundations hub](./05-security-foundations.md) · **Part 2 of 2: Cryptography** · [Next: 06 Offensive Security](./06-offensive-security.md)
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Define confidentiality, integrity, and availability with an example of each failure.
+- Distinguish authentication from authorization and say where each is enforced.
+- Compare authentication factor types and explain why FIDO2 resists phishing.
+- Apply least privilege, defense in depth, and segmentation to a design.
 
 ---
 
@@ -101,17 +108,13 @@ Design rule: **deny by default at the API**, then add the specific allow.
 
 ### IDOR/BOLA and broken function-level authorization
 
-IDOR and BOLA (one flaw, two names) are worked through in [06](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10): the handler checks authentication but not ownership, and the fix is an ownership predicate on the object query.
+IDOR and BOLA (one flaw, two names) are worked through in [06](./06-offensive-security-part-1-attacks-and-web.md): the handler checks authentication but not ownership, and the fix is an ownership predicate on the object query.
 
 **Broken function-level authorization** is the same mistake one level up: the admin UI hides `POST /api/admin/users/42/role`, so nobody notices the route accepts a normal user's token. Test every privileged endpoint with a low-privilege token in CI, and make route groups deny-by-default.
 
 **Gotchas:** a role stored in a token keeps working after the role is removed, until the token expires. And "the frontend only shows their own data" is a rendering choice, not a control.
 
-Common failure patterns:
-
-- Broken authentication: weak passwords, session fixation, credential stuffing ([06](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10)).
-- Broken authorization: IDOR/BOLA, missing function-level checks, mass assignment.
-- Confusing identity with access: a valid user is not automatically an authorized one.
+Confusing identity with access is the common thread: a valid user is not automatically an authorized one. Attack patterns are in [06](./06-offensive-security-part-1-attacks-and-web.md).
 
 ### Kerberos, LDAP, SSO, RADIUS, local auth
 
@@ -121,9 +124,9 @@ Common failure patterns:
 
 **Kerberos** is ticket-based so the password never crosses the network. The client authenticates once to the **KDC** and gets a **ticket-granting ticket (TGT)**; to reach a service it presents the TGT and gets a **service ticket** for that service, which the service validates against the KDC's signature. Clock skew breaks it, and a stolen TGT or service ticket can be replayed - the reason credential dumping on Windows is so serious.
 
-**RADIUS** is AAA for network access: 802.1X Wi-Fi, VPN, switch ports. It usually forwards the check to LDAP or Active Directory and returns attributes such as VLAN assignment. The shared secret between device and server is itself a credential.
+**RADIUS (Remote Authentication Dial-In User Service)** is AAA (Authentication, Authorization, and Accounting) for network access: 802.1X Wi-Fi, VPN, switch ports. It usually forwards the check to LDAP or Active Directory and returns attributes such as VLAN assignment. The shared secret between device and server is itself a credential.
 
-**SSO** puts one **identity provider** in front of many applications using SAML or OIDC. One place to enforce MFA, one place to revoke, one login to monitor. It also becomes the highest-value target, and a stolen session cookie after login bypasses the whole chain.
+**SSO** puts one **identity provider** in front of many applications using SAML (Security Assertion Markup Language) or OIDC. One place to enforce MFA, one place to revoke, one login to monitor. It also becomes the highest-value target, and a stolen session cookie after login bypasses the whole chain.
 
 ---
 
@@ -132,12 +135,13 @@ Common failure patterns:
 OAuth 2.0 lets an application act on a user's data without the user's password. The user approves **scopes** at the authorization server, the application receives an **authorization code**, and exchanges it for a short-lived **access token** and often a long-lived **refresh token**. OpenID Connect adds an **ID token** that states who the user is. OAuth alone answers "what may this app do?"; OIDC adds "who is this?".
 
 Weak points:
+
 - **Bearer tokens** work for whoever holds them. Nothing proves the presenter is the original client.
 - **Refresh tokens** can outlive a password reset: many providers do not revoke them automatically, so a stolen one stays usable until someone revokes it.
 - **Redirect URI** mismatches let an attacker receive the authorization code.
-- **Consent phishing** tricks a user into granting broad scopes to a malicious app (see [01, section 4](./01-fundamental-it-skills.md#4-productivity-suites)).
+- **Consent phishing** tricks a user into granting broad scopes to a malicious app (see [01, section 4](./01-fundamental-it-skills.md)).
 
-Controls: PKCE for every client, exact redirect URI matching, short access-token lifetimes, refresh-token rotation, sender-constrained tokens (DPoP or mTLS) where supported, restricted consent, and revocation at offboarding. Monitor token issuance for new grants to unknown applications.
+Controls: PKCE (Proof Key for Code Exchange) for every client, exact redirect URI matching, short access-token lifetimes, refresh-token rotation, sender-constrained tokens (DPoP or mTLS) where supported, restricted consent, and revocation at offboarding. Monitor token issuance for new grants to unknown applications.
 
 ---
 
@@ -345,10 +349,6 @@ Threat modeling asks what can go wrong before the system is built or changed. Dr
 | Denial of service | Availability | Login endpoint flooded, locking out users |
 | Elevation of privilege | Authorization | Normal user reaches an admin route |
 
-**LINDDUN** covers privacy threats when personal data flows matter: Linking, Identifying, Non-repudiation, Detecting, Data disclosure, Unawareness, Non-compliance. Use it alongside STRIDE when you handle personal data.
+**LINDDUN (Privacy threat model: Linkability, Identifiability, Non-repudiation, Detectability, Disclosure, Unawareness, Non-compliance)** covers privacy threats when personal data flows matter: Linking, Identifying, Non-repudiation, Detecting, Data disclosure, Unawareness, Non-compliance. Use it alongside STRIDE when you handle personal data.
 
 Practice: one diagram per trust boundary, a table of threats with a mitigation and an owner for each, and a review whenever the design changes. The output is a backlog of controls, not a document to file.
-
----
-
-**Previous:** [Chapter hub](./05-security-foundations.md) · **Next:** [Part 2](./05-security-foundations-part-2-governance.md)
