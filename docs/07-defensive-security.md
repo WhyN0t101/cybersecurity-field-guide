@@ -42,6 +42,8 @@ This chapter is split into 4 parts. Read them in order. The hands-on labs, commo
 
 ### Lab 7.1 - Log analysis in Splunk / Wazuh
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 1. Install Splunk Free or Wazuh in the lab.
 2. Ingest Linux auth logs and Windows Event logs from your VMs.
 3. Write searches for: failed SSH logons, 4625 bursts, new user creation.
@@ -53,6 +55,8 @@ This chapter is split into 4 parts. Read them in order. The hands-on labs, commo
 
 ### Lab 7.2 - Sigma rule test
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 Take the LSASS rule from [07 part 2](./07-defensive-security-part-2-logs-siem-and-detection.md). Generate a matching event in a lab VM (e.g., a benign tool touching LSASS), confirm the log is produced, then tune the false-positive list. Document the query, the event, and the result.
 
 **What good looks like:** you converted the rule to your backend's query language, and you can say which Sysmon event ID and which field made the difference between firing and not firing.
@@ -60,6 +64,8 @@ Take the LSASS rule from [07 part 2](./07-defensive-security-part-2-logs-siem-an
 <a id="lab-73-incident-tabletop"></a>
 
 ### Lab 7.3 - Incident tabletop
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 Scenario: "A user clicked a phishing link; EDR shows a PowerShell child process connecting to an unknown IP."
 
@@ -71,6 +77,8 @@ Walk through all six IR phases. Write: timeline, scope, containment decision, ev
 
 ### Lab 7.4 - Disk image and timeline
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 1. Create a small VM, perform actions (create file, delete file, browse a site).
 2. Image the disk with `dd` or FTK Imager; hash it.
 3. Open the image in Autopsy and find the created/deleted file.
@@ -81,6 +89,8 @@ Walk through all six IR phases. Write: timeline, scope, containment decision, ev
 <a id="lab-75-vulnerability-scan-and-prioritization"></a>
 
 ### Lab 7.5 - Vulnerability scan and prioritization
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 Scan your lab subnet with OpenVAS/Nessus. Take the top 10 findings and rank them using CVSS + exploitability + asset criticality. Write a remediation plan with owners and deadlines.
 

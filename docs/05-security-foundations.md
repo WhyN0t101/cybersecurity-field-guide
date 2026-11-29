@@ -33,6 +33,8 @@ This chapter is split into 4 parts. Read them in order. The hands-on labs, commo
 
 ### Lab 5.1 - Threat model a personal app
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 Pick one app you use (or a small lab app). Write:
 
 1. Assets (data, credentials, uptime).
@@ -42,9 +44,13 @@ Pick one app you use (or a small lab app). Write:
 
 ### Lab 5.2 - Risk register
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 Use the table in [section 6](./05-security-foundations-part-2-governance.md). Add three risks for your home lab. Score likelihood/impact 1-5, pick controls, calculate residual risk.
 
 ### Lab 5.3 - Password hashing demo
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 ```bash
 printf "password" | sha256sum
@@ -56,9 +62,13 @@ Compare outputs. Same password + different salt → different hash. Then read th
 
 ### Lab 5.4 - Certificate chain inspection
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 In a browser, click the padlock → certificate details. Record subject, issuer, SAN, validity, signature algorithm, and chain. Compare with `openssl s_client -connect example.com:443 -showcerts`.
 
 ### Lab 5.5 - Control mapping
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 Map five controls from your lab to NIST CSF functions (Identify/Protect/Detect/Respond/Recover) and CIS Controls v8. Put it in a table in your notes.
 

@@ -33,6 +33,8 @@ All labs below are on **your own lab VMs** from [Appendix A](./appendix-a-lab-se
 
 ### Lab 6.1 - Nmap and service enumeration
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 ```bash
 nmap -sS -sV -O 192.168.56.0/24
 nmap -sV --script safe 192.168.56.20
@@ -44,6 +46,8 @@ Record open ports, versions, OS guess, and one possible CVE to research.
 <a id="lab-62-web-attacks-in-dvwa--owasp-juice-shop"></a>
 
 ### Lab 6.2 - Web attacks in DVWA / OWASP Juice Shop
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 1. Deploy DVWA (Damn Vulnerable Web Application) or Juice Shop in the lab.
 2. Set security to low. Demonstrate:
@@ -57,6 +61,8 @@ Record open ports, versions, OS guess, and one possible CVE to research.
 
 ### Lab 6.3 - Exploitation with Metasploit
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 1. Start a deliberately vulnerable VM (Metasploitable 3 or VulnHub image).
 2. Use `search`, `use`, `set RHOSTS`, `exploit` with a documented module.
 3. Once you have a shell, run `sysinfo`, `getuid`, and enumerate users.
@@ -64,15 +70,21 @@ Record open ports, versions, OS guess, and one possible CVE to research.
 
 ### Lab 6.4 - Privilege escalation practice
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 On a Linux lab VM: create a world-writable cron script or a misconfigured SUID binary, then find and exploit it with LinPEAS-style enumeration. Explain how to detect the same behavior in logs.
 
 ### Lab 6.5 - Report writing
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 Write a 2-3 page pentest report for one lab: executive summary, scope, methodology, findings with severity (CVSS), evidence, remediation, and retest result. This artifact feeds [11 - Capstone Projects](./11-capstone-projects.md).
 
 ---
 
 ### Lab 6.5 - Active Directory enumeration and one fix (own lab only)
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 Requirements: a Windows Server VM set up as a domain controller, one Windows client joined to the domain, and a test user with an unnecessary group membership. All on your host-only network, from [Appendix A](./appendix-a-lab-setup.md).
 

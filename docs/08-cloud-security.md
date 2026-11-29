@@ -36,6 +36,8 @@ Labs run in **your own account** and can cost money if you forget to clean up. S
 
 ### Lab 8.1 - IAM least privilege
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 1. Create a test user with only `AmazonS3ReadOnlyAccess` (or equivalent).
 2. Try to list EC2 (Elastic Compute Cloud) instances - it should fail.
 3. Add a policy allowing one action on one resource, then retest.
@@ -49,6 +51,8 @@ Labs run in **your own account** and can cost money if you forget to clean up. S
 
 ### Lab 8.2 - Public bucket audit
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 1. Create a bucket with default settings.
 2. Use the provider's console/CLI to check its public access configuration.
 3. Deliberately loosen it in the lab, then use a scanner (`ScoutSuite`, `Prowler`, or provider config rule) to find it.
@@ -60,6 +64,8 @@ Labs run in **your own account** and can cost money if you forget to clean up. S
 
 ### Lab 8.3 - CloudTrail / audit log investigation
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 1. Enable audit logging for your account.
 2. Perform actions: create user, change policy, start instance.
 3. Search the log for `CreateUser`, `PutUserPolicy`, `RunInstances`.
@@ -69,6 +75,8 @@ Labs run in **your own account** and can cost money if you forget to clean up. S
 
 ### Lab 8.4 - SSRF and metadata service (lab only)
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 The metadata endpoint `169.254.169.254` exists only on cloud instances; a laptop VM has no such endpoint. On a cloud instance you control, demonstrate that `curl http://169.254.169.254/latest/meta-data/` returns instance metadata. Then enable IMDSv2 (AWS) or equivalent and show the difference. This ties directly to [SSRF](./06-offensive-security-part-1-attacks-and-web.md).
 
 **What good looks like:** you can explain why the plain `curl` fails after IMDSv2 is enforced, and what an attacker would need to bypass it.
@@ -76,6 +84,8 @@ The metadata endpoint `169.254.169.254` exists only on cloud instances; a laptop
 <a id="lab-85-cloudgoat-scenario"></a>
 
 ### Lab 8.5 - CloudGoat scenario
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 Run a [CloudGoat](https://github.com/RhinoSecurityLabs/cloudgoat) scenario in a dedicated throwaway account with billing alarms, and destroy the deployment when finished. Check the repository's recent commits first, and confirm it still works with current providers. Document the misconfiguration exploited and the fix. This is a portfolio-grade artifact for [11](./11-capstone-projects.md).
 

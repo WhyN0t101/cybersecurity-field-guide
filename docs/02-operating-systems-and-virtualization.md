@@ -503,6 +503,8 @@ See [Appendix A](./appendix-a-lab-setup.md) for a concrete build, including the 
 
 ### Lab 2.1 - Three-VM lab
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 1. Install VirtualBox or Proxmox.
 2. Create:
    - **Kali Linux** (attacker), 4 GB RAM, 50 GB disk.
@@ -517,6 +519,8 @@ See [Appendix A](./appendix-a-lab-setup.md) for a concrete build, including the 
 **What good looks like:** every VM has two adapters with clearly different addresses (`10.0.2.x` for NAT, `192.168.56.x` for host-only), the table matches what `ip a` and `ipconfig` report, and the snapshot exists before any tool is installed. If you cannot say which adapter carries your attack traffic, you are not ready to run one.
 
 ### Lab 2.2 - Permission experiment
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 On the Linux guest:
 
@@ -536,6 +540,8 @@ Then on Windows: create a folder, remove inheritance, deny a user, and verify wi
 **What good looks like:** your explanation names the specific bits or ACEs involved ("other has no read bit, so the open fails with EACCES (Permission denied)" rather than "permissions were wrong"), and on Windows you can predict the result before running the command.
 
 ### Lab 2.3 - Command relay
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 For each command in the table above, run the Linux and Windows variant (where it exists) and save the output. You will use this file as a personal cheat sheet.
 

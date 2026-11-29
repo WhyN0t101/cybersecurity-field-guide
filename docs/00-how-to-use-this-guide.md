@@ -16,6 +16,22 @@ That said, security is a practical craft. If you have the time and a safe enviro
 
 ---
 
+## Reading order
+
+Read in this order the first time. Each chapter assumes the ones before it.
+
+1. [01 Fundamental IT skills](./01-fundamental-it-skills.md): hardware, OS basics, the network in one page.
+2. [02 Operating systems and virtualization](./02-operating-systems-and-virtualization.md): permissions, processes, VMs.
+3. [03 Networking knowledge](./03-networking-knowledge.md): models, addressing, DNS, TLS. Read the five parts in order.
+4. [05 Security foundations](./05-security-foundations.md): CIA, identity, governance, cryptography. Read part 1 and part 2 before part 3.
+5. [04 Certifications and deliberate practice](./04-certifications-and-deliberate-practice.md): choose certs once you know the material.
+6. [07 Defensive security](./07-defensive-security.md): detection, logs, incident response, hunting.
+7. [06 Offensive security](./06-offensive-security.md): read after 07, so you know what the defenders see.
+8. [08 Cloud security](./08-cloud-security.md) and [09 Programming for security](./09-programming-for-security.md): in either order.
+9. [10 Specializations and career](./10-specializations-and-career.md) and [11 Capstone projects](./11-capstone-projects.md) last.
+
+Appendices are reference material: use them while you read, not as chapters.
+
 ## Minimum setup
 
 You do **not** need an expensive machine. You need:
@@ -160,6 +176,8 @@ Before you leave this chapter, you should be able to:
 - [ ] Write down a realistic weekly time budget and protect it.
 
 ## Legal boundaries and responsible disclosure
+
+*Concept only: no lab. Read it once, then apply it in your own lab or project.*
 
 Practise only on systems you own or have written permission to test. A lab VM you built, a deliberately vulnerable app such as DVWA (Damn Vulnerable Web Application) or Juice Shop, and a cloud account you pay for and control are all fine. A company's website, a neighbour's Wi-Fi, a stranger's cloud account, and a public service you did not sign up for are not, even if the attack looks harmless. Unauthorised access is a crime in most countries, and "I was only testing" is not a defence.
 

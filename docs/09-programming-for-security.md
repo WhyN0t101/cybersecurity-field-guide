@@ -35,11 +35,15 @@ This chapter is split into 3 parts. Read them in order. The hands-on labs, commo
 
 ### Lab 9.1 - Python log triage
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 Build a script that reads an auth log, counts failed logins per IP, and prints the top 10 with counts. Extend it to JSON output for ingestion into the SIEM from [07](./07-defensive-security.md).
 
 What good looks like: the path is an argument, a missing file produces a clear message, and at least three `pytest` cases cover the parsing function.
 
 ### Lab 9.2 - Bash automation
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 Write a script that takes a subnet, pings each host, and writes live hosts to `alive.txt`. Add usage output, error handling, and a `--timeout` flag.
 
@@ -47,17 +51,23 @@ What good looks like: `set -euo pipefail`, quoted expansions, a `trap` that clea
 
 ### Lab 9.3 - PowerShell enumeration
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 On the Windows lab VM, write a script that lists: local users, listening ports, scheduled tasks, and installed software. Save as CSV. Explain which of these an attacker would also enumerate.
 
 What good looks like: `Export-Csv` receives objects, not formatted text, and you can name the event IDs that would record your own script running.
 
 ### Lab 9.4 - JavaScript XSS demo
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 In DVWA/Juice Shop, create a page where user input is inserted via `innerHTML`; demonstrate XSS, then change to `textContent` and confirm it is fixed. Document the difference.
 
 What good looks like: you can explain why `<script>alert(1)</script>` does nothing through `innerHTML` while `<img src=x onerror=alert(1)>` works.
 
 ### Lab 9.5 - Go or C++ tool
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 Choose one:
 - Go: a CLI that reads a CSV of IPs and prints sorted unique values.
@@ -66,6 +76,8 @@ Choose one:
 What good looks like: for Go, one static binary and a test for the deduplication function. For C++, `checksec` output before and after, and one sentence on which byte overwrote what.
 
 ### Lab 9.6 - Personal toolkit repo
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 Put all scripts in a Git repo with a README, examples, and tests. This becomes evidence for [11 - Capstone 5](./11-capstone-projects.md).
 
