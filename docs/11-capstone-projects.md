@@ -90,7 +90,7 @@ Every capstone lives in your [portfolio repo](./10-specializations-and-career.md
 
 **Steps:**
 
-1. Build a dedicated analysis VM: no shared folders, host-only network, snapshot ready ([Appendix A](./appendix-a-lab-setup.md)).
+1. Build a dedicated analysis VM: no shared folders, internal-only network (no host adapter), snapshot ready ([Appendix A](./appendix-a-lab-setup.md)).
 2. Choose a sample from a reputable repository such as MalwareBazaar and follow its terms of use, or write a benign "simulant" that mimics behavior. Handle samples as live malware: password-protected archives, never executed on your host.
 3. Static analysis: hash, strings, imports, packer detection, PE/ELF headers.
 4. Dynamic analysis: run in sandbox, capture process tree, network connections, file/registry changes.

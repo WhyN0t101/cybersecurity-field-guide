@@ -165,7 +165,7 @@ A user LaunchAgent is the classic user-level persistence: no admin password, sur
 
 **Privacy and integrity controls.** **TCC** gates camera, microphone, screen recording, Full Disk Access, and Accessibility. It is separate from POSIX permissions, so running as your user does not grant access to Documents. **Accessibility** grants let an app send keystrokes, which is effective control of the session. **SIP** restricts even root from `/System`, `/usr` (except `/usr/local`), and unsigned kernel extensions, so "we got root" is a smaller win than on Linux. **Gatekeeper** checks signatures and notarization on first launch. A signature proves who built the app; notarization adds an automated malware scan. Neither proves the app is safe.
 
-**Secure Enclave.** Apple Silicon (and T2 (Apple T2 security chip)) Macs hold the FileVault wrapping keys in hardware, so an SSD read elsewhere yields ciphertext. When the machine is running and unlocked, the lock screen is the protection.
+**Secure Enclave.** Apple Silicon (and the Apple T2 security chip) Macs hold the FileVault wrapping keys in hardware, so an SSD read elsewhere yields ciphertext. When the machine is running and unlocked, the lock screen is the protection.
 
 ```bash
 csrutil status                                   # SIP enabled?
@@ -458,9 +458,7 @@ This is where lab mistakes cause real damage.
 | Host-only | `192.168.56.10`, host `192.168.56.1` | No | No | Host only |
 | Internal | Whatever you assign, e.g. `10.10.10.0/24` | No | No | Other guests only |
 
-**NAT** hides the guest well. It sends from `10.0.2.15`, the hypervisor rewrites the source to your host's address and tracks the mapping, so replies return to the host and are forwarded in. On the LAN the traffic appears to come from your laptop, and nothing can initiate a connection to the guest unless you configure port forwarding. That is why NAT is the right default for a lab that needs updates but should not be attackable.
-
-**Bridged** makes the guest a full participant: it gets a DHCP lease from your router, appears in the client list, receives ARP and broadcast traffic, and can be reached by any device. A bridged malware VM can attack your real network. **Host-only** creates a private virtual network between host and guests with no route out - the standard choice for an attacker/target pair, which is why the common layout uses two adapters: NAT for updates, host-only for attack traffic. **Internal** connects guests to each other with no host interface at all, right for detonating malware, but then the guest has no internet unless you add a second adapter.
+What each mode means for a lab (which guests can reach which, and what can reach your LAN) is worked through in [Appendix A](./appendix-a-lab-setup.md), along with the modes' security trade-offs. Choose the mode before you install anything.
 
 Also check **promiscuous mode** (whether a guest can sniff traffic not addressed to it) and **MAC spoofing**; both change what an exercise can see, and both are disabled by default on some platforms.
 
@@ -476,7 +474,7 @@ Also check **promiscuous mode** (whether a guest can sniff traffic not addressed
 | --- | --- | --- |
 | VirtualBox | Type 2, free | Beginning lab, quick snapshots |
 | VMware Workstation | Type 2, paid (Player free) | Better networking/performance |
-| VMware ESXi | Type 1, free edition (single host, no vCenter management, no vMotion/HA; unsupported) | Homelab server, realistic enterprise |
+| VMware ESXi | Type 1, single host (no vCenter management, no vMotion/HA); licence terms change, so check Broadcom's current terms | Homelab server, realistic enterprise |
 | Proxmox VE | Type 1, free, Debian-based | Homelab with containers + VMs, clustering |
 | Hyper-V | Type 1, built into Windows Pro | Windows-centric environments |
 | UTM / Parallels | Type 2 | macOS hosts, Apple Silicon |
@@ -510,6 +508,7 @@ See [Appendix A](./appendix-a-lab-setup.md) for a concrete build, including the 
    - **Kali Linux** (attacker), 4 GB RAM, 50 GB disk.
    - **Ubuntu Server** (target), 2 GB RAM, 25 GB disk.
    - **Windows evaluation** (enterprise target), 4 GB RAM, 80 GB disk (Windows 11 requires at least 64 GB).
+   Together these need about 10 GB RAM and 155 GB disk. On an 8 GB host, start one VM at a time; 16 GB is the comfortable size (see [Appendix A](./appendix-a-lab-setup.md)).
 3. For each: enable NAT for internet, add a host-only/inner network for lab traffic.
 4. Take a clean snapshot named `baseline`.
 
@@ -530,7 +529,7 @@ chmod 644 secret.txt
 sudo -u nobody cat secret.txt        # should work
 ```
 
-Then on Windows: create a folder, remove inheritance, deny a user, and verify with `whoami`.
+Then on Windows: create a folder, remove inheritance, deny a user, and verify with `icacls <folder>` and `Get-Acl`. `whoami` only shows who you are, not what you can access, so also sign in as the denied user and try to open the folder.
 
 **Deliverable:** explain why each result happened.
 
@@ -552,7 +551,7 @@ For each command in the table above, run the Linux and Windows variant (where it
 - Mixing lab and personal browser profiles, credentials, or SSH keys.
 - Assuming a VM is "safe by default" - check network mode, shared folders, and clipboard sharing.
 - Treating a snapshot as a backup. It lives on the same disk and dies with it.
-- Reading `icacls` output as a list of grants and forgetting that a deny earlier in the list overrides them.
+- Reading `icacls` output as a list of grants and forgetting that an explicit deny overrides an allow wherever it sits in the list.
 - Assuming root or SYSTEM means unrestricted access, when SELinux, AppArmor, integrity levels, or SIP may still refuse.
 
 ---
@@ -606,6 +605,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 
 ---
 
----
-
-**Previous:** [01 Fundamental IT Skills](./01-fundamental-it-skills.md) · **Next:** [03 - Networking Knowledge](./03-networking-knowledge.md)

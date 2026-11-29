@@ -4,8 +4,6 @@
 
 > Covers sections 1-3: OSI model, IP terminology, subnetting.
 
-[03 - Networking Knowledge hub](./03-networking-knowledge.md) · **Part 1 of 3: Models and addressing** · [Part 2](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md)
-
 ---
 
 <a id="osi-model"></a>
@@ -28,19 +26,13 @@ Think of shipping a parcel. You write the contents (application), pack it so it 
 
 ### What each layer actually solves
 
-**Layer 7, application.** The problem: two programs need a shared vocabulary for a task ("fetch this page", "resolve this name"). Layer 7 is that vocabulary plus its data. A concrete header field: the `Host:` header in an HTTP request, which tells a server hosting many sites which one you want. Attacks live here because this is where meaning exists - an injection payload is valid HTTP.
-
-**Layer 6, presentation.** The problem: both ends must agree on how bytes represent information - character encoding, compression, serialization, encryption. A concrete field: the TLS record `content_type` byte, where `0x16` means handshake and `0x17` means application data. If the two sides disagree about this layer, you get garbled data rather than an error, which is why encoding bugs are so confusing to debug.
-
-**Layer 5, session.** The problem: a conversation has state - who started it, how to resume it, when it ends. A concrete field: the TLS session ID or session ticket, which lets a client resume a previous encrypted session without a full handshake. Session handling is where token theft and session fixation live.
-
-**Layer 4, transport.** The problem: many programs share one IP address, and some data must arrive complete and in order while other data must arrive fast. Layer 4 solves both with ports and with two protocols: TCP for ordered, retransmitted streams; UDP for fire-and-forget datagrams. A concrete field: the TCP destination port, 16 bits, which selects the receiving process. This layer is where port scanning, SYN floods, and most firewall rules operate.
-
-**Layer 3, network.** The problem: deliver a packet across many independent networks that do not share a link technology, using an address that is globally meaningful. A concrete field: the IPv4 **TTL** (time to live), 8 bits, decremented by every router; when it hits zero the packet is dropped and an ICMP Time Exceeded is returned - which is exactly how `traceroute` works. Source IP spoofing is a layer 3 attack.
-
-**Layer 2, data link.** The problem: move a frame across one physical link to the next device, using an address that is local to that link. A concrete field: the Ethernet **EtherType**, 2 bytes, where `0x0800` means "the payload is IPv4", `0x86DD` means IPv6, and `0x8100` means "there is an 802.1Q VLAN tag next". MAC spoofing and VLAN tag manipulation are layer 2 attacks.
-
-**Layer 1, physical.** The problem: turn bits into a signal that survives the medium - voltage on copper, light in fiber, radio in air. There is no header here; the "field" is the line code, speed, and duplex setting. Cable taps, jamming, and bad optics are layer 1 problems, and a surprising number of "network outages" are a duplex mismatch or a failing cable.
+- **Layer 7, application:** a shared vocabulary for one task, such as fetching a page or resolving a name.
+- **Layer 6, presentation:** agreement on how bytes are encoded, compressed, serialized or encrypted.
+- **Layer 5, session:** conversation state, such as who started it, how to resume it, and when it ends.
+- **Layer 4, transport:** many programs sharing one address (ports), and reliable or fast delivery (TCP or UDP).
+- **Layer 3, network:** delivery across many independent networks, using a globally meaningful address.
+- **Layer 2, data link:** delivery across one physical link, using an address local to that link (MAC).
+- **Layer 1, physical:** bits turned into a signal the medium can carry: voltage, light, or radio.
 
 ### Encapsulation, shown as a real request
 
@@ -288,6 +280,3 @@ VLSM is where subnetting stops being an exam exercise and becomes design. The se
 
 **Gotcha:** a /24 has 256 addresses but 254 usable hosts, and the two unusable ones are not "reserved for the router". They are the network address (all host bits 0) and the broadcast (all host bits 1). The gateway is just one of the usable addresses that everyone agreed to point at.
 
----
-
-**Previous:** [Chapter hub](./03-networking-knowledge.md) · **Next:** [Part 2](./03-networking-knowledge-part-2-topologies-and-devices.md)

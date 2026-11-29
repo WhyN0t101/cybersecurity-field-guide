@@ -345,6 +345,3 @@ Treat detection rules as software. Store them in git, review changes in pull req
 
 Coverage: tag each rule with its ATT&CK technique, then export the mapping as a layer for **ATT&CK Navigator** to see gaps. Rules are portable when written in Sigma and converted to each SIEM's query language at deploy time. Warning: a coverage percentage measures rules written, not attacks caught. Confirm coverage with purple-team tests.
 
----
-
-**Previous:** [Part 1](./07-defensive-security-part-1-detection-and-hardening.md) · **Next:** [Part 3](./07-defensive-security-part-3-incident-response-and-intel.md)

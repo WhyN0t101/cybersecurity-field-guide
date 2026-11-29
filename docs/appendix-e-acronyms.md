@@ -10,16 +10,16 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 
 | Acronym | Expansion |
 | --- | --- |
-| A01 | OWASP Top 10 (2021) category A01: Broken Access Control |
-| A02 | OWASP Top 10 (2021) category A02: Cryptographic Failures |
-| A03 | OWASP Top 10 (2021) category A03: Injection |
-| A04 | OWASP Top 10 (2021) category A04: Insecure Design |
-| A05 | OWASP Top 10 (2021) category A05: Security Misconfiguration |
-| A06 | OWASP Top 10 (2021) category A06: Vulnerable and Outdated Components |
-| A07 | OWASP Top 10 (2021) category A07: Identification and Authentication Failures |
-| A08 | OWASP Top 10 (2021) category A08: Software and Data Integrity Failures |
-| A09 | OWASP Top 10 (2021) category A09: Security Logging and Monitoring Failures |
-| A10 | OWASP Top 10 (2021) category A10: Server-Side Request Forgery |
+| A01 | OWASP Top 10 (2025) category A01: Broken Access Control (includes SSRF) |
+| A02 | OWASP Top 10 (2025) category A02: Security Misconfiguration |
+| A03 | OWASP Top 10 (2025) category A03: Software Supply Chain Failures |
+| A04 | OWASP Top 10 (2025) category A04: Cryptographic Failures |
+| A05 | OWASP Top 10 (2025) category A05: Injection |
+| A06 | OWASP Top 10 (2025) category A06: Insecure Design |
+| A07 | OWASP Top 10 (2025) category A07: Authentication Failures |
+| A08 | OWASP Top 10 (2025) category A08: Software or Data Integrity Failures |
+| A09 | OWASP Top 10 (2025) category A09: Security Logging and Alerting Failures |
+| A10 | OWASP Top 10 (2025) category A10: Mishandling of Exceptional Conditions |
 | AAA | Authentication, Authorization, and Accounting |
 | AAAA | IPv6 address DNS record |
 | AC | Attack Complexity (CVSS metric) |
@@ -136,7 +136,7 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | DEI | Drop Eligible Indicator (802.1Q field) |
 | DEP | Data Execution Prevention |
 | DF | Don't Fragment (IP header flag) |
-| DFS | Distributed File System |
+| DFS | Dynamic Frequency Selection (Wi-Fi 5 GHz channels); also Distributed File System |
 | DH | Diffie-Hellman key exchange |
 | DHCP | Dynamic Host Configuration Protocol |
 | DHCPACK | DHCP Acknowledgement message (server confirms the lease) |
@@ -589,7 +589,7 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | Acronym | Expansion |
 | --- | --- |
 | T1110 | MITRE ATT&CK technique: Brute Force |
-| T2 | Apple T2 security chip |
+| T2 | Apple T2 security chip; also DHCP rebinding timer (87.5% of the lease) |
 | TAP | Test Access Point (network tap) |
 | TB | Terabyte |
 | TCC | Transparency, Consent, and Control (macOS) |
@@ -649,7 +649,7 @@ Every acronym that appears in the guide, expanded. For what a term means, see th
 | VPC | Virtual Private Cloud |
 | VPN | Virtual Private Network |
 | VPS | Virtual Private Server |
-| VT | Intel Virtualization Technology (VT-x); AMD equivalent is AMD-V |
+| VT | VirusTotal; also Intel Virtualization Technology (VT-x), whose AMD equivalent is AMD-V |
 | VT-x, VT-d | Intel virtualization extensions for the CPU (VT-x) and for I/O and DMA (VT-d) |
 
 ## W

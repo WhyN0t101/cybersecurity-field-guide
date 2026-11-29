@@ -247,6 +247,15 @@ Controls: the Pod Security Standards `restricted` profile, `runAsNonRoot`, read-
 
 ---
 
+### Container hardening checklist
+
+- Run as a non-root user, and drop Linux capabilities the app does not need.
+- Use a minimal base image, pin its version or digest, and rebuild when it has patches.
+- Do not mount the Docker socket or host paths into the container; a container with either can often control the host.
+- Set read-only root filesystems and resource limits where the app allows.
+- Scan images in CI, and block builds that include known-exploited critical CVEs.
+- Keep secrets out of image layers; inject them at runtime from a secrets store.
+
 ## Software supply chain: dependencies, provenance, and signing
 
 Your software is assembled from code you did not write: dependencies, build tools, CI runners, and base images. Attacks land at each link: **dependency confusion** (a public package with the name of your private one), typosquatted packages, maintainer account takeover, and a tampered build system (the 2020 SolarWinds incident is the standard example).

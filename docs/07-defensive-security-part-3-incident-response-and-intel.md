@@ -47,17 +47,6 @@ flowchart LR
     L -.->|update playbooks and detections| P
 ```
 
-### Evidence volatility
-
-| Rank | Evidence | Lifetime | Why it sits here |
-| --- | --- | --- | --- |
-| 1 | CPU registers and cache | Until the next instruction | Changes continuously |
-| 2 | RAM and running processes | Until shutdown or reboot | Decrypted keys and injected code live here |
-| 3 | Network connections | Seconds to minutes | Sessions close and sockets get reused |
-| 4 | Pagefile and hibernation file | Until overwritten | Copies of memory pages |
-| 5 | Disk and filesystem | Until overwritten | Persists, but deletion leaves traces |
-| 6 | Logs and backups | Until rotated | Kept longest, but attackers clear logs |
-
 ### Order of volatility, and why memory goes first
 
 **Order of volatility** (from RFC 3227) ranks evidence by how quickly it disappears:
@@ -196,7 +185,7 @@ Minimum fields: evidence ID, description, source device and serial, collector, c
 | Joe Sandbox | Detailed automated malware analysis |
 | WHOIS | Domain registration and infrastructure data |
 
-**What VirusTotal actually aggregates.** VT (Intel Virtualization Technology) runs a submitted file, URL, domain, or IP against dozens of independent antivirus engines, several sandboxes, and a set of static analyzers, and shows each engine's verdict alongside relations: what domains the sample contacted, what files it dropped, what other samples share its infrastructure, and passive DNS history.
+**What VirusTotal actually aggregates.** VT (VirusTotal) runs a submitted file, URL, domain, or IP against dozens of independent antivirus engines, several sandboxes, and a set of static analyzers, and shows each engine's verdict alongside relations: what domains the sample contacted, what files it dropped, what other samples share its infrastructure, and passive DNS history.
 
 Its limits matter more than its features:
 
@@ -269,6 +258,3 @@ You should know what the internet knows about you. This is legitimate, non-intru
 
 The output is not a list, it is a comparison: **what the internet sees versus what you think you have.** The gap is your attack surface.
 
----
-
-**Previous:** [Part 2](./07-defensive-security-part-2-logs-siem-and-detection.md) · **Next:** [Part 4](./07-defensive-security-part-4-hunting-forensics-malware.md)

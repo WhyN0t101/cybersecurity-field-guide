@@ -331,13 +331,11 @@ higher addresses
 lower addresses
 ```
 
-Compile with `gcc -fno-stack-protector -no-pie -o vuln vuln.c`. Run `./vuln AAAAAAAA` (8 bytes): bytes 0-7 fill `name`, the terminator lands at `rbp`, and it prints `hello, AAAAAAAA`.
+Compile with `gcc -fno-stack-protector -no-pie -o vuln vuln.c` and run only in a lab VM. Run `./vuln AAAAAAAA` (8 bytes): bytes 0-7 fill `name`, the terminator lands at `rbp`, and it prints `hello, AAAAAAAA`.
 
-Run `./vuln AAAAAAAAAAAAAAAA` (16 bytes): bytes 0-7 fill `name`, bytes 8-15 overwrite the saved frame pointer with `0x4141414141414141`. The return address is intact, so `printf` works, but `ret` loads the corrupted frame pointer and the process crashes.
+Run `./vuln AAAAAAAAAAAAAAAA` (16 bytes): bytes 0-7 fill `name`, and bytes 8-15 overwrite the saved frame pointer with `0x4141414141414141`. The terminator is byte 16, which lands on the low byte of the return address. The function epilogue (`leave`, then `ret`) then uses a corrupted frame pointer and a corrupted return address, so the process crashes. Confirm this on your own build with `gdb` before relying on it.
 
-Run `./vuln AAAAAAAAAAAAAAAAAAAAAAAA` (24 bytes): the last 8 bytes overwrite the return address itself with `0x4141414141414141`. `ret` jumps to an unmapped address and you get `SIGSEGV`. If the attacker writes a real address there instead - their own bytes, in a binary without NX - the program jumps to attacker-controlled code. That is the classic stack buffer overflow.
-
-The `\0` matters: with 16 bytes you wrote 17, because `strcpy` also copies the terminator. That extra byte is why the saved pointer ends up as `0x0041414141414141` rather than a clean pattern, and it is why precise exploit offsets are fiddly in practice.
+The `\0` matters: `strcpy` copies the terminator, so 16 characters write 17 bytes. That 17th byte is why the crash happens even though the saved frame pointer is a clean pattern.
 
 ### The safe replacement
 
@@ -389,6 +387,3 @@ Mitigations are not a fix. They raise the cost of exploitation and turn some bug
 
 Study safely: write deliberately buggy programs in a VM and observe crashes, then fix them. Never point these techniques at systems you do not own.
 
----
-
-**Previous:** [Part 1](./09-programming-for-security-part-1-python-and-bash.md) · **Next:** [Part 3](./09-programming-for-security-part-3-secure-coding-habits.md)

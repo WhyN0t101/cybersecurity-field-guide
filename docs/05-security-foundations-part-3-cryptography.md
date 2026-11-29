@@ -145,16 +145,7 @@ A signature proves **integrity** (the message was not altered) and **origin** (t
 
 ### Certificates and the chain
 
-A certificate binds a public key to an identity, signed by a **certificate authority**. Validation is a sequence, and skipping any step is a real vulnerability:
-
-1. Build a chain from the server certificate through intermediates to a trusted root.
-2. Verify each signature up the chain.
-3. Check the validity dates.
-4. Check the name: a SAN entry must match the hostname requested.
-5. Check basic constraints (the intermediate is a CA) and path length.
-6. Check key usage and extended key usage - a code-signing certificate should not be accepted for TLS.
-7. Check revocation via OCSP or CRL, or rely on short lifetimes.
-8. Optionally check Certificate Transparency logs for unexpected issuance.
+A certificate binds a public key to an identity, signed by a **certificate authority**. Validation is a sequence, and skipping any step is a real vulnerability. The steps, in order, are in [03 part 5](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md) (chain of trust).
 
 Common failures: an expired certificate, a name mismatch after a load balancer change, a missing intermediate that works only in the browser that cached it, and a self-signed certificate waved through "just for now."
 
@@ -178,12 +169,22 @@ Obfuscation (minified JavaScript, packed binaries, base64 strings) hides code bu
 
 ---
 
+## Key management lifecycle
+
+A key is only as safe as the process around it. Every key goes through the same stages:
+
+1. **Generate** with a cryptographically secure random source, in an HSM or a managed key service where you can.
+2. **Store** so that only the services that need it can read it, with access logged.
+3. **Use** for one purpose. A signing key should not also encrypt data.
+4. **Rotate** on a schedule and after any suspected exposure. Keep the old key long enough to decrypt data still in storage.
+5. **Revoke** when a key is lost, shared, or its owner leaves, and confirm that the revocation reached every system that trusts it.
+6. **Destroy** the copies you no longer need, and record that you did.
+
+Most real key incidents come from stages 2 and 4: a key in a repository, or a key that was never rotated because nobody knew who owned it.
+
 ## Post-quantum transition
 
 A large quantum computer running Shor's algorithm (efficient factoring and discrete logarithms) would break RSA and elliptic-curve key exchange and signatures. Symmetric ciphers and hashes are weakened by Grover's algorithm (a quadratic speedup for brute-force search) but remain usable with larger keys (AES-256, SHA-256 or better). NIST published its first post-quantum standards in August 2024: FIPS (Federal Information Processing Standards) 203 (ML-KEM, key encapsulation), FIPS 204 (ML-DSA, signatures), and FIPS 205 (SLH-DSA, hash-based signatures).
 
 The near-term risk is "harvest now, decrypt later": traffic recorded today with long-lived secrets can be decrypted once a capable machine exists. Actions: inventory where long-lived confidentiality matters, prefer hybrid key exchange (a classical curve plus ML-KEM) where your TLS stack supports it, and track vendor support. Whether a cryptographically relevant quantum computer exists is an empirical question that changes over time; check current expert estimates rather than relying on this guide's date.
 
----
-
-**Previous:** [Part 2](./05-security-foundations-part-2-governance.md) · **Next:** [Part 4](./05-security-foundations-part-4-protocols-audience-runbooks.md)

@@ -200,6 +200,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 
 ---
 
----
-
-**Previous:** [09 Programming for Security](./09-programming-for-security.md) · **Next:** [11 - Capstone Projects](./11-capstone-projects.md)

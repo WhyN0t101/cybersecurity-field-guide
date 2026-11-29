@@ -4,8 +4,6 @@
 
 > Covers sections 1-5: CIA, authentication, MFA, zero trust, defense in depth.
 
-[05 - Security Foundations hub](./05-security-foundations.md) · **Part 2 of 2: Cryptography** · [Next: 06 Offensive Security](./06-offensive-security.md)
-
 ---
 
 <a id="cia-triad"></a>
@@ -349,6 +347,3 @@ Threat modeling asks what can go wrong before the system is built or changed. Dr
 
 Practice: one diagram per trust boundary, a table of threats with a mitigation and an owner for each, and a review whenever the design changes. The output is a backlog of controls, not a document to file.
 
----
-
-**Previous:** [Chapter hub](./05-security-foundations.md) · **Next:** [Part 2](./05-security-foundations-part-2-governance.md)

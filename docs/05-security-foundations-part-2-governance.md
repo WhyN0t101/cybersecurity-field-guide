@@ -246,6 +246,16 @@ Structure notes: **NIST CSF 2.0** added Govern to the five functions of 1.1 and 
 
 <a id="metrics"></a>
 
+### Privacy and breach notification
+
+Security controls and privacy law overlap but are not the same. Personal data needs a lawful basis, a stated purpose, and a retention limit. Three rules change the security work:
+
+- **Minimise.** Collect and keep only what you need. Logs with personal data are personal data; set a retention period for them.
+- **Know the clock.** Under GDPR, a personal-data breach must be reported to the supervisory authority within 72 hours of becoming aware of it, where feasible, and to affected people when the risk is high. US state laws and HIPAA set their own timelines. Your incident plan must name who decides and who calls the regulator.
+- **Record the decision.** Write down what happened, what data was involved, the risk assessment, and why you did or did not notify. Regulators ask for this record first.
+
+Check the current text of each law for your jurisdiction; this section explains the shape, not the legal advice.
+
 ## 11. Detection quality metrics
 
 |  | Actual positive | Actual negative |
@@ -259,7 +269,7 @@ Structure notes: **NIST CSF 2.0** added Govern to the five functions of 1.1 and 
 
 ### Worked example
 
-A SOC gets 100 alerts in a day. Ten relate to real malicious activity; the detector catches 8 and misses 2. All 90 benign events alert.
+A SOC gets 100 alerts in a day. Eight are real malicious activity; 92 are benign events that alerted. Ten real incidents happened: the detector caught 8 and missed 2.
 
 ```text
 TP = 8    FP = 92    FN = 2
@@ -285,6 +295,3 @@ Responses: aggregate related alerts into one incident, add context before paging
 
 **Gotcha:** you can reach 100% precision by alerting on one known-bad hash. Your recall is then approximately zero. Metrics are read as a pair.
 
----
-
-**Previous:** [Part 1](./05-security-foundations-part-1-principles-and-identity.md) · **Next:** [Part 3](./05-security-foundations-part-3-cryptography.md)

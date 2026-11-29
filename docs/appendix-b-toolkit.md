@@ -123,6 +123,20 @@ Mobile and embedded security get no full chapter here. Start with the standards 
 
 ---
 
+## Git basics for your portfolio
+
+Capstones and write-ups are easier to review when they live in Git. The minimum you need:
+
+```bash
+git init                      # start a repository in the current folder
+git add notes/ labs/          # stage the files you want in the next commit
+git commit -m "ADD: lab 3.4 ARP notes"
+git log --oneline             # check the history
+git status                    # see what is staged, changed, or untracked
+```
+
+Rules that keep a portfolio safe: never commit credentials, keys, or `.env` files (add them to `.gitignore` first); redact real IP addresses and customer data in screenshots; and do not rewrite history after you have shared a repository. If you accidentally commit a secret, treat it as leaked: rotate it, then remove it from history with the owner's agreement.
+
 ## Tool selection rule
 
 For any new tool, write down:

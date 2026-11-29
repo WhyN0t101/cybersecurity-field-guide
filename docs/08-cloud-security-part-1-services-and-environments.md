@@ -4,8 +4,6 @@
 
 > Covers sections 1-2: service models and cloud deployment models.
 
-[08 Cloud Security hub](./08-cloud-security.md) · **Part 1 of 2: Services and environments** · [Part 2](./08-cloud-security-part-3-storage-iac-and-cloud-native.md)
-
 ---
 
 <a id="cloud-services"></a>
@@ -132,6 +130,3 @@ Your staff exist in an on-premises directory; the cloud has its own identity sys
 
 **Gotcha:** hybrid rarely means "best of both." It usually means two logging systems, two identity planes, and two change processes, and the gaps between them are where incidents live.
 
----
-
-**Previous:** [Chapter hub](./08-cloud-security.md) · **Next:** [Part 2](./08-cloud-security-part-2-serverless-and-deployment.md)

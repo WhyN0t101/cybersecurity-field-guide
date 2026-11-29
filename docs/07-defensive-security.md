@@ -53,7 +53,7 @@ This chapter is split into 4 parts. Read them in order. The hands-on labs, commo
 
 ### Lab 7.2 - Sigma rule test
 
-Take the LSASS rule above. Generate a matching event in a lab VM (e.g., a benign tool touching LSASS), confirm the log is produced, then tune the false-positive list. Document the query, the event, and the result.
+Take the LSASS rule from [07 part 2](./07-defensive-security-part-2-logs-siem-and-detection.md). Generate a matching event in a lab VM (e.g., a benign tool touching LSASS), confirm the log is produced, then tune the false-positive list. Document the query, the event, and the result.
 
 **What good looks like:** you converted the rule to your backend's query language, and you can say which Sysmon event ID and which field made the difference between firing and not firing.
 
@@ -142,6 +142,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 
 ---
 
----
-
-**Previous:** [06 Offensive Security](./06-offensive-security.md) · **Next:** [08 - Cloud Security](./08-cloud-security.md)

@@ -151,7 +151,7 @@ A TCP connection has **two** ports: the server's listening port (fixed by conven
 
 Client ports come from the **ephemeral** (short-lived) range. IANA (Internet Assigned Numbers Authority) divides ports into 0-1023 (system, require privilege to bind on Unix), 1024-49151 (user/registered), and 49152-65535 (dynamic/private). Linux typically allocates from `32768-60999` (check `sysctl net.ipv4.ip_local_port_range`); Windows from `49152-65535` since Vista. Seeing a source port in the high 40,000s to 60,000s is normal client behavior, and a scan that uses those ports is trying to look like normal client traffic.
 
-This matters for detection: `dst port 443` is a server, `src port 443` is a client. A host making thousands of connections *to* port 445 across the subnet is scanning; a host *serving* on 445 is a file server.
+This matters for detection: `dst port 443` means traffic toward a server, and `src port 443` means traffic from a server. A host making thousands of connections *to* port 445 across the subnet is scanning; a host *serving* on 445 is a file server.
 
 ### A port is a convention, not a guarantee
 
@@ -173,19 +173,7 @@ If a port is not in any list, it is unassigned, which does not mean unused - it 
 
 ### Industrial networks (OT and ICS) in one picture
 
-Industrial control systems drive physical processes through controllers (PLCs), supervised by HMIs (operator displays) and SCADA servers (supervisory control). The Purdue model separates them by level:
-
-| Level | What lives there | Boundary to the level above |
-| --- | --- | --- |
-| 0 | Sensors and actuators | Field wiring |
-| 1 | PLCs and controllers | Control network |
-| 2 | HMI and SCADA supervision | OT DMZ |
-| 3 | Site operations, historians | Firewall to enterprise |
-| 3.5 | DMZ between IT and OT | Strict rules both ways |
-| 4-5 | Enterprise IT | Internet edge |
+Industrial control systems run physical processes through programmable logic controllers (PLCs), watched by human-machine interfaces (HMIs) and supervisory control and data acquisition (SCADA) servers. The Purdue model layers them from sensors (level 0) up to enterprise IT (levels 4-5), with firewalls and a DMZ between the IT and OT (Operational Technology) networks.
 
 **Modbus** (TCP port 502) has no authentication and no encryption: any client that can reach it can read and write coils and registers. Controls: segment at each boundary, use a DMZ and unidirectional gateways where data should only leave the plant, allowlist function codes, and never expose port 502 to the internet (internet scans find these routinely). Availability outranks confidentiality here: a running process cannot be patched on a whim, so compensating controls and maintenance windows carry the load.
 
----
-
-**Previous:** [Part 3](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md) · **Next:** [Part 5](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md)

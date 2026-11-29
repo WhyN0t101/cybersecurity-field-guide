@@ -77,7 +77,7 @@ The metadata endpoint `169.254.169.254` exists only on cloud instances; a laptop
 
 ### Lab 8.5 - CloudGoat scenario
 
-Run a [CloudGoat](https://github.com/RhinoSecurityLabs/cloudgoat) scenario in a dedicated throwaway account with billing alarms, and destroy the deployment when finished. Check the repository's recent commits first; its public activity was last visible in April 2026, so confirm it still works with current providers. Document the misconfiguration exploited and the fix. This is a portfolio-grade artifact for [11](./11-capstone-projects.md).
+Run a [CloudGoat](https://github.com/RhinoSecurityLabs/cloudgoat) scenario in a dedicated throwaway account with billing alarms, and destroy the deployment when finished. Check the repository's recent commits first, and confirm it still works with current providers. Document the misconfiguration exploited and the fix. This is a portfolio-grade artifact for [11](./11-capstone-projects.md).
 
 **What good looks like:** the write-up names the permission or configuration that enabled the escalation, not just the tool that exploited it.
 
@@ -132,6 +132,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 
 ---
 
----
-
-**Previous:** [07 Defensive Security](./07-defensive-security.md) · **Next:** [09 - Programming for Security](./09-programming-for-security.md)

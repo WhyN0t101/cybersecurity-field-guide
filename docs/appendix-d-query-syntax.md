@@ -1,6 +1,6 @@
 # Appendix D - Detection Query Syntax
 
-[Guide home](../README.md) · [Previous: Appendix C - Glossary](./appendix-c-glossary.md) · [Chapter 07 part 1](./07-defensive-security-part-2-logs-siem-and-detection.md)
+[Guide home](../README.md) · [Previous: Appendix C - Glossary](./appendix-c-glossary.md) · [Chapter 07 part 2](./07-defensive-security-part-2-logs-siem-and-detection.md)
 
 Side-by-side query examples for the detection described in chapter 07. Read the SPL clauses first, then compare the KQL version. The same logic appears in every SIEM; only the syntax changes.
 
@@ -40,7 +40,8 @@ let fails = SecurityEvent
 | where TimeGenerated > ago(1h)
 | where EventID == 4625
 | summarize failures = count(), last_fail = max(TimeGenerated)
-    by IpAddress, TargetUserName;
+    by IpAddress, TargetUserName
+| where failures >= 5;
 SecurityEvent
 | where TimeGenerated > ago(1h)
 | where EventID == 4624
@@ -57,7 +58,7 @@ SecurityEvent
 - `where success_time between (last_fail .. last_fail + 10m)` - the ordering constraint: the success must come after the last failure, within ten minutes. This is the KQL equivalent of the `streamstats` trick.
 - `project` - return only the columns an analyst needs.
 
-Both queries answer the same question and both have the same weakness: a legitimate user who mistypes a password five times and then succeeds will match. That is why the rule needs either a higher threshold, an exclusion for known service accounts, or enrichment that checks whether the source IP is internal.
+The two queries are not identical. The SPL window is the previous 20 events per source IP; the KQL window is ten minutes per IP and user pair. Tune both to your event volume. Both answer the same question and both have the same weakness: a legitimate user who mistypes a password five times and then succeeds will match. That is why the rule needs either a higher threshold, an exclusion for known service accounts, or enrichment that checks whether the source IP is internal.
 
 ---
 

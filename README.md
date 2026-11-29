@@ -79,7 +79,7 @@ Labs are **optional**. A topic counts as understood when you can explain it in y
 | F | [Lab ladder](./docs/appendix-f-lab-ladder.md) | Labs in three levels, by track |
 | – | [Topic index](./docs/topic-index.md) | Every subtopic, mapped to its section |
 
-Chapters 03, 06, 07, 08 and 09 are split into parts, and chapter 05 has a cryptography part. Each chapter page lists its parts.
+Chapters 03, 05, 06, 07, 08 and 09 are split into parts. Each chapter page lists its parts.
 
 ---
 
@@ -116,7 +116,7 @@ Read one section at a time. Explain it back in two sentences. Write a five-minut
 - `- [x]` you can explain the concept in your own words, including how it works and why it matters
 - Add a `📓` note next to items you have written a note or writeup for
 
-Labs are optional practice. A topic counts as understood once you can explain it; you do not need a lab to tick a box. The [topic index](./docs/topic-index.md) is the flattened checklist (about 336 checkboxes, including group headings).
+Labs are optional practice. A topic counts as understood once you can explain it; you do not need a lab to tick a box. The [topic index](./docs/topic-index.md) is the flattened checklist (about 337 checkboxes, including group headings).
 
 ---
 
@@ -131,7 +131,6 @@ Labs are optional practice. A topic counts as understood once you can explain it
 ├── docs/                  the guide: chapters, parts, appendices, topic index
 ├── tools/
 │   └── check_links.py     checks internal links and anchors
-└── .snapshot/             example.com JSON snapshots used for maintenance
 ```
 
 Check the links before you commit:
@@ -150,7 +149,7 @@ Everything here assumes **authorized lab environments or systems you own**. The 
 
 ## Status and maintenance
 
-- **Checked:** internal links and anchors (`tools/check_links.py`). The main factual claims were checked against current vendor sources in late 2026.
+- **Checked:** internal links and anchors (`tools/check_links.py`). Vendor-sourced figures (prices, exam codes, dates, licence terms) were not re-checked in this revision; verify them before relying on them.
 - **Not yet checked:** lab steps on current OS builds, and the mermaid diagrams in every renderer. The open list is in [CHANGELOG](./CHANGELOG.md).
 
 To update: review each chapter against current products and standards, fix what changed, run the link checker, and add a CHANGELOG entry.
