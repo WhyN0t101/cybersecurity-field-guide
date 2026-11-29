@@ -17,7 +17,7 @@ Whatever the language:
 3. **Encode output for its context** - HTML, JS, URL, shell differ.
 4. **Avoid secrets in source** - use env vars/secret managers.
 5. **Handle errors explicitly** - no silent catch/ignore.
-6. **Pin dependencies and scan them** - SCA tools.
+6. **Pin dependencies and scan them** - SCA (Software Composition Analysis) tools.
 7. **Log security events, not sensitive data**.
 8. **Keep functions small and testable**.
 

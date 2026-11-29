@@ -288,7 +288,7 @@ A process's address space is divided into regions with different permissions.
 | **Heap** | Memory from `malloc`/`new`; grows upward | read + write |
 | **Stack** | Function frames: locals, saved registers, return addresses; grows downward | read + write |
 
-The stack sits at high addresses and grows down; the heap sits above BSS (Block Started by Symbol) and grows up; ASLR randomizes the stack and library bases per run. Text is read-only and executable; the stack is writable but not executable on a modern system.
+The stack sits at high addresses and grows down; the heap sits above BSS (Block Started by Symbol) and grows up; ASLR (Address Space Layout Randomization) randomizes the stack and library bases per run. Text is read-only and executable; the stack is writable but not executable on a modern system.
 
 **Pointers** hold an address. `int *p = &x` stores the address of `x`; `*p` dereferences it. Pointer arithmetic moves in units of the pointed-to type: `p + 1` advances by `sizeof(int)`. A pointer does not know how large its target is, which is why passing an array to a function passes only a pointer and loses the length.
 
@@ -360,7 +360,7 @@ int main(int argc, char **argv) {
 
 `snprintf` takes the destination size, never writes more than `size - 1` bytes plus the terminator, and returns the length it *would* have written. Comparing that to `sizeof name` detects truncation instead of silently accepting it. Passing `%s` with the input as an argument also avoids the format-string bug you get from `printf(argv[1])`.
 
-Do not reach for `strncpy` as a drop-in: it does not guarantee a terminator when the source is at least as long as the destination, which replaces one bug with another. `strlcpy` is the right function but is not in glibc.
+Do not reach for `strncpy` as a drop-in: it does not guarantee a terminator when the source is at least as long as the destination, which replaces one bug with another. `strlcpy` is the right function, and glibc added `strlcpy` and `strlcat` in version 2.38 (2023). Older glibc versions, and many non-glibc C libraries, do not have it.
 
 ### Mitigations and how to check them
 

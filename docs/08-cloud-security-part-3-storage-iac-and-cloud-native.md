@@ -202,7 +202,7 @@ For every data flow, ask the five questions in order:
 
 Then ask the two questions that find real problems. **What else can this identity reach?** A role that reads one bucket is fine; one that reads every bucket because the resource is `*` is a blast radius problem. **What happens if this stage is bypassed?** If the data is still protected, you have defense in depth. If it is exposed, a single control is holding up the design.
 
-Map this to the shared responsibility model and you can reason about any provider. The model does not change between AWS, Azure, and GCP - only the names of the services that implement each stage.
+Map this to the shared responsibility model and you can reason about any provider. The model does not change between AWS, Azure, and GCP (Google Cloud Platform) - only the names of the services that implement each stage.
 
 ### Cloud logging and retention
 

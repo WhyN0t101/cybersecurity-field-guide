@@ -109,7 +109,7 @@ Run a [CloudGoat](https://github.com/RhinoSecurityLabs/cloudgoat) scenario in a 
 - [ ] SaaS, PaaS, IaaS
 - [ ] Private, Public, Hybrid
 - [ ] AWS
-- [ ] GCP
+- [ ] GCP (Google Cloud Platform)
 - [ ] Azure
 - [ ] S3
 - [ ] Dropbox

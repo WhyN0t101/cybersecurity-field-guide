@@ -199,7 +199,7 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 
 - [NIST SP 800-115, technical security testing guide](https://csrc.nist.gov/pubs/sp/800/115/final)
 - [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
-- [MITRE ATT&CK](https://attack.mitre.org)
+- [MITRE (MITRE Corporation) ATT&CK](https://attack.mitre.org)
 
 ---
 

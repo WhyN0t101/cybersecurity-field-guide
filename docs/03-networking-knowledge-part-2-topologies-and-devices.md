@@ -43,7 +43,7 @@ Security consequence: because every server-to-server flow crosses a spine, that 
 
 ### BGP basics
 
-The internet is a set of autonomous systems (AS), each run by one organisation. The **Border Gateway Protocol (BGP)** exchanges which address prefixes each AS can reach, and each router picks a path based on policy and path length. BGP trusts its neighbours: a network that announces someone else's prefix can redirect traffic. Defences are route filtering, prefix limits, and Resource Public Key Infrastructure (RPKI) origin validation. For a home lab you will only see BGP in your ISP's routers and in the public route data, so treat this as background, not a lab task.
+The internet is a set of autonomous systems (AS), each run by one organisation. The **Border Gateway Protocol (BGP)** exchanges which address prefixes each AS can reach, and each router picks a path based on policy and path length. BGP (Border Gateway Protocol) trusts its neighbours: a network that announces someone else's prefix can redirect traffic. Defences are route filtering, prefix limits, and Resource Public Key Infrastructure (RPKI) origin validation. For a home lab you will only see BGP in your ISP's routers and in the public route data, so treat this as background, not a lab task.
 
 ## 5. Switch, router, VPN
 

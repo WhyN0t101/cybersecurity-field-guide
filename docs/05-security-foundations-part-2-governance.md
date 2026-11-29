@@ -183,7 +183,7 @@ The point of purple teaming is not "red wins"; it is "did blue detect it, how fa
 
 The **Cyber Kill Chain** is seven linear stages. Its value is the question "where can I break this?" - block delivery at the mail gateway, break installation with application control, break command-and-control with egress filtering. Its weakness is linearity: an attacker using stolen credentials and cloud APIs never weaponizes or delivers a file, so stages 2 and 3 are empty.
 
-**ATT&CK** is a knowledge base, not a process. It organizes behavior into **tactics** (the goal) and **techniques** (the method), with sub-techniques, real procedures, detections, mitigations, and tracked groups and software. Enterprise ATT&CK has 15 tactics since v19 (April 2026), which split Defense Evasion into Stealth and Defense Impairment. The list runs from Reconnaissance and Resource Development through Initial Access, Execution, Persistence, Privilege Escalation, Stealth, Defense Impairment, Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration, and Impact. Check attack.mitre.org for the current version before citing numbers. Use it to ask coverage questions: "which tactics have zero detections?"
+**ATT&CK** is a knowledge base, not a process. It organizes behavior into **tactics** (the goal) and **techniques** (the method), with sub-techniques, real procedures, detections, mitigations, and tracked groups and software. Enterprise ATT&CK has 15 tactics as of v19 (April 2026), which split Defense Evasion into Stealth and Defense Impairment; v20 (October 2026) keeps the 15 tactics. Check [attack.mitre.org](https://attack.mitre.org/resources/updates/) for the current version. The list runs from Reconnaissance and Resource Development through Initial Access, Execution, Persistence, Privilege Escalation, Stealth, Defense Impairment, Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration, and Impact. Check attack.mitre.org for the current version before citing numbers. Use it to ask coverage questions: "which tactics have zero detections?"
 
 The **Diamond Model** has four vertices - adversary, capability, infrastructure, victim - plus confidence and metadata. Its value is pivoting: from a sample to the infrastructure it called home to the actor behind it.
 
@@ -192,7 +192,7 @@ The **Unified Kill Chain** keeps the progression but expands to 18 phases groupe
 ### Walking one technique: T1110 Brute Force
 
 - **Tactic:** Credential Access - the goal is usable credentials.
-- **Technique:** T1110 Brute Force, with sub-techniques `.001` Password Guessing, `.003` Password Spraying (one password across many accounts, under lockout thresholds), `.004` Credential Stuffing (breached pairs replayed at scale).
+- **Technique:** T1110 (MITRE ATT&CK technique: Brute Force) Brute Force, with sub-techniques `.001` Password Guessing, `.003` Password Spraying (one password across many accounts, under lockout thresholds), `.004` Credential Stuffing (breached pairs replayed at scale).
 - **Procedure:** a low-and-slow spray against the VPN portal from rotating addresses, one attempt per account per hour.
 - **Data sources:** IdP sign-in logs, VPN authentication logs, Windows 4625 (failed logon) and 4624 (successful logon).
 - **Detection logic:** many failures across many accounts from few or rotating sources, then a success; or a success from a new ASN (Autonomous System Number) right after a failure burst. Per-account thresholds miss spraying - that is the point of the technique, so you need a per-source and per-tenant view.
@@ -224,7 +224,7 @@ Four different things get called "a standard":
 | **CIS Controls** | CIS | Prioritized, practical controls (v8) |
 | **CIS Benchmarks** | CIS | Hardening settings per product |
 
-Structure notes: **NIST CSF 2.0** added Govern to the five functions of 1.1 and is outcomes-based and technology-neutral. **NIST RMF** (SP 800-37 Rev. 2) has seven steps: Prepare, Categorize, Select, Implement, Assess, Authorize, Monitor. **CIS Controls v8** has 18 controls in implementation groups IG1, IG2, IG3, so a small organization can start at IG1. **CIS Benchmarks** are per-product configuration baselines - the "what setting" layer beneath the controls.
+Structure notes: **NIST CSF 2.0** added Govern to the five functions of 1.1 and is outcomes-based and technology-neutral. **NIST RMF** (SP 800-37 Rev. 2) has seven steps: Prepare, Categorize, Select, Implement, Assess, Authorize, Monitor. **CIS Controls v8** has 18 controls in implementation groups IG1 (CIS Controls Implementation Group 1), IG2 (CIS Controls Implementation Group 2), IG3 (CIS Controls Implementation Group 3), so a small organization can start at IG1. **CIS Benchmarks** are per-product configuration baselines - the "what setting" layer beneath the controls.
 
 ### How ISO/IEC 27001 certification actually works
 

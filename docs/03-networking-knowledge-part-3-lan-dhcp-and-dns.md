@@ -39,7 +39,7 @@ Wi-Fi is a shared, half-duplex medium, so it behaves like the old bus topology n
 
 A **channel** is the frequency slice; overlapping channels interfere, which is why 2.4 GHz planning means using 1, 6, and 11 and nothing else. **Channel width** (20/40/80/160 MHz) trades throughput for spectrum and interference - wider is not always better in dense deployments.
 
-**SSID (Service Set Identifier)** is the network name. It is a label, not a security control: hiding it does nothing (it appears in probe requests and association frames). **BSSID (Basic Service Set Identifier)** is the MAC address of one specific access point radio. One SSID spread across many APs is an ESSID (Extended Service Set Identifier) with many BSSIDs, which is how roaming works - your client decides when to move, and that decision is attacker-controllable.
+**SSID (Service Set Identifier)** is the network name. It is a label, not a security control: hiding it does nothing (it appears in probe requests and association frames). **BSSID (Basic Service Set Identifier)** is the MAC address of one specific access point radio. One SSID (Service Set Identifier) spread across many APs is an ESSID (Extended Service Set Identifier) with many BSSIDs, which is how roaming works - your client decides when to move, and that decision is attacker-controllable.
 
 ### WPA2, WPA3, and 802.1X
 
@@ -50,11 +50,11 @@ A **channel** is the frequency slice; overlapping channels interfere, which is w
 3. AP → client: the **GTK (Group Temporal Key)** (group key, encrypted), plus a MIC.
 4. Client → AP: acknowledgement with a MIC.
 
-Both sides derive the **PTK** from PMK, ANonce, SNonce, and the MAC addresses. The PTK encrypts unicast; the GTK encrypts broadcast and multicast.
+Both sides derive the **PTK** from PMK, ANonce, SNonce, and the MAC addresses. The PTK encrypts unicast; the GTK (Group Temporal Key) encrypts broadcast and multicast.
 
 The weakness: everything needed for an offline guess is on the wire. An attacker captures one handshake and brute-forces the passphrase offline at whatever rate their GPU allows. A weak or shared passphrase falls quickly, and there is no rate limit because the guessing happens on the attacker's machine. Related: a deauthentication frame forces a client to reconnect so the attacker can capture a fresh handshake, and management frames are unauthenticated in WPA2.
 
-**WPA3-SAE** replaces the PSK handshake with **SAE** (Simultaneous Authentication of Equals, based on Dragonfly), a password-authenticated key exchange. Each guess must be tested against a live session, so offline cracking does not work, and the session gets forward secrecy: capturing the handshake plus the passphrase later does not decrypt past traffic. WPA3 also mandates **PMF** (protected management frames), which blocks the deauth-forcing trick.
+**WPA3-SAE** replaces the PSK handshake with **SAE (Simultaneous Authentication of Equals)** (Simultaneous Authentication of Equals, based on Dragonfly), a password-authenticated key exchange. Each guess must be tested against a live session, so offline cracking does not work, and the session gets forward secrecy: capturing the handshake plus the passphrase later does not decrypt past traffic. WPA3 also mandates **PMF (Protected Management Frames)** (protected management frames), which blocks the deauth-forcing trick.
 
 **802.1X/EAP** is the enterprise model, and it removes the shared passphrase entirely. Three roles: the **supplicant** (client), the **authenticator** (access point or switch), and the **authentication server** (usually RADIUS (Remote Authentication Dial-In User Service)). The AP tunnels EAP messages between client and server; the server decides, then tells the AP to open the port and can push per-user keys. Common methods: **EAP-TLS** (certificates both ways, strongest), **PEAP** (server certificate, then a tunneled inner method such as MSCHAPv2), **EAP-TTLS**.
 
@@ -186,7 +186,7 @@ Time is not housekeeping. It is an input to authentication and to evidence:
 - **JWT and signed assertions** carry `exp` and `nbf` claims validated against local time.
 - **Forensics** depends on file timestamps, and a skewed clock silently corrupts the timeline you will present.
 
-**Attacks.** NTP amplification used to be a major DDoS vector because a small spoofed request could trigger a large response from the `monlist` command; that command is disabled by default in modern versions, but the pattern (spoofed UDP source plus a large reply) recurs. Time spoofing is subtler: shift a host's clock to push a Kerberos ticket outside its validity window, to make a certificate appear expired, or to break a signature check. The defense is authenticated time - **NTS** (Network Time Security) - plus internal stratum-2 servers that sync from a small set of trusted upstreams, with monitoring for drift. Critical for [incident response](./07-defensive-security-part-3-incident-response-and-intel.md).
+**Attacks.** NTP amplification used to be a major DDoS vector because a small spoofed request could trigger a large response from the `monlist` command; that command is disabled by default in modern versions, but the pattern (spoofed UDP source plus a large reply) recurs. Time spoofing is subtler: shift a host's clock to push a Kerberos ticket outside its validity window, to make a certificate appear expired, or to break a signature check. The defense is authenticated time - **NTS (Network Time Security)** (Network Time Security) - plus internal stratum-2 servers that sync from a small set of trusted upstreams, with monitoring for drift. Critical for [incident response](./07-defensive-security-part-3-incident-response-and-intel.md).
 
 ### IPAM: IP address management
 
