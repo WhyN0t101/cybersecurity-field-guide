@@ -60,7 +60,7 @@ Defense: do not use VLAN 1 for anything, set the native VLAN to an unused ID on 
 
 A **DMZ** (demilitarized zone, more precisely a screened subnet) is a segment that hosts services reachable from untrusted networks. The point is the policy around it: internet → DMZ is permitted on specific ports, DMZ → internal LAN is denied or tightly restricted, and internal → DMZ is permitted for administration.
 
-Without a DMZ, a public web server sits inside the LAN, and its compromise is a foothold with direct access to file shares and domain controllers. With a DMZ, the same compromise gets an attacker a host that can reach almost nothing. This is the practical application of least privilege at the network layer. Related: [perimeter vs DMZ vs segmentation](./05-security-foundations-part-1-principles-and-identity.md#defense-in-depth).
+Without a DMZ, a public web server sits inside the LAN, and its compromise is a foothold with direct access to file shares and domain controllers. With a DMZ, the same compromise gets an attacker a host that can reach almost nothing. This is the practical application of least privilege at the network layer. Related: [perimeter vs DMZ vs segmentation](./05-security-foundations-part-1-principles-and-identity.md).
 
 A DMZ is not a guarantee. Attacks that pivot through the DMZ usually exploit a second service (a management interface, a database link, an outbound connection the DMZ host is allowed to make). Restrict egress from the DMZ as carefully as ingress - most real pivots are outbound.
 
@@ -117,7 +117,7 @@ Types: **static NAT** (one-to-one, permanent, used for servers), **dynamic NAT**
 Two consequences you must be able to explain:
 
 1. **Inbound connections break.** There is no table entry for an unsolicited inbound packet, so the router has nowhere to send it. Making a service reachable requires a **port forward** (static mapping), which exposes it to the internet and is frequently misconfigured. **UPnP** lets applications create mappings automatically, which is convenient and a real attack surface - malware has used it to open inbound ports. **Hairpinning** (reaching an internal server via its public address from inside) is a related quirk that many routers handle badly.
-2. **Log attribution breaks.** Your firewall log shows `203.0.113.7:40001`, not `192.168.1.20:51514`. To identify the internal host you must correlate the NAT translation log with the firewall log by timestamp and translated port. If NAT logging is off, the internal host is unrecoverable - a common and painful gap in incident response. **CGNAT** makes this worse because the carrier holds the mapping, not you, and many subscribers share one address. IPv6 removes the need for NAT and restores end-to-end addressability, which helps attribution but removes the accidental privacy that NAT provided.
+2. **Log attribution breaks.** Your firewall log shows `203.0.113.7:40001`, not `192.168.1.20:51514`. To identify the internal host you must correlate the NAT translation log with the firewall log by timestamp and translated port. If NAT logging is off, the internal host is unrecoverable - a common and painful gap in incident response. **CGNAT (Carrier-Grade Network Address Translation)** makes this worse because the carrier holds the mapping, not you, and many subscribers share one address. IPv6 removes the need for NAT and restores end-to-end addressability, which helps attribution but removes the accidental privacy that NAT provided.
 
 **Gotcha:** NAT is not a firewall. It blocks inbound connections as a side effect of having no mapping, but it does not inspect, filter, or log by default. "We are behind NAT so we are safe" is wrong in both directions.
 
@@ -149,7 +149,7 @@ Two consequences you must be able to explain:
 
 A TCP connection has **two** ports: the server's listening port (fixed by convention, e.g. 443) and the client's source port (chosen by the operating system, effectively random). The pair `(src IP, src port, dst IP, dst port)` identifies the connection, which is how one client can have 50 simultaneous connections to the same server port.
 
-Client ports come from the **ephemeral** (short-lived) range. IANA divides ports into 0-1023 (system, require privilege to bind on Unix), 1024-49151 (user/registered), and 49152-65535 (dynamic/private). Linux typically allocates from `32768-60999` (check `sysctl net.ipv4.ip_local_port_range`); Windows from `49152-65535` since Vista. Seeing a source port in the high 40,000s to 60,000s is normal client behavior, and a scan that uses those ports is trying to look like normal client traffic.
+Client ports come from the **ephemeral** (short-lived) range. IANA (Internet Assigned Numbers Authority) divides ports into 0-1023 (system, require privilege to bind on Unix), 1024-49151 (user/registered), and 49152-65535 (dynamic/private). Linux typically allocates from `32768-60999` (check `sysctl net.ipv4.ip_local_port_range`); Windows from `49152-65535` since Vista. Seeing a source port in the high 40,000s to 60,000s is normal client behavior, and a scan that uses those ports is trying to look like normal client traffic.
 
 This matters for detection: `dst port 443` is a server, `src port 443` is a client. A host making thousands of connections *to* port 445 across the subnet is scanning; a host *serving* on 445 is a file server.
 

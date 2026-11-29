@@ -1,6 +1,6 @@
 # 09 - Programming for Security - Part 3 of 3: Secure coding habits
 
-[09 - Programming for Security hub](./09-programming-for-security.md) · **Part 3 of 3: Secure coding habits** · [Chapter labs and checklist](./09-programming-for-security.md#hands-on-labs)
+[09 - Programming for Security hub](./09-programming-for-security.md) · **Part 3 of 3: Secure coding habits** · [Chapter labs and checklist](./09-programming-for-security.md)
 
 > Covers sections 8: Secure coding habits for security tooling.
 
@@ -21,7 +21,7 @@ Whatever the language:
 7. **Log security events, not sensitive data**.
 8. **Keep functions small and testable**.
 
-These habits directly prevent the OWASP issues in [06](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10).
+These habits directly prevent the OWASP issues in [06](./06-offensive-security-part-1-attacks-and-web.md).
 
 ### Three defenses people confuse
 
@@ -94,7 +94,7 @@ except Exception:
 
 ### Secure SDLC
 
-Security is a set of gates in the development flow, not a final review. The gates that pay off most: a threat model at design time (see [05, threat modeling](./05-security-foundations-part-1-principles-and-identity.md#threat-modeling-with-stride-and-linddun)), security requirements written as testable acceptance criteria, code review with a security checklist, automated scanning in CI, and a release decision that records any accepted risk and its owner. The OWASP Application Security Verification Standard (ASVS) gives the test requirements to write those criteria against.
+Security is a set of gates in the development flow, not a final review. The gates that pay off most: a threat model at design time (see [05, threat modeling](./05-security-foundations-part-1-principles-and-identity.md)), security requirements written as testable acceptance criteria, code review with a security checklist, automated scanning in CI, and a release decision that records any accepted risk and its owner. The OWASP Application Security Verification Standard (ASVS) gives the test requirements to write those criteria against.
 
 ### Static analysis (SAST)
 
@@ -102,16 +102,16 @@ SAST reads source code (or compiled code) without running it. It finds patterns:
 
 ### Dynamic analysis (DAST)
 
-DAST tests the running application from outside, as an attacker would: it sends crafted requests and checks responses. It sees configuration, headers, and real routing that SAST misses, but only finds what its probes reach. Run it against a staging environment with authenticated scans enabled, because most interesting endpoints sit behind login.
+DAST (Dynamic Application Security Testing) tests the running application from outside, as an attacker would: it sends crafted requests and checks responses. It sees configuration, headers, and real routing that SAST misses, but only finds what its probes reach. Run it against a staging environment with authenticated scans enabled, because most interesting endpoints sit behind login.
 
 ### Dependency security
 
-Most application code is third-party. Use a software composition analysis tool (or the ecosystem's audit command) on every build, pin versions with a lockfile, review new direct dependencies before adding them, and prefer packages with a maintained release history. A vulnerability in a transitive dependency is still your vulnerability; the SBOM from [08 part 2](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#software-supply-chain-dependencies-provenance-and-signing) tells you where it sits.
+Most application code is third-party. Use a software composition analysis tool (or the ecosystem's audit command) on every build, pin versions with a lockfile, review new direct dependencies before adding them, and prefer packages with a maintained release history. A vulnerability in a transitive dependency is still your vulnerability; the SBOM (Software Bill of Materials) from [08 part 2](./08-cloud-security-part-3-storage-iac-and-cloud-native.md) tells you where it sits.
 
 ### Secret scanning in practice
 
-Run a secret scanner (gitleaks or trufflehog are common) as a pre-commit hook and in CI, and scan existing history once to find past leaks. The design and rotation rules for secrets are in [08 part 2](./08-cloud-security-part-3-storage-iac-and-cloud-native.md#secrets-design-rotation-and-leaks).
+Run a secret scanner (gitleaks or trufflehog are common) as a pre-commit hook and in CI, and scan existing history once to find past leaks. The design and rotation rules for secrets are in [08 part 2](./08-cloud-security-part-3-storage-iac-and-cloud-native.md).
 
 ---
 
-**Previous:** [Part 2](./09-programming-for-security-part-2-powershell-js-go-c.md) · **Next:** [Chapter labs and checklist](./09-programming-for-security.md#hands-on-labs)
+**Previous:** [Part 2](./09-programming-for-security-part-2-powershell-js-go-c.md) · **Next:** [Chapter labs and checklist](./09-programming-for-security.md)

@@ -37,13 +37,13 @@ Labs run in **your own account** and can cost money if you forget to clean up. S
 ### Lab 8.1 - IAM least privilege
 
 1. Create a test user with only `AmazonS3ReadOnlyAccess` (or equivalent).
-2. Try to list EC2 instances - it should fail.
+2. Try to list EC2 (Elastic Compute Cloud) instances - it should fail.
 3. Add a policy allowing one action on one resource, then retest.
 4. Review the access advisor / last-used data and remove unused permissions.
 
 **Deliverable:** before/after policy JSON and a short note on least privilege.
 
-**What good looks like:** you can explain step 2 in terms of the evaluation order, and your final policy names a specific resource ARN rather than `*`.
+**What good looks like:** you can explain step 2 in terms of the evaluation order, and your final policy names a specific resource ARN (Amazon Resource Name) rather than `*`.
 
 <a id="lab-82-public-bucket-audit"></a>
 
@@ -63,13 +63,13 @@ Labs run in **your own account** and can cost money if you forget to clean up. S
 1. Enable audit logging for your account.
 2. Perform actions: create user, change policy, start instance.
 3. Search the log for `CreateUser`, `PutUserPolicy`, `RunInstances`.
-4. Write a timeline like the IR exercise in [07](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-process).
+4. Write a timeline like the IR exercise in [07](./07-defensive-security-part-3-incident-response-and-intel.md).
 
 **What good looks like:** a UTC timeline with source IPs and the identity behind each call, plus one sentence on what the log does not tell you.
 
 ### Lab 8.4 - SSRF and metadata service (lab only)
 
-The metadata endpoint `169.254.169.254` exists only on cloud instances; a laptop VM has no such endpoint. On a cloud instance you control, demonstrate that `curl http://169.254.169.254/latest/meta-data/` returns instance metadata. Then enable IMDSv2 (AWS) or equivalent and show the difference. This ties directly to [SSRF](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10).
+The metadata endpoint `169.254.169.254` exists only on cloud instances; a laptop VM has no such endpoint. On a cloud instance you control, demonstrate that `curl http://169.254.169.254/latest/meta-data/` returns instance metadata. Then enable IMDSv2 (AWS) or equivalent and show the difference. This ties directly to [SSRF](./06-offensive-security-part-1-attacks-and-web.md).
 
 **What good looks like:** you can explain why the plain `curl` fails after IMDSv2 is enforced, and what an attacker would need to bypass it.
 
@@ -77,7 +77,7 @@ The metadata endpoint `169.254.169.254` exists only on cloud instances; a laptop
 
 ### Lab 8.5 - CloudGoat scenario
 
-Run a [CloudGoat](https://github.com/RhinoSecurityLabs/cloudgoat) scenario in a dedicated throwaway account with billing alarms, and destroy the deployment when finished. Check the repository's recent commits first; its public activity was last visible in April 2026, so confirm it still works with current providers. Document the misconfiguration exploited and the fix. This is a portfolio-grade artifact for [11](./11-capstone-projects.md#capstone-4-cloud-misconfiguration-audit).
+Run a [CloudGoat](https://github.com/RhinoSecurityLabs/cloudgoat) scenario in a dedicated throwaway account with billing alarms, and destroy the deployment when finished. Check the repository's recent commits first; its public activity was last visible in April 2026, so confirm it still works with current providers. Document the misconfiguration exploited and the fix. This is a portfolio-grade artifact for [11](./11-capstone-projects.md).
 
 **What good looks like:** the write-up names the permission or configuration that enabled the escalation, not just the tool that exploited it.
 
@@ -127,7 +127,7 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [Azure shared responsibility](https://learn.microsoft.com/azure/security/fundamentals/shared-responsibility)
 - [Google Cloud shared fate](https://cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate)
 - [Kubernetes Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
-- [SLSA specification v1.0](https://slsa.dev/spec/v1.0/levels)
+- [SLSA (Supply-chain Levels for Software Artifacts) specification v1.0](https://slsa.dev/spec/v1.0/levels)
 - [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks)
 
 ---

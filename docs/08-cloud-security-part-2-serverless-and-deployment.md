@@ -114,7 +114,7 @@ What it changes is the **cost of a defect**, not the existence of one. Three thi
 2. Gates need owners. If a policy fails a build, someone must be able to fix it or grant a documented exception, or the gate gets disabled during the first release crunch.
 3. Shift left does not cover runtime. Drift, stolen credentials, and exploited application bugs happen after the pipeline finishes. The two sets of controls are complements, not substitutes.
 
-This is the bridge to DevSecOps - see [11 - Capstone Projects](./11-capstone-projects.md#capstone-4-cloud-misconfiguration-audit).
+This is the bridge to DevSecOps - see [11 - Capstone Projects](./11-capstone-projects.md).
 
 ---
 
@@ -167,7 +167,7 @@ Azure identity is **Entra ID** (formerly Azure AD), a directory per **tenant**. 
 
 The cleanest Azure concept is the **managed identity**: the platform manages the credential, so there is nothing to store or rotate. If you are storing a client secret, you are usually doing it the hard way.
 
-Authorization is **RBAC**: a role assigned to a principal at a **scope** (management group, subscription, resource group, resource). Assignments inherit downward, which is why subscription `Owner` is effectively administrator of everything in it. **Azure Policy** governs what a resource may look like, not who may create it. **PIM** makes roles eligible and time-bound; **Conditional Access** decides whether a sign-in is allowed at all.
+Authorization is **RBAC**: a role assigned to a principal at a **scope** (management group, subscription, resource group, resource). Assignments inherit downward, which is why subscription `Owner` is effectively administrator of everything in it. **Azure Policy** governs what a resource may look like, not who may create it. **PIM (Privileged Identity Management)** makes roles eligible and time-bound; **Conditional Access** decides whether a sign-in is allowed at all.
 
 **Logging.** The **Activity Log** records subscription-level control plane operations. Resource logs need a **diagnostic setting** to reach a destination such as Log Analytics. Entra ID's **sign-in** and **audit** logs are where authentication attacks show up.
 
@@ -175,7 +175,7 @@ Authorization is **RBAC**: a role assigned to a principal at a **scope** (manage
 
 ### GCP: projects, roles, and inheritance
 
-GCP is the most explicitly hierarchical: resources sit in **projects**, projects in **folders**, folders in an **organization**. An IAM allow policy attaches to a node and is inherited downward, so a grant at the organization reaches every project beneath it.
+GCP (Google Cloud Platform) is the most explicitly hierarchical: resources sit in **projects**, projects in **folders**, folders in an **organization**. An IAM allow policy attaches to a node and is inherited downward, so a grant at the organization reaches every project beneath it.
 
 A **role** bundles permissions: basic roles (`Owner`, `Editor`, `Viewer`) are very broad, so avoid them; predefined roles are service-specific; custom roles are yours. A **binding** is a role granted to a principal on a resource.
 
@@ -191,7 +191,7 @@ Learn the mechanism and the detection follows.
 
 **Public object storage.** A bucket is public when a policy or ACL grants an anonymous principal access (`"Principal": "*"` in a bucket policy, or a `public-read` object ACL). Ask whether any allow reaches an anonymous principal and whether an explicit deny sits above it. Detect with public access block settings, config rules, and access logs where the requester is `-`. Alert on `PutBucketPolicy` and `PutBucketAcl`, the moment of change.
 
-**IAM privilege escalation.** A principal that cannot do X can grant itself the ability. Examples: `iam:CreatePolicyVersion` (set a version granting `*` as default), `iam:AttachUserPolicy` (attach an admin policy to yourself), `iam:CreateAccessKey` (mint keys for a privileged user), and `iam:UpdateAssumeRolePolicy` (rewrite a trust policy, then assume the role). Combinations matter most: `iam:PassRole` checks the role's ARN, not its permissions, so a principal that can start a compute resource with a powerful role (`ec2:RunInstances`, `lambda:CreateFunction`) can use that role indirectly. Detect on `CreateAccessKey` and `CreatePolicyVersion` events and on Access Analyzer findings.
+**IAM privilege escalation.** A principal that cannot do X can grant itself the ability. Examples: `iam:CreatePolicyVersion` (set a version granting `*` as default), `iam:AttachUserPolicy` (attach an admin policy to yourself), `iam:CreateAccessKey` (mint keys for a privileged user), and `iam:UpdateAssumeRolePolicy` (rewrite a trust policy, then assume the role). Combinations matter most: `iam:PassRole` checks the role's ARN (Amazon Resource Name), not its permissions, so a principal that can start a compute resource with a powerful role (`ec2:RunInstances`, `lambda:CreateFunction`) can use that role indirectly. Detect on `CreateAccessKey` and `CreatePolicyVersion` events and on Access Analyzer findings.
 
 **SSRF to the instance metadata service.** Instances expose credentials at `169.254.169.254`. On AWS, `GET .../meta-data/iam/security-credentials/<role-name>` returns `AccessKeyId`, `SecretAccessKey`, and `Token`. An SSRF bug lets the attacker make the application fetch that URL. **IMDSv1** answers a plain GET, so any GET-capable SSRF is enough. **IMDSv2** requires a session token obtained with a `PUT`; a GET-only SSRF is blocked. The **hop limit** is the second layer: a request crossing an extra network hop, such as from a container, cannot reach the endpoint. Link-local metadata traffic does not appear in VPC flow logs, so use host and application telemetry.
 

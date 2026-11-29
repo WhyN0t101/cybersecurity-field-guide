@@ -32,7 +32,7 @@ A computer moves data between three places: **storage** (large, persistent, slow
 | Component | What it does | Security relevance |
 | --- | --- | --- |
 | CPU | Executes instructions | Hardware features: TPM, Secure Boot, virtualization extensions (VT-x/AMD-V) |
-| RAM | Working memory | Volatile evidence in forensics; memory dumping ([07](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)) |
+| RAM | Working memory | Volatile evidence in forensics; memory dumping ([07](./07-defensive-security-part-3-incident-response-and-intel.md)) |
 | Firmware (BIOS/UEFI) | Boots the machine, initializes hardware | Secure Boot, firmware passwords, firmware updates |
 | Storage (SSD/HDD) | Persistent data | Encryption at rest (BitLocker/FileVault/LUKS), secure erase, imaging |
 | NIC | Network interface | MAC address, link speed, promiscuous mode for packet capture |
@@ -44,9 +44,9 @@ A computer moves data between three places: **storage** (large, persistent, slow
 
 The CPU runs a loop billions of times per second. A register called the **program counter** holds the address of the next instruction. The CPU fetches it from memory, decodes it into operations the arithmetic unit can perform, executes it, and writes back the result. Then it advances the counter and repeats. That is the whole machine; everything else is engineering to feed this loop.
 
-Feeding it is the hard part. Main memory answers in roughly 80 to 100 nanoseconds, which at 3 GHz is hundreds of wasted cycles, so the CPU keeps small caches (L1, L2, L3) holding recently used data. A **cache hit** is the normal case; a miss stalls the pipeline. This is why clock speed alone predicts little.
+Feeding it is the hard part. Main memory answers in roughly 80 to 100 nanoseconds, which at 3 GHz is hundreds of wasted cycles, so the CPU keeps small caches (L1, L2, L3 (Layer 3)) holding recently used data. A **cache hit** is the normal case; a miss stalls the pipeline. This is why clock speed alone predicts little.
 
-Two security properties matter. First, x86 has privilege levels called **rings**. Ring 0 is kernel mode with unrestricted access to memory and devices; ring 3 is user mode, where your browser runs. A user program cannot touch another process's memory or a disk directly; it asks the kernel through a **system call**, a controlled gate that switches rings. That gate is why a browser bug is not automatically a compromised machine, and why a kernel bug is catastrophic. Virtualization extensions (Intel VT-x, AMD-V) add a level below ring 0 for the hypervisor, which is how chapter [02](./02-operating-systems-and-virtualization.md#virtualization) runs several operating systems on one box.
+Two security properties matter. First, x86 has privilege levels called **rings**. Ring 0 is kernel mode with unrestricted access to memory and devices; ring 3 is user mode, where your browser runs. A user program cannot touch another process's memory or a disk directly; it asks the kernel through a **system call**, a controlled gate that switches rings. That gate is why a browser bug is not automatically a compromised machine, and why a kernel bug is catastrophic. Virtualization extensions (Intel VT-x, AMD-V) add a level below ring 0 for the hypervisor, which is how chapter [02](./02-operating-systems-and-virtualization.md) runs several operating systems on one box.
 
 Second, the optimizations that make the loop fast leak information. **Speculative execution** runs ahead on a guessed branch, and **shared caches** mean two processes compete for the same memory. Meltdown and Spectre, disclosed in January 2018, abused this: a program could not read kernel memory, but it could influence what the CPU speculatively cached and then time the cache to infer the value. Any optimization that makes state observable across a boundary is a potential side channel.
 
@@ -54,13 +54,13 @@ Second, the optimizations that make the loop fast leak information. **Speculativ
 
 **RAM** holds running programs and their data in cells that leak charge and must be refreshed thousands of times per second. Cut the power and the contents fade within seconds - usually. The charge does not vanish instantly, and cooling the chips slows the decay, which is the basis of the **cold boot attack**: chill the RAM, move it to another machine, read what is left. Treat "volatile" as "mostly gone, not reliably erased."
 
-Two consequences. Memory is where credentials and keys live while in use, which is why capturing a running machine can matter more than imaging its disk ([07](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools)). And when RAM fills, the OS writes pages to a **pagefile** or swap partition, so secrets can land on disk. Full-disk encryption covers the pagefile too, which is one of the quieter reasons to enable it.
+Two consequences. Memory is where credentials and keys live while in use, which is why capturing a running machine can matter more than imaging its disk ([07](./07-defensive-security-part-3-incident-response-and-intel.md)). And when RAM fills, the OS writes pages to a **pagefile** or swap partition, so secrets can land on disk. Full-disk encryption covers the pagefile too, which is one of the quieter reasons to enable it.
 
 ### Firmware and UEFI
 
 **Firmware** is code in flash memory on the motherboard. It runs before any operating system, so it is the first thing the CPU executes and it decides what runs next. On older machines this was the **BIOS**; on anything recent it is **UEFI**.
 
-The difference matters. A legacy BIOS reads the first 512 bytes of the boot disk - the master boot record - and jumps into it. UEFI reads a FAT32 **EFI System Partition** and executes a signed `.efi` application. UEFI also carries drivers, a network stack, and a shell, which makes it a small operating system - convenient, and a real attack surface, because it parses files and sits below every security tool you own.
+The difference matters. A legacy BIOS reads the first 512 bytes of the boot disk - the master boot record - and jumps into it. UEFI reads a FAT32 **EFI (Extensible Firmware Interface) System Partition** and executes a signed `.efi` application. UEFI also carries drivers, a network stack, and a shell, which makes it a small operating system - convenient, and a real attack surface, because it parses files and sits below every security tool you own.
 
 Two controls to know by name:
 
@@ -74,11 +74,11 @@ Firmware is the root of trust. If it is malicious, it can lie to the OS about ev
 Memorize this sequence. Every step is a place to insert code, and every step has a matching control.
 
 1. **Power.** The supply stabilizes its rails and asserts "power good." The CPU leaves reset and executes from a fixed address that the chipset maps to firmware flash.
-2. **Initialization.** UEFI trains the memory controller, enumerates PCIe, initializes the GPU so you get a display, and runs self-test. A beep code or diagnostic LED here means the machine failed before any OS was involved.
+2. **Initialization.** UEFI trains the memory controller, enumerates PCIe, initializes the GPU so you get a display, and runs self-test. A beep code or diagnostic LED (Light-Emitting Diode) here means the machine failed before any OS was involved.
 3. **Secure Boot check.** The firmware hashes the boot application and verifies its signature against the allowed database (`db`) and the revoked database (`dbx`). Failure means that boot entry does not run. This is the boundary that stops a bootkit from surviving a reinstall.
 4. **Bootloader.** On Windows, `\EFI\Microsoft\Boot\bootmgfw.efi` reads the Boot Configuration Data and loads the kernel. On most Linux systems, `shimx64.efi` is signed by Microsoft, verifies `grubx64.efi` against the distribution's key, and hands off. "Signed thing verifies the next signed thing" is why Secure Boot works without Microsoft signing every kernel ever built.
 5. **Kernel and disk unlock.** The kernel initializes drivers and mounts root. If the disk is encrypted, a key must arrive first: a passphrase typed into a pre-boot prompt, or a **TPM** that unseals the key only if the measurements from steps 1 to 4 match. BitLocker calls the failure case "recovery mode," and firmware updates, bootloader changes, and booting from removable media all trigger it - the control working as designed.
-6. **Userland.** The init system starts services, then the display manager, then the login prompt. From here up, the OS security model applies ([02](./02-operating-systems-and-virtualization.md#permissions)).
+6. **Userland.** The init system starts services, then the display manager, then the login prompt. From here up, the OS security model applies ([02](./02-operating-systems-and-virtualization.md)).
 
 | Step | Control | Stops | Does not stop |
 | --- | --- | --- | --- |
@@ -124,7 +124,7 @@ The **GPU** has a large kernel-mode driver, which is attack surface, and is also
 
 **Direct memory access** lets a device read and write host memory without the CPU. That is how a NIC achieves throughput, and it is a way around every privilege ring: the device does not need ring 0, it just asks the memory controller.
 
-Plug a malicious device into Thunderbolt or PCIe and it can, in principle, read memory while the screen is locked. The mitigations are hardware and firmware: an **IOMMU** (Intel VT-d, AMD-Vi) restricts which memory a device may touch, exposed in Windows as **Kernel DMA Protection**, which blocks new DMA devices while locked. Thunderbolt security levels can require approval before authorizing a device. Physical controls still matter: disable or epoxy unused ports on machines holding secrets, and do not treat a lock screen as a boundary against someone with a screwdriver.
+Plug a malicious device into Thunderbolt or PCIe and it can, in principle, read memory while the screen is locked. The mitigations are hardware and firmware: an **IOMMU (Input-Output Memory Management Unit)** (Intel VT-d, AMD-Vi) restricts which memory a device may touch, exposed in Windows as **Kernel DMA Protection**, which blocks new DMA devices while locked. Thunderbolt security levels can require approval before authorizing a device. Physical controls still matter: disable or epoxy unused ports on machines holding secrets, and do not treat a lock screen as a boundary against someone with a screwdriver.
 
 ---
 
@@ -186,13 +186,13 @@ USB carries power and data on one connector, and the connector name does not tel
 | USB 3.2 Gen 2x2 | 20 Gbps | two lanes, USB-C only |
 | USB4 | 20 or 40 Gbps | tunnels PCIe and DisplayPort |
 
-Power scales too: 2.5 W on USB 2.0, 4.5 W on USB 3, up to 100 W over USB-C Power Delivery and higher in later revisions. Hence the confusion: **USB-C is a connector shape, not a protocol.** The same oval port can carry USB 2, USB4, DisplayPort, Thunderbolt, and 240 W, or some subset. A cable that charges your phone may have no high-speed pairs at all.
+Power scales too: 2.5 W on USB 2.0, 4.5 W on USB 3, up to 100 W over USB-C Power Delivery and higher in later revisions. Hence the confusion: **USB-C is a connector shape, not a protocol.** The same oval port can carry USB 2, USB4 (Universal Serial Bus, version 4), DisplayPort, Thunderbolt, and 240 W, or some subset. A cable that charges your phone may have no high-speed pairs at all.
 
 USB is an attack surface for a structural reason. The host trusts the device to describe itself, then loads a driver to match. A device that declares itself a keyboard is a keyboard, and it can type a command in the time it takes you to look away. That is **HID injection**; the "BadUSB" family generalizes it to devices that reprogram their own firmware. Variants include a charging cable with an embedded radio, a hub with a hidden device inside, and the dropped drive in a parking lot. No patch fixes a device that lies about what it is. The defenses are policy and hardware: allow only known devices by vendor and product ID, block mass storage where it is not needed, and use charge-only ports or data blockers in public spaces.
 
 ### Display, storage, and radio
 
-**HDMI** carries video, audio, and control data: 18 Gbps at version 2.0, 48 Gbps at 2.1. It also carries **CEC**, a control channel that lets one device turn on another or switch its input - convenient, and a way for an untrusted device to act on your display. **DisplayPort** provides 32.4 Gbps at 1.4 and 80 Gbps at 2.0, supports daisy-chained monitors, and usually has a latch. Both carry an I2C channel used to read the monitor's identification, a bidirectional path to a device most people assume is passive. Identify them by shape: HDMI is an asymmetric trapezoid with a notch; DisplayPort is rectangular with one clipped corner.
+**HDMI** carries video, audio, and control data: 18 Gbps at version 2.0, 48 Gbps at 2.1. It also carries **CEC (Consumer Electronics Control)**, a control channel that lets one device turn on another or switch its input - convenient, and a way for an untrusted device to act on your display. **DisplayPort** provides 32.4 Gbps at 1.4 and 80 Gbps at 2.0, supports daisy-chained monitors, and usually has a latch. Both carry an I2C (Inter-Integrated Circuit bus) channel used to read the monitor's identification, a bidirectional path to a device most people assume is passive. Identify them by shape: HDMI is an asymmetric trapezoid with a notch; DisplayPort is rectangular with one clipped corner.
 
 **SATA** runs at 6 Gbps signaling, roughly 550 MB/s of real throughput, with a single command queue; the data cable is flat and narrow with an L-shaped key, and power is a wider 15-pin block. **NVMe** is a protocol over PCIe lanes with thousands of queues, reaching several GB/s, and is usually an **M.2** stick about 22 mm wide screwed flat to the board. The security-relevant operations are encryption, **secure erase** (ATA Secure Erase, or an NVMe format that destroys the internal key), and forensics - you attach a disk to a write blocker and copy it, never boot it.
 
@@ -204,9 +204,9 @@ USB is an attack surface for a structural reason. The host trusts the device to 
 
 Encryption generation matters more than band. **WPA2-PSK** derives a key from a shared passphrase, and a captured handshake can be attacked offline with a GPU. **WPA3-SAE** resists offline guessing, so attempts must go against the live access point. **WPA2/WPA3 Enterprise** uses 802.1X so each user has their own credentials, which is what lets you revoke one person without changing everyone's password.
 
-Two misconceptions. An open network with a captive portal is not encrypted, and the portal is not authentication of the network. A hidden SSID is not a control: the name still appears in probe requests and association frames.
+Two misconceptions. An open network with a captive portal is not encrypted, and the portal is not authentication of the network. A hidden SSID (Service Set Identifier) is not a control: the name still appears in probe requests and association frames.
 
-**Bluetooth** is a short-range radio, classic for audio and **BLE** for low-power sensors; pairing is trust on first use, so whoever pairs first is trusted. **NFC** works at 13.56 MHz over centimeters, which suits badges and payments, and is why unauthenticated badge formats can be cloned. **Infrared** needs line of sight and offers no confidentiality. **RJ11** is the phone connector: narrower than RJ45, four or six contacts instead of eight, still on fax lines, alarm panels, and DSL.
+**Bluetooth** is a short-range radio, classic for audio and **BLE** for low-power sensors; pairing is trust on first use, so whoever pairs first is trusted. **NFC** works at 13.56 MHz over centimeters, which suits badges and payments, and is why unauthenticated badge formats can be cloned. **Infrared** needs line of sight and offers no confidentiality. **RJ11** is the phone connector: narrower than RJ45, four or six contacts instead of eight, still on fax lines, alarm panels, and DSL (Digital Subscriber Line).
 
 ### Identifying a cable and reading a link light
 
@@ -282,7 +282,7 @@ Each answer eliminates a whole layer. You are not guessing; you are bisecting.
 | Name resolves, page fails | Port/firewall/TLS | `curl -v`, `Test-NetConnection` |
 | Slow transfer | Duplex/speed, congestion | `netstat`, interface counters, Wireshark |
 
-Those commands are introduced in [02](./02-operating-systems-and-virtualization.md#common-commands) and used seriously in [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#troubleshooting-tools).
+Those commands are introduced in [02](./02-operating-systems-and-virtualization.md) and used seriously in [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md).
 
 ### Worked example: "the internet is down"
 
@@ -381,7 +381,7 @@ The commands differ; the layers and the order do not. That is what "OS-independe
 
 ## 4. Productivity suites
 
-Most phishing payloads arrive as documents. A modern document is a small program: XML, scripts, embedded objects, and remote references, opened by an application that may run some of them. Each row below is an attack path and the control that removes it.
+Most phishing payloads arrive as documents. A modern document is a small program: XML (Extensible Markup Language), scripts, embedded objects, and remote references, opened by an application that may run some of them. Each row below is an attack path and the control that removes it.
 
 | Vector | How it works | Control |
 | --- | --- | --- |
@@ -398,7 +398,7 @@ Most phishing payloads arrive as documents. A modern document is a small program
 
 **Inheritance hides exposure.** A restricted file inside a shared folder is still reachable through the parent. Audit the path, not only the file. Guest accounts outlive the project that invited them; give each an owner and a review date.
 
-Backups are covered in [05 - Backups and resiliency](./05-security-foundations-part-2-governance.md#backups-and-resiliency).
+Backups are covered in [05 - Backups and resiliency](./05-security-foundations-part-2-governance.md).
 
 ---
 
@@ -406,7 +406,7 @@ Backups are covered in [05 - Backups and resiliency](./05-security-foundations-p
 
 ## 5. Basics of computer networking (first look)
 
-Just enough to make chapter 03 land. A network is **devices + media + rules (protocols)**. The rules are layered so each layer can change without rewriting the others. [03](./03-networking-knowledge-part-1-models-and-addressing.md#osi-model) makes the layering precise.
+Just enough to make chapter 03 land. A network is **devices + media + rules (protocols)**. The rules are layered so each layer can change without rewriting the others. [03](./03-networking-knowledge-part-1-models-and-addressing.md) makes the layering precise.
 
 ### Two kinds of address
 
@@ -428,7 +428,7 @@ The **default gateway** is the router you send to when the destination is not on
 
 ### What happens when you type a URL
 
-Hold this sequence in your head. Chapter [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#tcp-handshake) turns each step into flags and fields.
+Hold this sequence in your head. Chapter [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md) turns each step into flags and fields.
 
 1. **Parse.** The browser splits `https://example.com/login` into scheme, host, port (443 by default for HTTPS), and path.
 2. **Check caches.** Browser cache, OS resolver cache, and the hosts file, in that order. A hit skips the next step, which is why a stale entry causes "the site moved but my laptop disagrees."
@@ -495,7 +495,7 @@ Have a partner break one thing in a VM (wrong DNS, disabled NIC, blocked port). 
 
 ### Lab 1.3 - Document sharing audit
 
-In your own cloud account, list every shared file and its link scope. Tighten anything set to "anyone with the link." Write down what you found. This is a tiny but genuine GRC exercise ([05](./05-security-foundations-part-2-governance.md#risk-and-compliance)).
+In your own cloud account, list every shared file and its link scope. Tighten anything set to "anyone with the link." Write down what you found. This is a tiny but genuine GRC exercise ([05](./05-security-foundations-part-2-governance.md)).
 
 **What good looks like:** for each item you can state who can open it and why that is the right answer, including the ones you left shared.
 
@@ -536,7 +536,7 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 
 - [RFC 1918, private IPv4 address space](https://www.rfc-editor.org/rfc/rfc1918)
 - [UEFI specifications](https://uefi.org/specifications)
-- [TCG TPM 2.0 library specification](https://trustedcomputinggroup.org)
+- [TCG (Trusted Computing Group) TPM 2.0 library specification](https://trustedcomputinggroup.org)
 
 ---
 

@@ -101,7 +101,7 @@ Design rule: **deny by default at the API**, then add the specific allow.
 
 ### IDOR/BOLA and broken function-level authorization
 
-IDOR and BOLA (one flaw, two names) are worked through in [06](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10): the handler checks authentication but not ownership, and the fix is an ownership predicate on the object query.
+IDOR and BOLA (one flaw, two names) are worked through in [06](./06-offensive-security-part-1-attacks-and-web.md): the handler checks authentication but not ownership, and the fix is an ownership predicate on the object query.
 
 **Broken function-level authorization** is the same mistake one level up: the admin UI hides `POST /api/admin/users/42/role`, so nobody notices the route accepts a normal user's token. Test every privileged endpoint with a low-privilege token in CI, and make route groups deny-by-default.
 
@@ -109,7 +109,7 @@ IDOR and BOLA (one flaw, two names) are worked through in [06](./06-offensive-se
 
 Common failure patterns:
 
-- Broken authentication: weak passwords, session fixation, credential stuffing ([06](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10)).
+- Broken authentication: weak passwords, session fixation, credential stuffing ([06](./06-offensive-security-part-1-attacks-and-web.md)).
 - Broken authorization: IDOR/BOLA, missing function-level checks, mass assignment.
 - Confusing identity with access: a valid user is not automatically an authorized one.
 
@@ -121,9 +121,9 @@ Common failure patterns:
 
 **Kerberos** is ticket-based so the password never crosses the network. The client authenticates once to the **KDC** and gets a **ticket-granting ticket (TGT)**; to reach a service it presents the TGT and gets a **service ticket** for that service, which the service validates against the KDC's signature. Clock skew breaks it, and a stolen TGT or service ticket can be replayed - the reason credential dumping on Windows is so serious.
 
-**RADIUS** is AAA for network access: 802.1X Wi-Fi, VPN, switch ports. It usually forwards the check to LDAP or Active Directory and returns attributes such as VLAN assignment. The shared secret between device and server is itself a credential.
+**RADIUS (Remote Authentication Dial-In User Service)** is AAA (Authentication, Authorization, and Accounting) for network access: 802.1X Wi-Fi, VPN, switch ports. It usually forwards the check to LDAP or Active Directory and returns attributes such as VLAN assignment. The shared secret between device and server is itself a credential.
 
-**SSO** puts one **identity provider** in front of many applications using SAML or OIDC. One place to enforce MFA, one place to revoke, one login to monitor. It also becomes the highest-value target, and a stolen session cookie after login bypasses the whole chain.
+**SSO** puts one **identity provider** in front of many applications using SAML (Security Assertion Markup Language) or OIDC. One place to enforce MFA, one place to revoke, one login to monitor. It also becomes the highest-value target, and a stolen session cookie after login bypasses the whole chain.
 
 ---
 
@@ -135,9 +135,9 @@ Weak points:
 - **Bearer tokens** work for whoever holds them. Nothing proves the presenter is the original client.
 - **Refresh tokens** can outlive a password reset: many providers do not revoke them automatically, so a stolen one stays usable until someone revokes it.
 - **Redirect URI** mismatches let an attacker receive the authorization code.
-- **Consent phishing** tricks a user into granting broad scopes to a malicious app (see [01, section 4](./01-fundamental-it-skills.md#4-productivity-suites)).
+- **Consent phishing** tricks a user into granting broad scopes to a malicious app (see [01, section 4](./01-fundamental-it-skills.md)).
 
-Controls: PKCE for every client, exact redirect URI matching, short access-token lifetimes, refresh-token rotation, sender-constrained tokens (DPoP or mTLS) where supported, restricted consent, and revocation at offboarding. Monitor token issuance for new grants to unknown applications.
+Controls: PKCE (Proof Key for Code Exchange) for every client, exact redirect URI matching, short access-token lifetimes, refresh-token rotation, sender-constrained tokens (DPoP or mTLS) where supported, restricted consent, and revocation at offboarding. Monitor token issuance for new grants to unknown applications.
 
 ---
 

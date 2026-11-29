@@ -195,9 +195,9 @@ The **Unified Kill Chain** keeps the progression but expands to 18 phases groupe
 - **Technique:** T1110 Brute Force, with sub-techniques `.001` Password Guessing, `.003` Password Spraying (one password across many accounts, under lockout thresholds), `.004` Credential Stuffing (breached pairs replayed at scale).
 - **Procedure:** a low-and-slow spray against the VPN portal from rotating addresses, one attempt per account per hour.
 - **Data sources:** IdP sign-in logs, VPN authentication logs, Windows 4625 (failed logon) and 4624 (successful logon).
-- **Detection logic:** many failures across many accounts from few or rotating sources, then a success; or a success from a new ASN right after a failure burst. Per-account thresholds miss spraying - that is the point of the technique, so you need a per-source and per-tenant view.
+- **Detection logic:** many failures across many accounts from few or rotating sources, then a success; or a success from a new ASN (Autonomous System Number) right after a failure burst. Per-account thresholds miss spraying - that is the point of the technique, so you need a per-source and per-tenant view.
 - **Mitigation:** MFA, password blocklists, smart lockout, contextual sign-in rules.
-- **Output:** a Sigma-style rule with a tuning period, covered in [07](./07-defensive-security-part-2-logs-siem-and-detection.md#detection-engineering).
+- **Output:** a Sigma-style rule with a tuning period, covered in [07](./07-defensive-security-part-2-logs-siem-and-detection.md).
 
 That walk - tactic, technique, procedure, data source, logic, mitigation - is the whole skill. The IDs are shared vocabulary.
 
@@ -281,7 +281,7 @@ Precision = 10 / 1,010 ≈ 1%
 
 A detector that is "99% accurate" is wrong about 99% of the time it fires. False positives scale with the enormous benign population, so a small error rate produces a flood. This is why a rule that looks great in a lab is unusable in production, and why prevention is often worth more than another detection.
 
-Responses: aggregate related alerts into one incident, add context before paging a human, tune on real traffic, measure precision per rule rather than globally. Track **MTTD** and **MTTR** separately - they measure speed, while precision and recall measure accuracy.
+Responses: aggregate related alerts into one incident, add context before paging a human, tune on real traffic, measure precision per rule rather than globally. Track **MTTD (Mean Time to Detect)** and **MTTR** separately - they measure speed, while precision and recall measure accuracy.
 
 **Gotcha:** you can reach 100% precision by alerting on one known-bad hash. Your recall is then approximately zero. Metrics are read as a pair.
 

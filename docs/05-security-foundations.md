@@ -42,7 +42,7 @@ Pick one app you use (or a small lab app). Write:
 
 ### Lab 5.2 - Risk register
 
-Use the table in [section 6](./05-security-foundations-part-2-governance.md#risk-and-compliance). Add three risks for your home lab. Score likelihood/impact 1-5, pick controls, calculate residual risk.
+Use the table in [section 6](./05-security-foundations-part-2-governance.md). Add three risks for your home lab. Score likelihood/impact 1-5, pick controls, calculate residual risk.
 
 ### Lab 5.3 - Password hashing demo
 
@@ -100,7 +100,7 @@ Map five controls from your lab to NIST CSF functions (Identify/Protect/Detect/R
 - [ ] Understand Common Standards: ISO, RMF, NIST, CIS, CSF
 - [ ] Basics of Cryptography: Hashing, Salting, Key Exchange
 - [ ] Private vs Public Keys, PKI, Obfuscation
-- [ ] Secure vs Unsecure Protocols: FTP vs SFTP, SSL vs TLS, IPSEC, DNSSEC, LDAPS, SRTP, S/MIME
+- [ ] Secure vs Unsecure Protocols: FTP vs SFTP (SSH File Transfer Protocol), SSL vs TLS, IPSEC, DNSSEC, LDAPS, SRTP, S/MIME
 - [ ] Understand Audience: Stakeholders, HR, Legal, Compliance, Management
 - [ ] Understand Concept of Runbooks
 
@@ -108,19 +108,19 @@ Map five controls from your lab to NIST CSF functions (Identify/Protect/Detect/R
 
 - Offensive topics → [06](./06-offensive-security.md)
 - Defensive topics → [07](./07-defensive-security.md)
-- Handshakes → [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#tcp-handshake)
+- Handshakes → [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md)
 
 ## References
 
 Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
 
 - [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework)
-- [FIPS 203, ML-KEM](https://csrc.nist.gov/pubs/fips/203/final)
+- [FIPS (Federal Information Processing Standards) 203, ML-KEM](https://csrc.nist.gov/pubs/fips/203/final)
 - [RFC 6238, TOTP](https://www.rfc-editor.org/rfc/rfc6238)
 - [RFC 6749, OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749)
-- [RFC 7636, PKCE](https://www.rfc-editor.org/rfc/rfc7636)
+- [RFC 7636, PKCE (Proof Key for Code Exchange)](https://www.rfc-editor.org/rfc/rfc7636)
 - [RFC 5280, X.509 certificates](https://www.rfc-editor.org/rfc/rfc5280)
-- [MITRE ATT&CK](https://attack.mitre.org)
+- [MITRE (MITRE Corporation) ATT&CK](https://attack.mitre.org)
 - [ISO/IEC 27001 (overview)](https://www.iso.org/standard/27001)
 - [Microsoft Security Development Lifecycle](https://www.microsoft.com/en-us/securityengineering/sdl)
 

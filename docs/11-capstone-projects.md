@@ -10,13 +10,13 @@ Capstones turn the topics into evidence. Pick **one** to do properly, not five s
 
 | If your target is… | Build |
 | --- | --- |
-| SOC / Incident Responder | [Capstone 1 - Home SOC](#capstone-1-home-soc) |
-| Penetration Tester | [Capstone 2 - Web App Pentest](#capstone-2-web-application-penetration-test) |
-| Cloud Security | [Capstone 4 - Cloud Audit](#capstone-4-cloud-misconfiguration-audit) |
-| Malware Analyst / Forensics | [Capstone 3 - Malware Analysis](#capstone-3-malware-analysis-report) |
-| Security Engineer / Automation | [Capstone 5 - Toolkit](#capstone-5-security-automation-toolkit) |
+| SOC / Incident Responder | Capstone 1 - Home SOC |
+| Penetration Tester | Capstone 2 - Web App Pentest |
+| Cloud Security | Capstone 4 - Cloud Audit |
+| Malware Analyst / Forensics | Capstone 3 - Malware Analysis |
+| Security Engineer / Automation | Capstone 5 - Toolkit |
 
-Every capstone lives in your [portfolio repo](./10-specializations-and-career.md#resume) with a README, dated notes, and a final report in Markdown or PDF.
+Every capstone lives in your [portfolio repo](./10-specializations-and-career.md) with a README, dated notes, and a final report in Markdown or PDF.
 
 ---
 
@@ -36,9 +36,9 @@ Every capstone lives in your [portfolio repo](./10-specializations-and-career.md
    - 5+ failed SSH logons from one IP in 5 minutes,
    - Windows Event ID 4720 (user created),
    - RDP brute force (4625 burst),
-   - LSASS access (from [07](./07-defensive-security-part-2-logs-siem-and-detection.md#detection-engineering)).
+   - LSASS access (from [07](./07-defensive-security-part-2-logs-siem-and-detection.md)).
 4. Build a dashboard with: events over time, top source IPs, top alerts, affected hosts.
-5. Run the phishing tabletop from [07](./07-defensive-security.md#lab-73-incident-tabletop) and write an incident report.
+5. Run the phishing tabletop from [07](./07-defensive-security.md) and write an incident report.
 
 **Deliverables:** architecture diagram, saved searches/rules, dashboard screenshot, IR report, lessons learned.
 
@@ -61,8 +61,8 @@ Every capstone lives in your [portfolio repo](./10-specializations-and-career.md
 
 **Steps:**
 
-1. Write a rules-of-engagement document for your own app ([06](./06-offensive-security-part-1-attacks-and-web.md#rules-of-engagement)).
-2. Deploy OWASP Juice Shop or DVWA in an isolated VM.
+1. Write a rules-of-engagement document for your own app ([06](./06-offensive-security-part-1-attacks-and-web.md)).
+2. Deploy OWASP Juice Shop or DVWA (Damn Vulnerable Web Application) in an isolated VM.
 3. Recon: enumerate endpoints, parameters, technologies, and headers.
 4. Test at least 6 vulnerability classes: SQLi, XSS, CSRF, IDOR, SSRF (if available), broken auth.
 5. For each: capture the request/response, prove impact, rate severity (CVSS), and write the fix.
@@ -86,7 +86,7 @@ Every capstone lives in your [portfolio repo](./10-specializations-and-career.md
 
 **Goal:** analyze a sample safely and produce actionable detections.
 
-**Build on:** [07](./07-defensive-security-part-4-hunting-forensics-malware.md#malware-analysis), [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md#reverse-engineering).
+**Build on:** [07](./07-defensive-security-part-4-hunting-forensics-malware.md), [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md).
 
 **Steps:**
 
@@ -96,7 +96,7 @@ Every capstone lives in your [portfolio repo](./10-specializations-and-career.md
 4. Dynamic analysis: run in sandbox, capture process tree, network connections, file/registry changes.
 5. Extract IOCs: hashes, IPs, domains, mutexes, paths.
 6. Write a YARA rule and a Sigma rule for observed behavior.
-7. Write the report with a MITRE ATT&CK mapping.
+7. Write the report with a MITRE (MITRE Corporation) ATT&CK mapping.
 
 **Deliverables:** sample hash, behavior timeline, IOC table, YARA/Sigma rules, ATT&CK mapping, report.
 
@@ -191,7 +191,7 @@ Every capstone lives in your [portfolio repo](./10-specializations-and-career.md
 - [ ] One capstone completed end-to-end.
 - [ ] One artifact published publicly (with sensitive data removed).
 - [ ] Three STAR stories written from lab notes.
-- [ ] [Skill matrix](./10-specializations-and-career.md#skill-matrix) re-rated.
+- [ ] [Skill matrix](./10-specializations-and-career.md) re-rated.
 
 ## References
 

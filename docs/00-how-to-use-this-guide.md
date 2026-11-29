@@ -145,7 +145,7 @@ Very long chapters ([03](./03-networking-knowledge.md), [06](./06-offensive-secu
 | Tutorial hopping           | Finish a chapter's labs before opening another resource                                              |
 | No notes                   | Write the 5-minute note even when the lab "went fine"                                                |
 | Copy-pasting commands      | Type commands manually twice; read `--help` once                                                     |
-| Testing without permission | Use only your lab or written-scope targets; see [06](./06-offensive-security-part-1-attacks-and-web.md#rules-of-engagement) |
+| Testing without permission | Use only your lab or written-scope targets; see [06](./06-offensive-security-part-1-attacks-and-web.md) |
 | Cert-first ordering        | Take [04](./04-certifications-and-deliberate-practice.md) *alongside* 01-03, not instead of labs     |
 
 ---
