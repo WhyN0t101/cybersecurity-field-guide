@@ -4,6 +4,15 @@
 
 > Covers sections 8-9: VLAN, DMZ, ARP, NAT, common protocols and ports.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Explain how VLANs separate broadcast domains and how a trunk carries them.
+- Describe ARP and why it is spoofable.
+- Distinguish static NAT, dynamic NAT, and PAT, and read a NAT translation table.
+- Recognize the common protocols and ports used throughout the guide.
+
 ---
 
 <a id="vlan-dmz-arp-nat"></a>
@@ -176,4 +185,3 @@ If a port is not in any list, it is unassigned, which does not mean unused - it 
 Industrial control systems run physical processes through programmable logic controllers (PLCs), watched by human-machine interfaces (HMIs) and supervisory control and data acquisition (SCADA) servers. The Purdue model layers them from sensors (level 0) up to enterprise IT (levels 4-5), with firewalls and a DMZ between the IT and OT (Operational Technology) networks.
 
 **Modbus** (TCP port 502) has no authentication and no encryption: any client that can reach it can read and write coils and registers. Controls: segment at each boundary, use a DMZ and unidirectional gateways where data should only leave the plant, allowlist function codes, and never expose port 502 to the internet (internet scans find these routinely). Availability outranks confidentiality here: a running process cannot be patched on a whim, so compensating controls and maintenance windows carry the load.
-

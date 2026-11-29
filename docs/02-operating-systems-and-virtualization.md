@@ -178,6 +178,7 @@ dscl . -read /Groups/admin GroupMembership       # who is an admin
 ```
 
 **Study goal:** for any task ("find what is listening on port 443", "who logged in recently", "make a script run at boot"), know the Windows, Linux, and macOS answer.
+
 ---
 
 <a id="installation-and-configuration"></a>
@@ -610,4 +611,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [VirtualBox user manual](https://www.virtualbox.org/manual/)
 
 ---
-

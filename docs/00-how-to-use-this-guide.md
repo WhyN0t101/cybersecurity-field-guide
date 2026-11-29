@@ -151,6 +151,8 @@ Anchors are explicit (e.g. `#rules-of-engagement`) so the [topic index](./topic-
 
 Very long chapters ([03](./03-networking-knowledge.md), [06](./06-offensive-security.md), [07](./07-defensive-security.md), [08](./08-cloud-security.md), [09](./09-programming-for-security.md)) are split into numbered parts, and [05](./05-security-foundations.md) is split into four parts. The chapter page keeps the introduction, the labs, the common mistakes and the checklist, and links to each part in order.
 
+Every part opens with **learning outcomes** - what you should be able to do when you finish it. When you finish a chapter, answer its questions in [Appendix G - Self-test](./appendix-g-self-test.md) before moving on. Answer first, then open the answer.
+
 ---
 
 ## Failure modes to avoid
@@ -196,4 +198,3 @@ Sources for the study method in this chapter.
 - [OpenStax Psychology 2e, ways to enhance memory](https://openstax.org/books/psychology-2e/pages/8-4-ways-to-enhance-memory)
 
 ---
-

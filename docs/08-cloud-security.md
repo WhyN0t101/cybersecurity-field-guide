@@ -128,6 +128,8 @@ Run a [CloudGoat](https://github.com/RhinoSecurityLabs/cloudgoat) scenario in a 
 - [ ] OneDrive
 - [ ] Google Drive
 
+**Self-test:** [Appendix G](./appendix-g-self-test.md) has questions for this chapter.
+
 ## References
 
 Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
@@ -141,4 +143,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks)
 
 ---
-

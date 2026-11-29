@@ -4,6 +4,15 @@
 
 > Covers sections 1-6: rules of engagement, tools, threat classification, attack types, web and API attacks.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- State the authorization, scope, and limits a penetration test requires.
+- Classify a threat by actor, motivation, and capability.
+- Match a finding to an OWASP Top 10 category.
+- Describe BOLA, injection, XSS, and SSRF, and the control that stops each.
+
 ---
 
 <a id="rules-of-engagement"></a>
@@ -242,6 +251,7 @@ Also: least-privilege DB accounts, input validation, WAF as defense in depth.
 ### API security
 
 APIs expose the same business logic as the web app, with fewer visual checks. Common risks:
+
 - **Broken object-level authorization (BOLA):** the IDOR pattern in IDOR / BOLA, on every endpoint.
 - **Broken function-level authorization:** administrative endpoints reachable by ordinary tokens.
 - **Excessive data exposure:** the response includes fields the client should never see. Filter on the server; do not rely on the client to hide them.

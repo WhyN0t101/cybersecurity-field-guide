@@ -4,6 +4,15 @@
 
 > Covers sections 6-8: storage, infrastructure as code, security in the cloud, containers, supply chain, secrets, scenarios.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Classify a storage bucket as public, private, or authenticated and test the boundary.
+- Review infrastructure as code for overly broad roles and public resources.
+- Explain the container and Kubernetes attack surface.
+- Apply provenance, signing, and secret rotation to a supply chain.
+
 ---
 
 <a id="cloud-storage"></a>
@@ -236,6 +245,7 @@ A workable order: confirm the identity involved, preserve logs and snapshots, co
 A container shares the host kernel (see [02](./02-operating-systems-and-virtualization.md)), so the container boundary is a configuration boundary. Kubernetes adds an API server, RBAC, service accounts, and a scheduler. The cluster is only as safe as its API server and its nodes.
 
 Common failures:
+
 - **Privileged containers and `hostPath` mounts.** Host filesystem access is node compromise.
 - **Default service-account tokens** mounted into pods that do not need them, sometimes with broad RBAC.
 - **Unauthenticated API server or kubelet** (kubelet port 10250 with anonymous access enabled).

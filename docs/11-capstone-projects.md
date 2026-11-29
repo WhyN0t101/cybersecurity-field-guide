@@ -4,6 +4,16 @@
 
 Capstones turn the topics into evidence. Pick **one** to do properly, not five superficially. Each has a defined deliverable and a rubric you can use to judge yourself honestly.
 
+## Learning outcomes
+
+By the end of this chapter you should be able to:
+
+- Choose the capstone that matches your target role.
+- Scope a project so it fits the time you actually have.
+- Produce evidence that another person can check and reproduce.
+- Present the project in five minutes and defend the decisions behind it.
+- Separate what you observed from what you inferred.
+
 ---
 
 ## How to choose
@@ -170,6 +180,68 @@ Every capstone lives in your [portfolio repo](./10-specializations-and-career.md
 
 ---
 
+<a id="scope-time-and-evidence"></a>
+
+## Scope, time, and evidence
+
+A capstone fails in one of two ways: it is too large to finish, or it is finished but nobody can check it. Scope for the time you have, and collect evidence while you work rather than reconstructing it afterward.
+
+| Capstone | Realistic effort | Minimum viable version | Stretch |
+| --- | --- | --- | --- |
+| Home SOC | 20-30 hours | One host, three detections, one IR report | Three hosts, eight detections, dashboard |
+| Web pentest | 20-30 hours | Six findings with evidence and fixes | Retest, CVSS v4.0 scoring, executive briefing |
+| Malware analysis | 15-25 hours | Static analysis, one dynamic run, two rules | Full IOC table, ATT&CK map, detection test |
+| Cloud audit | 15-25 hours | Three misconfigurations found and fixed in IaC | Five findings, CIS mapping, logging evidence |
+| Toolkit | 20-30 hours | Two tools, tests, README | Five tools, CI, design notes per tool |
+
+**Evidence rules:**
+
+- Date every artifact and state the environment (OS build, tool version, network mode).
+- Keep raw output next to your summary. A screenshot without the command that produced it is a claim, not evidence.
+- Redact secrets, tokens, personal data, and real customer information before publishing.
+- Never publish live malware, real credentials, or a public link to an unpatched system.
+- Write down what you tried that did not work. The dead ends show how you think.
+- Make the project reproducible: a README, a setup script, and the exact commands.
+
+**A four-week rhythm:**
+
+| Week | Focus | Output |
+| --- | --- | --- |
+| 1 | Scope, environment, rules | One-page plan, working lab, success criteria |
+| 2 | Build and collect | Raw data, logs, captures, notes |
+| 3 | Analyze and write | Findings, detections, report draft |
+| 4 | Review and publish | Redacted artifact, README, five-minute talk |
+
+If you miss week 2, cut scope rather than skipping the write-up. An unfinished project with a clear report beats a finished project with no evidence.
+
+---
+
+<a id="presenting-a-capstone"></a>
+
+## Presenting a capstone
+
+You will be asked about this project in an interview. Prepare a five-minute version.
+
+1. **Problem (30 seconds):** what question you set out to answer, and why it matters.
+2. **Environment (30 seconds):** what you built, what was in scope, what was deliberately excluded.
+3. **What you did (2 minutes):** the decisions, not every command. Name one trade-off you made.
+4. **Evidence (1 minute):** the artifact, the result, and how someone else could check it.
+5. **What you would change (1 minute):** the limitation you found and the next step.
+
+Prepare for three follow-up questions: *What would you do with more time? What did you get wrong? How would this change in a real environment with a budget and a change process?*
+
+**Common failure modes:**
+
+| Failure | Fix |
+| --- | --- |
+| Scope creep | Write the success criteria before you start; cut features, not evidence |
+| Screenshot-only evidence | Save the command, the raw output, and the date |
+| No redaction | Review every artifact for secrets and personal data before publishing |
+| Report with no decisions | Add a short "why I chose this" paragraph per major step |
+| No retest | Retest at least one finding and record the result |
+
+---
+
 ## Capstone comparison
 
 | Capstone | Chapters | Primary artifact | Interview story |
@@ -188,6 +260,9 @@ Every capstone lives in your [portfolio repo](./10-specializations-and-career.md
 - [ ] One artifact published publicly (with sensitive data removed).
 - [ ] Three STAR stories written from lab notes.
 - [ ] [Skill matrix](./10-specializations-and-career.md) re-rated.
+- [ ] A README lets someone else reproduce the setup and the result.
+- [ ] Every artifact is dated, scoped, and redacted.
+- [ ] A five-minute talk is prepared and rehearsed once.
 
 ## References
 

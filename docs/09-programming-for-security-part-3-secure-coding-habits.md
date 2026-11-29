@@ -4,6 +4,15 @@
 
 > Covers sections 8: Secure coding habits for security tooling.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Apply input validation, least privilege, and safe defaults in security tooling.
+- Read unfamiliar code and locate its trust boundary.
+- Add tests for the security-relevant behavior you changed.
+- Place security checks at the right stage of the development lifecycle.
+
 ---
 
 <a id="secure-coding-habits"></a>

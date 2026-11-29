@@ -4,6 +4,15 @@
 
 > Covers sections 4-5: topologies, switches, routers, firewalls, VPNs.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Compare star, mesh, and hub-and-spoke topologies and their failure modes.
+- Explain what a switch, router, firewall, and VPN each decide, and at which layer.
+- Trace the path of a packet through a simple network diagram.
+- Choose the device or control that enforces a given segmentation goal.
+
 ---
 
 <a id="network-topologies"></a>
@@ -126,4 +135,3 @@ TLS VPN:
 The **inner** packet keeps its original private addresses. That is the point: the two VPN endpoints behave as if they were on the same network, and the outer network only sees encrypted bytes between two public IPs. A site-to-site VPN connects two gateways; a remote-access VPN terminates on a concentrator and gives each client an address from a pool.
 
 Security consequences: the tunnel authenticates endpoints, not users, unless you add user authentication on top. Split tunneling (only some traffic goes through the tunnel) can leak traffic around your inspection. And a VPN concentrator exposed to the internet is a high-value target - it is internet-facing, it terminates authentication, and a vulnerability there bypasses the perimeter entirely. Common protocols: WireGuard, IPsec, OpenVPN, TLS-based SSL VPN. See [secure vs insecure protocols](./05-security-foundations-part-4-protocols-audience-runbooks.md).
-

@@ -183,7 +183,6 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 - [ ] [Troubleshooting Tools](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md)
 - [ ] [Industrial networks (OT and ICS)](./03-networking-knowledge-part-4-vlan-nat-and-ports.md)
 
-
 ## [04 - Certifications & Deliberate Practice](./04-certifications-and-deliberate-practice.md)
 
 ### Beginner Certifications
@@ -317,8 +316,6 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 
 - [ ] [Understand Concept of Runbooks](./05-security-foundations-part-4-protocols-audience-runbooks.md)
 
-
-
 ### Threat Modeling and Standards
 
 - [ ] [Threat modeling: STRIDE and LINDDUN](./05-security-foundations-part-1-principles-and-identity.md)
@@ -411,8 +408,6 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 - [ ] [GTFOBINS](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
 - [ ] [WADComs](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
 - [ ] [Using tools for Unintended Purposes](./06-offensive-security-part-2-exploitation-malware-and-ai.md)
-
-
 
 ### Application, AI and Identity Attacks
 
@@ -605,7 +600,6 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 - [ ] [Cloud Skills and Knowledge](./08-cloud-security-part-3-storage-iac-and-cloud-native.md)
 - [ ] [Attack and incident scenarios: AWS, Azure, GCP](./08-cloud-security-part-3-storage-iac-and-cloud-native.md)
 
-
 ## [09 - Programming for Security](./09-programming-for-security.md)
 
 ### Python
@@ -632,12 +626,14 @@ Every **subtopic label** in the guide, mapped to the chapter and section where i
 
 - [ ] [PowerShell](./09-programming-for-security-part-2-powershell-js-go-c.md)
 
-
 ## Appendix B
 
 - [ ] [Mobile and IoT pointers](./appendix-b-toolkit.md)
 - [ ] [Secure SDLC, SAST, DAST, dependency security](./09-programming-for-security-part-3-secure-coding-habits.md)
 
+## Self-test
+
+Answer the questions in [Appendix G](./appendix-g-self-test.md) for the chapters you have finished. Answers are hidden until you open them.
 
 ## Completion
 

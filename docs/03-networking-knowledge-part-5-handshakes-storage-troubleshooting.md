@@ -4,6 +4,15 @@
 
 > Covers sections 10-13: TCP and TLS handshakes, SSL and TLS, NAS and SAN, troubleshooting tools.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Walk through the TCP three-way handshake and the TLS 1.3 handshake.
+- Explain what a certificate proves and where TLS termination happens.
+- Compare NAS and SAN and the security boundary each exposes.
+- Use ping, traceroute, tcpdump, and ss or netstat to isolate a fault.
+
 ---
 
 <a id="tcp-handshake"></a>

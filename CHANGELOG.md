@@ -4,6 +4,32 @@ All notable changes to the guide. Dates are when the change was made.
 
 ## Unreleased
 
+### Added
+
+- License: `LICENSE` (CC BY-SA 4.0) for the prose and `LICENSE-MIT` for `tools/`; a license section in the README and a contribution-license note in `CONTRIBUTING.md`.
+- `docs/facts.md`: a fact register for volatile claims (exam codes, certification rules, product versions, standard editions), with status, source, and check date.
+- `docs/appendix-g-self-test.md`: 60 retrieval-practice questions with hidden answers, grouped by chapter; linked from the README, chapter 00, the chapter hubs, and the topic index.
+- Learning outcomes at the start of all 21 part files and chapters 10 and 11.
+- Chapter 10: how to read a job posting, questions to ask an interviewer, and a first-90-days plan.
+- Chapter 11: scope and time budgets per capstone, evidence rules, a four-week rhythm, a five-minute presentation structure, and common failure modes.
+- `tools/check_terms.py` and `tools/term-allowlist.txt`: check that acronyms and glossary terms used in the guide are registered.
+
+### Changed
+
+- `tools/check_links.py` now checks local images and optionally external URLs (`--external`); only 404/410 fail, 403 warns.
+- CI (`.github/workflows/build.yml`) now runs the term checker and markdownlint, and includes Appendix G in the PDF assembly.
+- Appendix C gained CAA, CCMP, GDPR, HIPAA, HMAC, MDM, PMKID, PXE, RPKI, SPI, and UTM; Appendix E gained ABAC, BYOD, CAA, CCMP, CLM, CN, ECE, GDPR, GTFOBins, HIPAA, HKCU, HMAC, ICV, IFS, IHL, MDM, PMKID, PTR, PXE, RPKI, SACK, SOA, SPI, SRV, STRIDE, STS, UTM, WADComs, and WHOIS.
+- `09` part 1: Python requirement raised to 3.11, with 3.9 and 3.10 end-of-life dates.
+- README repository layout and status notes updated for the fact register and the two checkers.
+
+### Fixed
+
+- `OWASP10` corrected to `OWASP Top 10` in the offensive hub and topic index; `WADCOMS` corrected to `WADComs`.
+- Removed mechanical acronym expansions (MITRE, FIRST, FIPS) and duplicate anchors in chapters 05, 06, 07, and 11.
+- Removed duplicate horizontal rules in chapters 11 and Appendix D; removed inconsistent `05 P3` README row.
+- Replaced the mismatched NIST SP 800-61 reference in chapter 00 with learning-science sources.
+- Markdown: collapsed repeated blank lines, fixed setext headings, list spacing, a code-span space, and table alignment; `markdownlint-cli2` reports 0 issues.
+
 ### Open items
 
 - Lab steps have not been run on Windows 11 25H2 or Kali 2026.x.
@@ -11,6 +37,8 @@ All notable changes to the guide. Dates are when the change was made.
 - Topic index not yet checked line by line: each mapped section may not fully teach its topic.
 - Appendix C (glossary) checked for accuracy but not every term.
 - Chapters 10 and 11 read once; rubric wording and tool names not all verified.
+- The CI workflow was extended locally but has not been run on GitHub Actions; the PDF job still needs a push to validate.
+- Rows marked `unverified` or `blocked` in `docs/facts.md` still need a browser check.
 
 ## 2026-11-29 (split round)
 

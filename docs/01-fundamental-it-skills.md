@@ -547,4 +547,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [TCG (Trusted Computing Group) TPM 2.0 library specification](https://trustedcomputinggroup.org)
 
 ---
-

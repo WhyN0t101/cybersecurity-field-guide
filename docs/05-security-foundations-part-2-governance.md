@@ -4,6 +4,15 @@
 
 > Covers sections 6-11: risk, backups, teams, frameworks, standards, detection metrics.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Describe a risk register and the difference between inherent and residual risk.
+- Explain the 3-2-1 backup rule and the difference between RPO and RTO.
+- Map a control to a framework without treating the map as proof of compliance.
+- Compute and interpret true and false positive and negative rates.
+
 ---
 
 <a id="risk-and-compliance"></a>
@@ -260,7 +269,7 @@ Check the current text of each law for your jurisdiction; this section explains 
 
 ## 11. Detection quality metrics
 
-|  | Actual positive | Actual negative |
+| | Actual positive | Actual negative |
 | --- | --- | --- |
 | **Alert says positive** | True Positive (TP) | False Positive (FP) |
 | **Alert says negative** | False Negative (FN) | True Negative (TN) |
@@ -296,4 +305,3 @@ A detector that is "99% accurate" is wrong about 99% of the time it fires. False
 Responses: aggregate related alerts into one incident, add context before paging a human, tune on real traffic, measure precision per rule rather than globally. Track **MTTD (Mean Time to Detect)** and **MTTR** separately - they measure speed, while precision and recall measure accuracy.
 
 **Gotcha:** you can reach 100% precision by alerting on one known-bad hash. Your recall is then approximately zero. Metrics are read as a pair.
-
