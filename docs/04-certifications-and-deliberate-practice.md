@@ -50,9 +50,9 @@ A neutral cert says "I understand the field." A specific cert says "I can operat
 
 Most vendors tier their certifications, and the tier implies experience even when the exam does not enforce it.
 
-- **Associate** assumes roughly 0-2 years and tests fundamentals: CompTIA's security line, Cisco's CCNA, ISC2's SSCP.
-- **Professional** assumes 3-5 years and tests judgment across scenarios rather than recall: Cisco's CCNP, ISC2's CISSP. CISSP formally requires five years of paid experience across two or more domains, with a one-year waiver for a relevant degree or certification. Pass without the experience and you hold the "Associate of ISC2" designation until you finish it.
-- **Expert** usually means a lab exam or peer review rather than more multiple choice; Cisco's CCIE is a lab.
+- **Associate** assumes roughly 0-2 years and tests fundamentals: CompTIA's security line, Cisco's CCNA, ISC2's SSCP ((ISC)2 System Security Certified Practitioner).
+- **Professional** assumes 3-5 years and tests judgment across scenarios rather than recall: Cisco's CCNP (Cisco Certified Network Professional), ISC2's CISSP. CISSP formally requires five years of paid experience across two or more domains, with a one-year waiver for a relevant degree or certification. Pass without the experience and you hold the "Associate of ISC2" designation until you finish it.
+- **Expert** usually means a lab exam or peer review rather than more multiple choice; Cisco's CCIE (Cisco Certified Internetwork Expert) is a lab.
 
 Sitting an expert exam early produces a certificate you cannot defend in conversation, and interviewers start at the top of the resume.
 
@@ -72,21 +72,13 @@ Four certifications across three bodies is a standing commitment of several hund
 
 ### What each beginner exam covers
 
-| Cert | Vendor | Focus | Take it when |
-| --- | --- | --- | --- |
-| CompTIA A+ | CompTIA | Hardware, OS, troubleshooting, basic networks | You are new to IT and want help-desk / lab fundamentals |
-| CompTIA Network+ | CompTIA | Vendor-neutral networking | After [03](./03-networking-knowledge.md) |
-| CompTIA Linux+ | CompTIA | Linux administration | After [02](./02-operating-systems-and-virtualization.md) |
-| CompTIA Security+ | CompTIA | Broad security fundamentals, compliance, threats. SY0-701 is the exam in wide use; a successor (SY0-801) was scheduled to launch November 17, 2026, so check CompTIA's exam page for the version you are booking | After [05](./05-security-foundations.md) |
-| CCNA | Cisco | Routing, switching, IOS, subnetting | You want network/admin roles or deeper networking |
-
-| Cert | What the exam covers | Who it is for | Realistic study time | Expires |
-| --- | --- | --- | --- | --- |
-| A+ | Two exams: hardware, virtualization, OS install and troubleshooting, networking and security basics, operational procedure | People with no IT job yet, or help-desk staff formalizing what they do | 80-150 hours from zero; far less if you have built PCs | Yes, 3 years |
-| Network+ | OSI model, media, IP addressing and subnetting, routing, wireless, network security, troubleshooting method | Anyone whose job touches networks; the standard pre-security networking cert | 60-100 hours with A+ level background | Yes, 3 years |
-| Linux+ | Shell and filesystem, permissions, packages, services, storage, scripting, basic hardening | Admins who will live in a terminal | 60-120 hours; more if the CLI is new | Yes, 3 years |
-| Security+ | Threats and vulnerabilities, architecture, implementation, operations, governance; multiple choice plus performance-based items | The generalist entry cert for security roles | 80-150 hours with Network+ level networking | Yes, 3 years |
-| CCNA | Routing and switching, VLANs, spanning tree, OSPF, ACLs, NAT, wireless and automation basics, IOS CLI | Network engineering, or security roles that touch devices | 150-250 hours, and lab hours dominate | Yes, 3 years |
+| Cert | Vendor | Focus | Take it when | Realistic study time | Expires |
+| --- | --- | --- | --- | --- | --- |
+| CompTIA A+ | CompTIA | Two exams: hardware, OS install and troubleshooting, networking and security basics | You have no IT job yet, or help-desk work needs formalizing | 80-150 hours from zero; far less if you have built PCs | Yes, 3 years |
+| CompTIA Network+ | CompTIA | OSI model, IP addressing and subnetting, routing, wireless, troubleshooting | After [03](./03-networking-knowledge.md) | 60-100 hours with A+-level background | Yes, 3 years |
+| CompTIA Linux+ | CompTIA | Shell, permissions, packages, services, storage, scripting, basic hardening | After [02](./02-operating-systems-and-virtualization.md) | 60-120 hours; more if the CLI is new | Yes, 3 years |
+| CompTIA Security+ | CompTIA | Threats, architecture, operations, governance; multiple choice plus performance-based items. SY0-701 is the exam in wide use; a successor (SY0-801) launches on 17 November 2026 according to [CompTIA's V8 page](https://www.comptia.org/en-us/certifications/security/v8/), and SY0-701 retires 11 June 2027 for English-language exams; check the exam page for the version you are booking | After [05](./05-security-foundations.md) | 80-150 hours with Network+-level networking | Yes, 3 years |
+| CCNA | Cisco | Routing, switching, VLANs, OSPF, ACLs, NAT, IOS CLI | You want network/admin roles or deeper networking | 150-250 hours; lab hours dominate | Yes, 3 years |
 
 Prices and regional pricing move, and most vendors do not publish pass rates. Check the vendor page rather than budgeting from a blog post.
 
@@ -126,7 +118,7 @@ flowchart TD
 
 1. Skip A+ and Network+. Learn only the networking you need - HTTP, TLS, DNS, proxies - from chapter 03.
 2. Security+ is optional: useful for enterprise HR filters, nearly useless for the work.
-3. Go straight at application security: PortSwigger Web Security Academy, the OWASP Top 10 in [06](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10), secure code review in [09](./09-programming-for-security-part-3-secure-coding-habits.md#secure-coding-habits).
+3. Go straight at application security: PortSwigger Web Security Academy, the OWASP Top 10 in [06](./06-offensive-security-part-1-attacks-and-web.md), secure code review in [09](./09-programming-for-security-part-3-secure-coding-habits.md).
 4. Add GWAPT later as a credibility marker, and build evidence developers respect: a threat model for a real service, a fixed vulnerability with a regression test, a SAST rule that caught something.
 
 ---
@@ -135,30 +127,18 @@ flowchart TD
 
 ## 2. Advanced certifications
 
-| Cert | Focus | Best for |
-| --- | --- | --- |
-| CEH | Broad ethical hacking, tool awareness | Entry-level red team credibility (often considered weaker than OSCP) |
-| OSCP | Hands-on offensive security, real exploit development and pivoting | Serious penetration testers |
-| GPEN | Network penetration testing | Pentesters wanting GIAC credibility |
-| GWAPT | Web application penetration testing | AppSec / web pentesting |
-| GSEC | Broad security practitioner | Mid-level generalists |
-| GIAC (family) | Specialized: forensics, incident response, cloud, etc. | Deep specialists |
-| CISA | Audit, controls, governance | GRC / audit roles |
-| CISM | Information security management | Security leadership |
-| CISSP | Broad management-level security knowledge | Senior / manager roles (requires experience) |
-| CREST | Accredited penetration testing (UK and internationally) | Consultants, especially UK/EU |
-
-| Cert | What the exam covers | Realistic study time | Expires |
-| --- | --- | --- | --- |
-| CEH | Attack vocabulary, tool categories, legal and ethical framing; multiple choice with an optional practical variant | 60-120 hours | Yes, 3 years: 120 ECE credits plus an annual membership fee (about $80) |
-| OSCP | Roughly 24 hours of hands-on work: enumerate and exploit several machines, escalate privileges, then write a professional report | 300-600 hours of lab time for most candidates | Current exam is OSCP+, valid 3 years; renew by recertifying or via the OffSec CPE program. Older OSCP certs do not expire |
-| GPEN | Network penetration testing methodology, scoping, exploitation, reporting | 150-300 hours | Yes, 4 years |
-| GWAPT | Web testing: injection, authentication, session management, APIs | 150-300 hours | Yes, 4 years |
-| GSEC | Broad defensive and operational security across networks, endpoints, and incident handling | 150-250 hours | Yes, 4 years |
-| CISA | IS audit process, IT governance, systems development, protection of information assets | 150-250 hours | Yes, 3 years, 120 CPEs |
-| CISM | Security governance, risk management, program development, incident management - the management view | 120-200 hours | Yes, 3 years, 120 CPEs |
-| CISSP | Eight domains from security and risk management through software development security; adaptive exam | 200-300 hours, plus the experience requirement | Yes, 3 years: 120 CPEs plus an annual maintenance fee (US$135) |
-| CREST | Practical penetration testing assessments at several levels | Varies by level and by your existing lab hours | Check the vendor page |
+| Cert | Focus | Best for | Realistic study time | Expires |
+| --- | --- | --- | --- | --- |
+| CEH | Broad ethical hacking, tool awareness, legal and ethical framing; multiple choice with an optional practical variant | Entry-level red-team credibility (often considered weaker than OSCP) | 60-120 hours | Yes, 3 years: 120 ECE credits plus an annual membership fee (about $80) |
+| OSCP | Roughly 24 hours of hands-on work: enumerate and exploit several machines, escalate privileges, then write a professional report | Serious penetration testers | 300-600 hours of lab time for most candidates | The current exam is OSCP+, valid 3 years; renew by recertifying or via the OffSec CPE program. Older OSCP certs do not expire |
+| GPEN | Network penetration testing methodology, scoping, exploitation, reporting | Pentesters wanting GIAC credibility | 150-300 hours | Yes, 4 years |
+| GWAPT | Web testing: injection, authentication, session management, APIs | AppSec and web pentesting | 150-300 hours | Yes, 4 years |
+| GSEC | Broad defensive and operational security across networks, endpoints, and incident handling | Mid-level generalists | 150-250 hours | Yes, 4 years |
+| GIAC (family) | Specialized: forensics, incident response, cloud, etc. | Deep specialists | Varies | Varies by certification |
+| CISA | IS audit process, IT governance, systems development, protection of information assets | GRC and audit roles | 150-250 hours | Yes, 3 years, 120 CPEs |
+| CISM | Security governance, risk management, program development, incident management | Security leadership | 120-200 hours | Yes, 3 years, 120 CPEs |
+| CISSP | Eight domains from security and risk management through software development security; adaptive exam | Senior and manager roles (requires experience) | 200-300 hours, plus the experience requirement | Yes, 3 years: 120 CPEs plus an annual maintenance fee (US$135) |
+| CREST | Practical penetration testing assessments at several levels | Consultants, especially UK and EU | Varies by level and by your existing lab hours | Check the vendor page |
 
 ### Practical blue-team certifications (SOC and detection)
 
@@ -273,8 +253,8 @@ What information did I gather? Ports, files, pages, headers, strings.
 
 ### 2. Vulnerability
 What was wrong, and why did it work? Tie it to a concept:
-[SQLi](./06-offensive-security-part-1-attacks-and-web.md#web-based-attacks-and-owasp10),
-[broken auth](./05-security-foundations-part-1-principles-and-identity.md#authentication-vs-authorization), etc.
+[SQLi](./06-offensive-security-part-1-attacks-and-web.md),
+[broken auth](./05-security-foundations-part-1-principles-and-identity.md), etc.
 
 ### 3. Exploitation
 Step-by-step commands, with output. Redact flags if required by the platform.
@@ -325,7 +305,7 @@ So every session needs a **named target weakness** written down before you start
 
 ### Keeping a lab notebook
 
-Use the note template in [00](./00-how-to-use-this-guide.md#note-template), with two sections added for CTF and box work: **Dead ends** (what you tried, how long, why you dropped it) and **Next time** (the step you skipped). Keep notes as one Markdown file per session in your portfolio repo: plain text, grep-able, no proprietary format.
+Use the note template in [00](./00-how-to-use-this-guide.md), with two sections added for CTF and box work: **Dead ends** (what you tried, how long, why you dropped it) and **Next time** (the step you skipped). Keep notes as one Markdown file per session in your portfolio repo: plain text, grep-able, no proprietary format.
 
 The dead ends section is the most valuable and the most often skipped. It is also raw material for interviews, because "tell me about a time you got stuck" is standard and a real dead-end story beats a rehearsed one.
 
@@ -337,7 +317,7 @@ Count inputs and outputs, not badges. Four metrics, tracked weekly:
 | --- | --- | --- |
 | Focused hours | Hours with a timer running and no second screen | Whether you are practicing or browsing |
 | Writeups published | Count, with links | Whether you can explain what you did |
-| Concepts at level 2 or 3 | From the [skill matrix](./10-specializations-and-career.md#skill-matrix) | Whether knowledge is compounding |
+| Concepts at level 2 or 3 | From the [skill matrix](./10-specializations-and-career.md) | Whether knowledge is compounding |
 | Unaided solve rate | Challenges solved without hints, as a fraction | Whether you are learning or following |
 
 The last one is the honest one. If your unaided solve rate falls while your hours rise, you are reading too many writeups. If it rises slowly while hours hold steady, the plan works, regardless of how many boxes sit on your profile.
@@ -385,7 +365,7 @@ The one response that never works is switching platforms. A new platform resets 
 - [ ] GWAPT
 - [ ] GIAC
 - [ ] OSCP
-- [ ] CREST
+- [ ] CREST (Council of Registered Ethical Security Testers)
 - [ ] CISSP
 
 **Practical Blue-Team Certifications**
@@ -412,7 +392,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [Hack The Box](https://www.hackthebox.com)
 
 ---
-
----
-
-**Previous:** [03 Networking Knowledge](./03-networking-knowledge.md) · **Next:** [05 - Security Foundations](./05-security-foundations.md)

@@ -4,6 +4,15 @@
 
 > Covers sections 8-9: VLAN, DMZ, ARP, NAT, common protocols and ports.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Explain how VLANs separate broadcast domains and how a trunk carries them.
+- Describe ARP and why it is spoofable.
+- Distinguish static NAT, dynamic NAT, and PAT, and read a NAT translation table.
+- Recognize the common protocols and ports used throughout the guide.
+
 ---
 
 <a id="vlan-dmz-arp-nat"></a>
@@ -60,7 +69,7 @@ Defense: do not use VLAN 1 for anything, set the native VLAN to an unused ID on 
 
 A **DMZ** (demilitarized zone, more precisely a screened subnet) is a segment that hosts services reachable from untrusted networks. The point is the policy around it: internet → DMZ is permitted on specific ports, DMZ → internal LAN is denied or tightly restricted, and internal → DMZ is permitted for administration.
 
-Without a DMZ, a public web server sits inside the LAN, and its compromise is a foothold with direct access to file shares and domain controllers. With a DMZ, the same compromise gets an attacker a host that can reach almost nothing. This is the practical application of least privilege at the network layer. Related: [perimeter vs DMZ vs segmentation](./05-security-foundations-part-1-principles-and-identity.md#defense-in-depth).
+Without a DMZ, a public web server sits inside the LAN, and its compromise is a foothold with direct access to file shares and domain controllers. With a DMZ, the same compromise gets an attacker a host that can reach almost nothing. This is the practical application of least privilege at the network layer. Related: [perimeter vs DMZ vs segmentation](./05-security-foundations-part-1-principles-and-identity.md).
 
 A DMZ is not a guarantee. Attacks that pivot through the DMZ usually exploit a second service (a management interface, a database link, an outbound connection the DMZ host is allowed to make). Restrict egress from the DMZ as carefully as ingress - most real pivots are outbound.
 
@@ -117,7 +126,7 @@ Types: **static NAT** (one-to-one, permanent, used for servers), **dynamic NAT**
 Two consequences you must be able to explain:
 
 1. **Inbound connections break.** There is no table entry for an unsolicited inbound packet, so the router has nowhere to send it. Making a service reachable requires a **port forward** (static mapping), which exposes it to the internet and is frequently misconfigured. **UPnP** lets applications create mappings automatically, which is convenient and a real attack surface - malware has used it to open inbound ports. **Hairpinning** (reaching an internal server via its public address from inside) is a related quirk that many routers handle badly.
-2. **Log attribution breaks.** Your firewall log shows `203.0.113.7:40001`, not `192.168.1.20:51514`. To identify the internal host you must correlate the NAT translation log with the firewall log by timestamp and translated port. If NAT logging is off, the internal host is unrecoverable - a common and painful gap in incident response. **CGNAT** makes this worse because the carrier holds the mapping, not you, and many subscribers share one address. IPv6 removes the need for NAT and restores end-to-end addressability, which helps attribution but removes the accidental privacy that NAT provided.
+2. **Log attribution breaks.** Your firewall log shows `203.0.113.7:40001`, not `192.168.1.20:51514`. To identify the internal host you must correlate the NAT translation log with the firewall log by timestamp and translated port. If NAT logging is off, the internal host is unrecoverable - a common and painful gap in incident response. **CGNAT (Carrier-Grade Network Address Translation)** makes this worse because the carrier holds the mapping, not you, and many subscribers share one address. IPv6 removes the need for NAT and restores end-to-end addressability, which helps attribution but removes the accidental privacy that NAT provided.
 
 **Gotcha:** NAT is not a firewall. It blocks inbound connections as a side effect of having no mapping, but it does not inspect, filter, or log by default. "We are behind NAT so we are safe" is wrong in both directions.
 
@@ -149,9 +158,9 @@ Two consequences you must be able to explain:
 
 A TCP connection has **two** ports: the server's listening port (fixed by convention, e.g. 443) and the client's source port (chosen by the operating system, effectively random). The pair `(src IP, src port, dst IP, dst port)` identifies the connection, which is how one client can have 50 simultaneous connections to the same server port.
 
-Client ports come from the **ephemeral** (short-lived) range. IANA divides ports into 0-1023 (system, require privilege to bind on Unix), 1024-49151 (user/registered), and 49152-65535 (dynamic/private). Linux typically allocates from `32768-60999` (check `sysctl net.ipv4.ip_local_port_range`); Windows from `49152-65535` since Vista. Seeing a source port in the high 40,000s to 60,000s is normal client behavior, and a scan that uses those ports is trying to look like normal client traffic.
+Client ports come from the **ephemeral** (short-lived) range. IANA (Internet Assigned Numbers Authority) divides ports into 0-1023 (system, require privilege to bind on Unix), 1024-49151 (user/registered), and 49152-65535 (dynamic/private). Linux typically allocates from `32768-60999` (check `sysctl net.ipv4.ip_local_port_range`); Windows from `49152-65535` since Vista. Seeing a source port in the high 40,000s to 60,000s is normal client behavior, and a scan that uses those ports is trying to look like normal client traffic.
 
-This matters for detection: `dst port 443` is a server, `src port 443` is a client. A host making thousands of connections *to* port 445 across the subnet is scanning; a host *serving* on 445 is a file server.
+This matters for detection: `dst port 443` means traffic toward a server, and `src port 443` means traffic from a server. A host making thousands of connections *to* port 445 across the subnet is scanning; a host *serving* on 445 is a file server.
 
 ### A port is a convention, not a guarantee
 
@@ -163,7 +172,7 @@ So a port number is a *hint*, and service identification requires evidence: a ba
 
 You do not need to memorize hundreds of ports. Three sources, in order of authority:
 
-1. **IANA service name registry** - `https://www.iana.org/assignments/service-names-port-numbers/` is the canonical assignment list.
+1. **IANA (Internet Assigned Numbers Authority) service name registry** - `https://www.iana.org/assignments/service-names-port-numbers/` is the canonical assignment list.
 2. **Your system's services file** - `/etc/services` on Linux and macOS, `%SystemRoot%\System32\drivers\etc\services` on Windows. `getent services 443` prints the mapping. It can be stale or edited, so treat it as a hint.
 3. **Nmap's `nmap-services`** - frequency data ("how often is this port open in the wild"), which is more useful than the official assignment when you are prioritizing a scan.
 
@@ -173,19 +182,6 @@ If a port is not in any list, it is unassigned, which does not mean unused - it 
 
 ### Industrial networks (OT and ICS) in one picture
 
-Industrial control systems drive physical processes through controllers (PLCs), supervised by HMIs (operator displays) and SCADA servers (supervisory control). The Purdue model separates them by level:
-
-| Level | What lives there | Boundary to the level above |
-| --- | --- | --- |
-| 0 | Sensors and actuators | Field wiring |
-| 1 | PLCs and controllers | Control network |
-| 2 | HMI and SCADA supervision | OT DMZ |
-| 3 | Site operations, historians | Firewall to enterprise |
-| 3.5 | DMZ between IT and OT | Strict rules both ways |
-| 4-5 | Enterprise IT | Internet edge |
+Industrial control systems run physical processes through programmable logic controllers (PLCs), watched by human-machine interfaces (HMIs) and supervisory control and data acquisition (SCADA) servers. The Purdue model layers them from sensors (level 0) up to enterprise IT (levels 4-5), with firewalls and a DMZ between the IT and OT (Operational Technology) networks.
 
 **Modbus** (TCP port 502) has no authentication and no encryption: any client that can reach it can read and write coils and registers. Controls: segment at each boundary, use a DMZ and unidirectional gateways where data should only leave the plant, allowlist function codes, and never expose port 502 to the internet (internet scans find these routinely). Availability outranks confidentiality here: a running process cannot be patched on a whim, so compensating controls and maintenance windows carry the load.
-
----
-
-**Previous:** [Part 3](./03-networking-knowledge-part-3-lan-dhcp-and-dns.md) · **Next:** [Part 5](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md)

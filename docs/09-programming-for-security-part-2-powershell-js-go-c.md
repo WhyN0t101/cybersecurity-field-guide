@@ -4,6 +4,15 @@
 
 > Covers sections 4-7: PowerShell, JavaScript/TypeScript, Go, C/C++.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Read a PowerShell command and identify encoded or obfuscated intent.
+- Explain the JavaScript event loop and where injection enters a Node application.
+- Write a Go program with explicit timeouts and error handling.
+- Explain a stack overflow and the protections that stop it.
+
 ---
 
 <a id="powershell"></a>
@@ -67,7 +76,7 @@ Event ID 4625 is a failed logon. `-FilterHashtable` filters inside the event log
 
 **Script block logging** (Event ID 4104) records the text of script blocks as they are compiled, including blocks created by `Invoke-Expression` and de-obfuscated content. It is the highest-value PowerShell control: it turns an obfuscated one-liner into readable source. **Module logging** (Event ID 4103) records pipeline execution and parameter values, showing what a script block did.
 
-**Constrained Language Mode (CLM)** restricts the language to a safe subset: no arbitrary .NET type invocation, no `Add-Type`, limited property access. It is enforced by AppLocker or WDAC policy, not by the user, and it limits what a script can do rather than whether it may start.
+**Constrained Language Mode (CLM)** restricts the language to a safe subset: no arbitrary .NET type invocation, no `Add-Type`, limited property access. It is enforced by AppLocker or WDAC (Windows Defender Application Control) policy, not by the user, and it limits what a script can do rather than whether it may start.
 
 **AMSI** (Antimalware Scan Interface) lets antivirus inspect content at execution time: script text passed to PowerShell, JScript, VBScript, and .NET assemblies loaded in memory. Because it scans after de-obfuscation but before execution, it defeats simple string concatenation and Base64 encoding. That is exactly why attackers obfuscate: not mainly to confuse humans, but to slip past static signatures and to land the payload after the scanner has already looked. AMSI is itself a target - `amsi.dll` can be patched in memory to report "clean" - which is why bypass attempts are a detection signal.
 
@@ -103,7 +112,7 @@ JavaScript runs on one thread with an **event loop**. Synchronous code runs to c
 
 `fetch(url)` returns a promise for an HTTP response. The **same-origin policy** defines an origin as scheme plus host plus port: `https://app.example.com` and `https://api.example.com` are different origins.
 
-The policy restricts *reading*, not *sending*. A script can send a cross-origin request - that is how CSRF works - but cannot read the response unless the server opts in with CORS. `Access-Control-Allow-Origin: *` opens reads to everyone; reflecting the `Origin` header while allowing credentials is a common and serious misconfiguration.
+The policy restricts *reading*, not *sending*. A script can send a cross-origin request - that is how CSRF works - but cannot read the response unless the server opts in with CORS (Cross-Origin Resource Sharing). `Access-Control-Allow-Origin: *` opens reads to everyone; reflecting the `Origin` header while allowing credentials is a common and serious misconfiguration.
 
 ```javascript
 const resp = await fetch("/api/me", { credentials: "same-origin" });
@@ -122,7 +131,7 @@ document.body.innerHTML = location.hash;
 
 Take the URL `https://app.example.com/#<img src=x onerror=alert(document.cookie)>`. `location.hash` is the attacker-controlled string after `#`. Assigning it to `innerHTML` makes the HTML parser build an `img` element with a broken `src` and an `onerror` handler. The image fails to load, the browser fires `error`, and the handler runs - in the page's origin, with the page's cookies and its access to the API.
 
-The detail that trips people up: a `<script>` tag inserted through `innerHTML` does **not** execute. Attackers use event-handler attributes (`onerror`, `onload`), `javascript:` URLs, or SVG content. "We block `<script>`" is not a defense.
+The detail that trips people up: a `<script>` tag inserted through `innerHTML` does **not** execute. Attackers use event-handler attributes (`onerror`, `onload`), `javascript:` URLs, or SVG (Scalable Vector Graphics) content. "We block `<script>`" is not a defense.
 
 ```javascript
 // Safer: set text content
@@ -288,7 +297,7 @@ A process's address space is divided into regions with different permissions.
 | **Heap** | Memory from `malloc`/`new`; grows upward | read + write |
 | **Stack** | Function frames: locals, saved registers, return addresses; grows downward | read + write |
 
-The stack sits at high addresses and grows down; the heap sits above BSS and grows up; ASLR randomizes the stack and library bases per run. Text is read-only and executable; the stack is writable but not executable on a modern system.
+The stack sits at high addresses and grows down; the heap sits above BSS (Block Started by Symbol) and grows up; ASLR (Address Space Layout Randomization) randomizes the stack and library bases per run. Text is read-only and executable; the stack is writable but not executable on a modern system.
 
 **Pointers** hold an address. `int *p = &x` stores the address of `x`; `*p` dereferences it. Pointer arithmetic moves in units of the pointed-to type: `p + 1` advances by `sizeof(int)`. A pointer does not know how large its target is, which is why passing an array to a function passes only a pointer and loses the length.
 
@@ -331,13 +340,11 @@ higher addresses
 lower addresses
 ```
 
-Compile with `gcc -fno-stack-protector -no-pie -o vuln vuln.c`. Run `./vuln AAAAAAAA` (8 bytes): bytes 0-7 fill `name`, the terminator lands at `rbp`, and it prints `hello, AAAAAAAA`.
+Compile with `gcc -fno-stack-protector -no-pie -o vuln vuln.c` and run only in a lab VM. Run `./vuln AAAAAAAA` (8 bytes): bytes 0-7 fill `name`, the terminator lands at `rbp`, and it prints `hello, AAAAAAAA`.
 
-Run `./vuln AAAAAAAAAAAAAAAA` (16 bytes): bytes 0-7 fill `name`, bytes 8-15 overwrite the saved frame pointer with `0x4141414141414141`. The return address is intact, so `printf` works, but `ret` loads the corrupted frame pointer and the process crashes.
+Run `./vuln AAAAAAAAAAAAAAAA` (16 bytes): bytes 0-7 fill `name`, and bytes 8-15 overwrite the saved frame pointer with `0x4141414141414141`. The terminator is byte 16, which lands on the low byte of the return address. The function epilogue (`leave`, then `ret`) then uses a corrupted frame pointer and a corrupted return address, so the process crashes. Confirm this on your own build with `gdb` before relying on it.
 
-Run `./vuln AAAAAAAAAAAAAAAAAAAAAAAA` (24 bytes): the last 8 bytes overwrite the return address itself with `0x4141414141414141`. `ret` jumps to an unmapped address and you get `SIGSEGV`. If the attacker writes a real address there instead - their own bytes, in a binary without NX - the program jumps to attacker-controlled code. That is the classic stack buffer overflow.
-
-The `\0` matters: with 16 bytes you wrote 17, because `strcpy` also copies the terminator. That extra byte is why the saved pointer ends up as `0x0041414141414141` rather than a clean pattern, and it is why precise exploit offsets are fiddly in practice.
+The `\0` matters: `strcpy` copies the terminator, so 16 characters write 17 bytes. That 17th byte is why the crash happens even though the saved frame pointer is a clean pattern.
 
 ### The safe replacement
 
@@ -362,7 +369,7 @@ int main(int argc, char **argv) {
 
 `snprintf` takes the destination size, never writes more than `size - 1` bytes plus the terminator, and returns the length it *would* have written. Comparing that to `sizeof name` detects truncation instead of silently accepting it. Passing `%s` with the input as an argument also avoids the format-string bug you get from `printf(argv[1])`.
 
-Do not reach for `strncpy` as a drop-in: it does not guarantee a terminator when the source is at least as long as the destination, which replaces one bug with another. `strlcpy` is the right function but is not in glibc.
+Do not reach for `strncpy` as a drop-in: it does not guarantee a terminator when the source is at least as long as the destination, which replaces one bug with another. `strlcpy` is the right function, and glibc added `strlcpy` and `strlcat` in version 2.38 (2023). Older glibc versions, and many non-glibc C libraries, do not have it.
 
 ### Mitigations and how to check them
 
@@ -388,7 +395,3 @@ objdump -d ./vuln | grep -c 'fs:0x28'          # non-zero means a canary
 Mitigations are not a fix. They raise the cost of exploitation and turn some bugs into clean crashes, but a logic bug that writes attacker data into a function pointer still wins. The fix is the bounds check.
 
 Study safely: write deliberately buggy programs in a VM and observe crashes, then fix them. Never point these techniques at systems you do not own.
-
----
-
-**Previous:** [Part 1](./09-programming-for-security-part-1-python-and-bash.md) · **Next:** [Part 3](./09-programming-for-security-part-3-secure-coding-habits.md)

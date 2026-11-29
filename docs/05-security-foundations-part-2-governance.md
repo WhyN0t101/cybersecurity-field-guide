@@ -4,6 +4,15 @@
 
 > Covers sections 6-11: risk, backups, teams, frameworks, standards, detection metrics.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Describe a risk register and the difference between inherent and residual risk.
+- Explain the 3-2-1 backup rule and the difference between RPO and RTO.
+- Map a control to a framework without treating the map as proof of compliance.
+- Compute and interpret true and false positive and negative rates.
+
 ---
 
 <a id="risk-and-compliance"></a>
@@ -183,7 +192,7 @@ The point of purple teaming is not "red wins"; it is "did blue detect it, how fa
 
 The **Cyber Kill Chain** is seven linear stages. Its value is the question "where can I break this?" - block delivery at the mail gateway, break installation with application control, break command-and-control with egress filtering. Its weakness is linearity: an attacker using stolen credentials and cloud APIs never weaponizes or delivers a file, so stages 2 and 3 are empty.
 
-**ATT&CK** is a knowledge base, not a process. It organizes behavior into **tactics** (the goal) and **techniques** (the method), with sub-techniques, real procedures, detections, mitigations, and tracked groups and software. Enterprise ATT&CK has 15 tactics since v19 (April 2026), which split Defense Evasion into Stealth and Defense Impairment. The list runs from Reconnaissance and Resource Development through Initial Access, Execution, Persistence, Privilege Escalation, Stealth, Defense Impairment, Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration, and Impact. Check attack.mitre.org for the current version before citing numbers. Use it to ask coverage questions: "which tactics have zero detections?"
+**ATT&CK** is a knowledge base, not a process. It organizes behavior into **tactics** (the goal) and **techniques** (the method), with sub-techniques, real procedures, detections, mitigations, and tracked groups and software. Enterprise ATT&CK has 15 tactics as of v19 (April 2026), which split Defense Evasion into Stealth and Defense Impairment; v20 (October 2026) keeps the 15 tactics. Check [attack.mitre.org](https://attack.mitre.org/resources/updates/) for the current version. The list runs from Reconnaissance and Resource Development through Initial Access, Execution, Persistence, Privilege Escalation, Stealth, Defense Impairment, Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration, and Impact. Check attack.mitre.org for the current version before citing numbers. Use it to ask coverage questions: "which tactics have zero detections?"
 
 The **Diamond Model** has four vertices - adversary, capability, infrastructure, victim - plus confidence and metadata. Its value is pivoting: from a sample to the infrastructure it called home to the actor behind it.
 
@@ -192,12 +201,12 @@ The **Unified Kill Chain** keeps the progression but expands to 18 phases groupe
 ### Walking one technique: T1110 Brute Force
 
 - **Tactic:** Credential Access - the goal is usable credentials.
-- **Technique:** T1110 Brute Force, with sub-techniques `.001` Password Guessing, `.003` Password Spraying (one password across many accounts, under lockout thresholds), `.004` Credential Stuffing (breached pairs replayed at scale).
+- **Technique:** T1110 (MITRE ATT&CK technique: Brute Force) Brute Force, with sub-techniques `.001` Password Guessing, `.003` Password Spraying (one password across many accounts, under lockout thresholds), `.004` Credential Stuffing (breached pairs replayed at scale).
 - **Procedure:** a low-and-slow spray against the VPN portal from rotating addresses, one attempt per account per hour.
 - **Data sources:** IdP sign-in logs, VPN authentication logs, Windows 4625 (failed logon) and 4624 (successful logon).
-- **Detection logic:** many failures across many accounts from few or rotating sources, then a success; or a success from a new ASN right after a failure burst. Per-account thresholds miss spraying - that is the point of the technique, so you need a per-source and per-tenant view.
+- **Detection logic:** many failures across many accounts from few or rotating sources, then a success; or a success from a new ASN (Autonomous System Number) right after a failure burst. Per-account thresholds miss spraying - that is the point of the technique, so you need a per-source and per-tenant view.
 - **Mitigation:** MFA, password blocklists, smart lockout, contextual sign-in rules.
-- **Output:** a Sigma-style rule with a tuning period, covered in [07](./07-defensive-security-part-2-logs-siem-and-detection.md#detection-engineering).
+- **Output:** a Sigma-style rule with a tuning period, covered in [07](./07-defensive-security-part-2-logs-siem-and-detection.md).
 
 That walk - tactic, technique, procedure, data source, logic, mitigation - is the whole skill. The IDs are shared vocabulary.
 
@@ -224,7 +233,7 @@ Four different things get called "a standard":
 | **CIS Controls** | CIS | Prioritized, practical controls (v8) |
 | **CIS Benchmarks** | CIS | Hardening settings per product |
 
-Structure notes: **NIST CSF 2.0** added Govern to the five functions of 1.1 and is outcomes-based and technology-neutral. **NIST RMF** (SP 800-37 Rev. 2) has seven steps: Prepare, Categorize, Select, Implement, Assess, Authorize, Monitor. **CIS Controls v8** has 18 controls in implementation groups IG1, IG2, IG3, so a small organization can start at IG1. **CIS Benchmarks** are per-product configuration baselines - the "what setting" layer beneath the controls.
+Structure notes: **NIST CSF 2.0** added Govern to the five functions of 1.1 and is outcomes-based and technology-neutral. **NIST RMF** (SP 800-37 Rev. 2) has seven steps: Prepare, Categorize, Select, Implement, Assess, Authorize, Monitor. **CIS Controls v8** has 18 controls in implementation groups IG1 (CIS Controls Implementation Group 1), IG2 (CIS Controls Implementation Group 2), IG3 (CIS Controls Implementation Group 3), so a small organization can start at IG1. **CIS Benchmarks** are per-product configuration baselines - the "what setting" layer beneath the controls.
 
 ### How ISO/IEC 27001 certification actually works
 
@@ -246,9 +255,21 @@ Structure notes: **NIST CSF 2.0** added Govern to the five functions of 1.1 and 
 
 <a id="metrics"></a>
 
+### Privacy and breach notification
+
+*Concept only: no lab. Read it once, then apply it in your own lab or project.*
+
+Security controls and privacy law overlap but are not the same. Personal data needs a lawful basis, a stated purpose, and a retention limit. Three rules change the security work:
+
+- **Minimise.** Collect and keep only what you need. Logs with personal data are personal data; set a retention period for them.
+- **Know the clock.** Under GDPR, a personal-data breach must be reported to the supervisory authority within 72 hours of becoming aware of it, where feasible, and to affected people when the risk is high. US state laws and HIPAA set their own timelines. Your incident plan must name who decides and who calls the regulator.
+- **Record the decision.** Write down what happened, what data was involved, the risk assessment, and why you did or did not notify. Regulators ask for this record first.
+
+Check the current text of each law for your jurisdiction; this section explains the shape, not the legal advice.
+
 ## 11. Detection quality metrics
 
-|  | Actual positive | Actual negative |
+| | Actual positive | Actual negative |
 | --- | --- | --- |
 | **Alert says positive** | True Positive (TP) | False Positive (FP) |
 | **Alert says negative** | False Negative (FN) | True Negative (TN) |
@@ -259,7 +280,7 @@ Structure notes: **NIST CSF 2.0** added Govern to the five functions of 1.1 and 
 
 ### Worked example
 
-A SOC gets 100 alerts in a day. Ten relate to real malicious activity; the detector catches 8 and misses 2. All 90 benign events alert.
+A SOC gets 100 alerts in a day. Eight are real malicious activity; 92 are benign events that alerted. Ten real incidents happened: the detector caught 8 and missed 2.
 
 ```text
 TP = 8    FP = 92    FN = 2
@@ -281,10 +302,6 @@ Precision = 10 / 1,010 ≈ 1%
 
 A detector that is "99% accurate" is wrong about 99% of the time it fires. False positives scale with the enormous benign population, so a small error rate produces a flood. This is why a rule that looks great in a lab is unusable in production, and why prevention is often worth more than another detection.
 
-Responses: aggregate related alerts into one incident, add context before paging a human, tune on real traffic, measure precision per rule rather than globally. Track **MTTD** and **MTTR** separately - they measure speed, while precision and recall measure accuracy.
+Responses: aggregate related alerts into one incident, add context before paging a human, tune on real traffic, measure precision per rule rather than globally. Track **MTTD (Mean Time to Detect)** and **MTTR** separately - they measure speed, while precision and recall measure accuracy.
 
 **Gotcha:** you can reach 100% precision by alerting on one known-bad hash. Your recall is then approximately zero. Metrics are read as a pair.
-
----
-
-**Previous:** [Part 1](./05-security-foundations-part-1-principles-and-identity.md) · **Next:** [Part 3](./05-security-foundations-part-3-cryptography.md)

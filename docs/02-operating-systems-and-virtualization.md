@@ -13,7 +13,7 @@ Nearly every security tool runs on Linux, most corporate endpoints run Windows, 
 - Privilege escalation, persistence, and forensics are **OS-specific**. A technique that works on Linux has a Windows and a macOS cousin, and an investigator who knows only one misses evidence.
 - Logs, permissions, processes, and scheduled tasks differ by OS, so "what does normal look like" is a per-platform question.
 - A lab that is not isolated can damage your host or leak traffic to your real network.
-- Understanding hypervisors is a prerequisite for [cloud security](./08-cloud-security.md) and [malware analysis](./07-defensive-security-part-4-hunting-forensics-malware.md#malware-analysis). Every cloud instance is a VM, and every sandbox is a VM that you hope contains the sample.
+- Understanding hypervisors is a prerequisite for [cloud security](./08-cloud-security.md) and [malware analysis](./07-defensive-security-part-4-hunting-forensics-malware.md). Every cloud instance is a VM, and every sandbox is a VM that you hope contains the sample.
 
 ---
 
@@ -33,14 +33,14 @@ An operating system manages the CPU, memory, disks, and network, and decides who
 
 **Filesystems and drivers.** A filesystem maps names to data and stores permissions, timestamps, and block locations (inodes on ext4, the Master File Table on NTFS). Deleting usually removes only the name, which is why disk imaging recovers data. Drivers run in kernel mode, so a driver bug is a full compromise.
 
-**Boot.** Firmware, then bootloader, then kernel, then the first user process (`systemd`, `launchd`, or `smss.exe` then `wininit.exe`). Every stage is a target. [01](./01-fundamental-it-skills.md#what-happens-from-power-button-to-login-prompt) covers the chain and its controls.
+**Boot.** Firmware, then bootloader, then kernel, then the first user process (`systemd`, `launchd`, or `smss.exe` then `wininit.exe`). Every stage is a target. [01](./01-fundamental-it-skills.md) covers the chain and its controls.
 
 ### Windows
 
 | Concept | Where to look | Notes |
 | --- | --- | --- |
 | Users/groups | Local Users and Groups, `whoami /groups` | Administrators, Users, SYSTEM |
-| Permissions | NTFS ACLs, `icacls` | Inheritance matters; check effective access ([section 5](#permissions)) |
+| Permissions | NTFS ACLs, `icacls` | Inheritance matters; check effective access (section 5 below) |
 | Processes | Task Manager, `Get-Process` | Look for unusual parent/child relationships |
 | Services | `services.msc`, `Get-Service` | Service accounts are privilege targets |
 | Logs | Event Viewer, `Get-WinEvent` | Security, System, Application, Sysmon |
@@ -74,7 +74,7 @@ An `HKCU` Run entry needs no administrator rights and leaves no startup-folder f
 
 A **service** is configured under `HKLM\SYSTEM\CurrentControlSet\Services\<name>` (`ImagePath` is the binary, `ObjectName` the account). Service accounts are targets because they often hold more rights than the users who can reconfigure them. The classic escalation is a service binary in a user-writable folder, or an unquoted path with spaces (`C:\Program Files\My App\svc.exe` tries `C:\Program.exe` first).
 
-At logon Windows builds an **access token** (user SID, group SIDs, privileges, integrity level). Access checks use the token, which is why group changes need a new logon. Integrity levels (Low, Medium, High, System) add a second gate with a no-write-up rule. UAC gives an administrator a filtered Medium token by default; "Run as administrator" creates the High token.
+At logon Windows builds an **access token** (user SID (Security Identifier), group SIDs, privileges, integrity level). Access checks use the token, which is why group changes need a new logon. Integrity levels (Low, Medium, High, System) add a second gate with a no-write-up rule. UAC (User Account Control) gives an administrator a filtered Medium token by default; "Run as administrator" creates the High token.
 
 #### Event Log channels
 
@@ -118,7 +118,7 @@ find / -perm -4000 -type f 2>/dev/null   # SUID files
 
 **Everything is a file, and `/proc` is the kernel's window.** Each PID directory exposes `cmdline`, `environ`, `exe`, `cwd`, `fd/`, `maps`, and `status`. A `/proc/<pid>/exe` link ending in `(deleted)` means the binary was unlinked while running, a common malware trick. `maps` shows injected shared objects that `ls` never lists.
 
-**Processes and signals.** `fork()` copies a process and `execve()` replaces its program. Look at PPID chains, not just names: an `sshd` whose parent is a web server is not sshd. `SIGTERM` asks politely; `SIGKILL` cannot be caught.
+**Processes and signals.** `fork()` copies a process and `execve()` replaces its program. Look at PPID (Parent Process ID) chains, not just names: an `sshd` whose parent is a web server is not sshd. `SIGTERM` asks politely; `SIGKILL` cannot be caught.
 
 **systemd.** PID 1 reads **units**: `.service` (daemon), `.socket`, `.timer` (cron replacement), `.target` (runlevel-like group). Overrides in `/etc/systemd/system` win over package units. `systemctl enable` only symlinks a unit to start at boot; `start` runs it now. A running but not enabled malicious unit dies at reboot; an enabled one waits. Systemd persists easily: a file write plus one `enable`.
 
@@ -151,7 +151,7 @@ log show --last 1h --predicate 'eventMessage contains "sudo"'
 ls -la ~/Library/LaunchAgents
 ```
 
-**Differences from Linux.** macOS is Darwin: the XNU kernel (Mach plus BSD). Commands behave like FreeBSD, not GNU. There is no `/proc`; use `ps`, `lsof`, and `log`. `dscl` is the account source of truth, not `/etc/passwd`.
+**Differences from Linux.** macOS is Darwin: the XNU (X is Not Unix) kernel (Mach plus BSD). Commands behave like FreeBSD, not GNU (GNU's Not Unix). There is no `/proc`; use `ps`, `lsof`, and `log`. `dscl` is the account source of truth, not `/etc/passwd`.
 
 **launchd** replaces `init`, `cron`, and `inetd`. Where a job's plist lives decides what it can do:
 
@@ -165,7 +165,7 @@ A user LaunchAgent is the classic user-level persistence: no admin password, sur
 
 **Privacy and integrity controls.** **TCC** gates camera, microphone, screen recording, Full Disk Access, and Accessibility. It is separate from POSIX permissions, so running as your user does not grant access to Documents. **Accessibility** grants let an app send keystrokes, which is effective control of the session. **SIP** restricts even root from `/System`, `/usr` (except `/usr/local`), and unsigned kernel extensions, so "we got root" is a smaller win than on Linux. **Gatekeeper** checks signatures and notarization on first launch. A signature proves who built the app; notarization adds an automated malware scan. Neither proves the app is safe.
 
-**Secure Enclave.** Apple Silicon (and T2) Macs hold the FileVault wrapping keys in hardware, so an SSD read elsewhere yields ciphertext. When the machine is running and unlocked, the lock screen is the protection.
+**Secure Enclave.** Apple Silicon (and the Apple T2 security chip) Macs hold the FileVault wrapping keys in hardware, so an SSD read elsewhere yields ciphertext. When the machine is running and unlocked, the lock screen is the protection.
 
 ```bash
 csrutil status                                   # SIP enabled?
@@ -178,6 +178,7 @@ dscl . -read /Groups/admin GroupMembership       # who is an admin
 ```
 
 **Study goal:** for any task ("find what is listening on port 443", "who logged in recently", "make a script run at boot"), know the Windows, Linux, and macOS answer.
+
 ---
 
 <a id="installation-and-configuration"></a>
@@ -188,17 +189,17 @@ Install each OS at least once in a VM. The install is where you make the decisio
 
 ### Partitioning and disk layout
 
-Modern PCs use **GPT** rather than the old MBR: over 2 TB per disk, up to 128 partitions by default, and a backup copy of the table at the end of the disk. A typical UEFI layout is an **ESP** (100-512 MB, FAT32, holding bootloaders and shared by every OS), a 16 MB Microsoft Reserved partition, a 60+ GB NTFS Windows volume, a recovery partition, a Linux root of 20+ GB, an optional separate `/home`, and swap. A separate `/home` lets you reinstall without touching data and apply different mount options.
+Modern PCs use **GPT** rather than the old MBR (Master Boot Record): over 2 TB per disk, up to 128 partitions by default, and a backup copy of the table at the end of the disk. A typical UEFI layout is an **ESP** (100-512 MB, FAT32, holding bootloaders and shared by every OS), a 16 MB Microsoft Reserved partition, a 60+ GB NTFS Windows volume, a recovery partition, a Linux root of 20+ GB, an optional separate `/home`, and swap. A separate `/home` lets you reinstall without touching data and apply different mount options.
 
-**Encryption** protects data at rest. **LUKS** encrypts a Linux block device with dm-crypt: a LUKS2 header holds keyslots, your passphrase unlocks a master key, and that key decrypts the volume. Back up the header (`cryptsetup luksHeaderBackup`) - if it is destroyed, the data is unrecoverable even with the passphrase. **BitLocker** encrypts Windows volumes with AES-XTS and a key protector that can be TPM-only (transparent unlock), TPM+PIN (pre-boot secret), or a recovery password; save the recovery key before changing firmware or moving a disk. **FileVault** wraps the macOS volume key with the Secure Enclave and a user password. All three protect a powered-off machine and do nothing against malware running as your user.
+**Encryption** protects data at rest. **LUKS** encrypts a Linux block device with dm-crypt: a LUKS2 (Linux Unified Key Setup, version 2) header holds keyslots, your passphrase unlocks a master key, and that key decrypts the volume. Back up the header (`cryptsetup luksHeaderBackup`) - if it is destroyed, the data is unrecoverable even with the passphrase. **BitLocker** encrypts Windows volumes with AES-XTS and a key protector that can be TPM-only (transparent unlock), TPM+PIN (pre-boot secret), or a recovery password; save the recovery key before changing firmware or moving a disk. **FileVault** wraps the macOS volume key with the Secure Enclave and a user password. All three protect a powered-off machine and do nothing against malware running as your user.
 
 ### UEFI versus BIOS, and Secure Boot
 
-**Legacy BIOS** reads the first 512 bytes of the disk and executes whatever is there, with no concept of signatures. **UEFI** is a small operating system that understands GPT, FAT32, network boot, and signature verification, and stores boot entries in NVRAM. **Secure Boot** verifies each boot component against a database before running it. The keys are **PK** (platform key, the root of trust), **KEK** (key exchange keys), **db** (allowed signatures), and **dbx** (revoked signatures). Firmware verifies the bootloader against `db`, the bootloader verifies the kernel, and so on. To boot a self-signed kernel or driver you either enroll your own key (`mokutil` on many distributions) or disable Secure Boot, and disabling it removes the boot-chain guarantee for every OS on the machine. Secure Boot stops bootkits and evil-maid attacks; it does not check your applications.
+**Legacy BIOS** reads the first 512 bytes of the disk and executes whatever is there, with no concept of signatures. **UEFI** is a small operating system that understands GPT, FAT32, network boot, and signature verification, and stores boot entries in NVRAM. **Secure Boot** verifies each boot component against a database before running it. The keys are **PK** (platform key, the root of trust), **KEK (Key Exchange Key)** (key exchange keys), **db** (allowed signatures), and **dbx** (revoked signatures). Firmware verifies the bootloader against `db`, the bootloader verifies the kernel, and so on. To boot a self-signed kernel or driver you either enroll your own key (`mokutil` on many distributions) or disable Secure Boot, and disabling it removes the boot-chain guarantee for every OS on the machine. Secure Boot stops bootkits and evil-maid attacks; it does not check your applications.
 
 ### Time synchronization
 
-NTP looks like housekeeping and is load-bearing. **Log correlation** depends on comparable timestamps, and hosts that drift by minutes produce timelines that are quietly wrong. **Kerberos** rejects tickets whose clock skew exceeds policy (5 minutes by default), so a wrong clock is a login outage. **TLS** certificates have validity windows, so a clock set to 2019 makes everything look expired. And in **forensics**, file timestamps are evidence - an attacker who can set the clock can make events appear out of order. Check with `w32tm /query /status`, `timedatectl`, or `sntp -sS time.apple.com`.
+NTP looks like housekeeping and is load-bearing. **Log correlation** depends on comparable timestamps, and hosts that drift by minutes produce timelines that are quietly wrong. **Kerberos** (a ticket-based login protocol for Windows domains, explained in [05](./05-security-foundations-part-1-principles-and-identity.md)) rejects tickets whose clock skew exceeds policy (5 minutes by default), so a wrong clock is a login outage. **TLS** certificates have validity windows, so a clock set to 2019 makes everything look expired. And in **forensics**, file timestamps are evidence - an attacker who can set the clock can make events appear out of order. Check with `w32tm /query /status`, `timedatectl`, or `sntp -sS time.apple.com`.
 
 ### Writing a build baseline
 
@@ -214,7 +215,7 @@ Tools: Sysmon 15.x (config: sysmon-lab.xml), Firefox, 7-Zip
 Snapshot: "baseline-clean"
 ```
 
-That note becomes the input to hardening in [07](./07-defensive-security-part-1-detection-and-hardening.md#hardening-concepts), the reference for "known good" during incident response, and the difference list when something breaks.
+That note becomes the input to hardening in [07](./07-defensive-security-part-1-detection-and-hardening.md), the reference for "known good" during incident response, and the difference list when something breaks.
 
 ---
 
@@ -230,7 +231,7 @@ You do not need to memorize release history. You do need to know:
 
 Support windows are where people get it wrong. a Windows client feature release gets 24 months of servicing on Home and Pro, and 36 months on Enterprise and Education; Windows Server gets five years mainstream plus five extended, Linux distributions range from 9 months to 5 years depending on release model, and macOS gets about three years of security updates. An out-of-support machine will never receive a fix for the next vulnerability, so the only remediation is replacement.
 
-Version differences also change what you can test. SMBv1 disabled by default changes which exploits work. PowerShell 5.1 versus 7 changes logging. A kernel with KASLR and SMEP changes which privilege escalation techniques succeed. Recording `uname -a`, `sw_vers`, or `winver` in every lab note costs ten seconds and prevents a class of "it worked yesterday" confusion.
+Version differences also change what you can test. SMBv1 disabled by default changes which exploits work. PowerShell 5.1 versus 7 changes logging. A kernel with KASLR (Kernel Address Space Layout Randomization) and SMEP (Supervisor Mode Execution Prevention) changes which privilege escalation techniques succeed. Recording `uname -a`, `sw_vers`, or `winver` in every lab note costs ten seconds and prevents a class of "it worked yesterday" confusion.
 
 ---
 
@@ -310,7 +311,7 @@ and gets a root shell, because `/bin/sh -p` preserves the effective UID instead 
 
 ### Windows: ACL ordering and effective access
 
-Every Windows object has a security descriptor with a **DACL** of **ACEs**, each granting or denying rights (`Read`, `Write`, `Execute`, `Delete`, `ChangePermissions`, `TakeOwnership`, `FullControl`) to a SID. Evaluation order is explicit deny, explicit allow, inherited deny, inherited allow; the first matching ACE for a requested right decides it. Walk through a real `icacls` output:
+Every Windows object has a security descriptor with a **DACL** of **ACEs**, each granting or denying rights (`Read`, `Write`, `Execute`, `Delete`, `ChangePermissions`, `TakeOwnership`, `FullControl`) to a SID (Security Identifier). Evaluation order is explicit deny, explicit allow, inherited deny, inherited allow; the first matching ACE for a requested right decides it. Walk through a real `icacls` output:
 
 ```text
 C:\Shared\payroll.txt CONTOSO\alice:(R)
@@ -369,7 +370,7 @@ rm -i file
 
 The `-i` variants prompt before overwriting or deleting, which matters because `rm` has no trash can and `mv` silently replaces the destination. Windows equivalents are `New-Item`, `Get-Content`, `Add-Content`, `Remove-Item`, and `Copy-Item`, with `-WhatIf` as the dry run.
 
-Troubleshooting sequence on any OS: **identify → theory → test → fix → verify → document** (from [01](./01-fundamental-it-skills.md#troubleshooting)). The shell makes each step repeatable. The OS-specific part is where you look: `dmesg` and `journalctl -xe` on Linux, the System channel on Windows, `log show` on macOS. In every case read the first error, not the last - later errors are usually consequences.
+Troubleshooting sequence on any OS: **identify → theory → test → fix → verify → document** (from [01](./01-fundamental-it-skills.md)). The shell makes each step repeatable. The OS-specific part is where you look: `dmesg` and `journalctl -xe` on Linux, the System channel on Windows, `log show` on macOS. In every case read the first error, not the last - later errors are usually consequences.
 
 ---
 
@@ -377,7 +378,7 @@ Troubleshooting sequence on any OS: **identify → theory → test → fix → v
 
 ## 8. Common commands
 
-These appear again in [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#troubleshooting-tools) and [07](./07-defensive-security-part-3-incident-response-and-intel.md#incident-response-tools), so learn them here once. For each, know what it asks the system, not just what it prints.
+These appear again in [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md) and [07](./07-defensive-security-part-3-incident-response-and-intel.md), so learn them here once. For each, know what it asks the system, not just what it prints.
 
 | Command | What it actually queries | Example |
 | --- | --- | --- |
@@ -424,9 +425,9 @@ flowchart TB
 
 ### How hardware-assisted virtualization works
 
-Without hardware support a hypervisor had to **trap and emulate**: run the guest at reduced privilege and intercept every sensitive instruction in software, which was slow and incomplete. Intel VT-x and AMD-V added an execution mode below ring 0, often called **ring -1**. The hypervisor runs in **VMX root mode**; guests run in **VMX non-root mode** with their own rings 0-3 intact. The guest kernel still believes it is in ring 0, but a configured set of events causes a **VM exit** to the hypervisor, which emulates the operation and resumes the guest. Exits happen on operations the guest must not perform directly: writing certain control registers, executing `HLT`, accessing I/O ports, and interrupts or page faults the hypervisor wants to see.
+Without hardware support a hypervisor had to **trap and emulate**: run the guest at reduced privilege and intercept every sensitive instruction in software, which was slow and incomplete. Intel VT-x and AMD-V added an execution mode below ring 0, often called **ring -1**. The hypervisor runs in **VMX (Virtual Machine Extensions) root mode**; guests run in **VMX non-root mode** with their own rings 0-3 intact. The guest kernel still believes it is in ring 0, but a configured set of events causes a **VM exit** to the hypervisor, which emulates the operation and resumes the guest. Exits happen on operations the guest must not perform directly: writing certain control registers, executing `HLT`, accessing I/O ports, and interrupts or page faults the hypervisor wants to see.
 
-Two accelerators make it practical. **Extended Page Tables (EPT)** on Intel and **Nested Page Tables (NPT)** on AMD translate guest-virtual to guest-physical to host-physical in hardware instead of through shadow page tables. **VT-d / AMD-Vi** (an IOMMU) remaps DMA so devices can be assigned to a guest safely. The security consequence: the hypervisor is now part of the trusted computing base, and a hypervisor escape is worse than a guest compromise because it crosses the boundary that was supposed to contain the guest.
+Two accelerators make it practical. **Extended Page Tables (EPT)** on Intel and **Nested Page Tables (NPT)** on AMD translate guest-virtual to guest-physical to host-physical in hardware instead of through shadow page tables. **VT-d / AMD-Vi** (an IOMMU (Input-Output Memory Management Unit)) remaps DMA so devices can be assigned to a guest safely. The security consequence: the hypervisor is now part of the trusted computing base, and a hypervisor escape is worse than a guest compromise because it crosses the boundary that was supposed to contain the guest.
 
 ### Type 1 versus Type 2
 
@@ -458,9 +459,7 @@ This is where lab mistakes cause real damage.
 | Host-only | `192.168.56.10`, host `192.168.56.1` | No | No | Host only |
 | Internal | Whatever you assign, e.g. `10.10.10.0/24` | No | No | Other guests only |
 
-**NAT** hides the guest well. It sends from `10.0.2.15`, the hypervisor rewrites the source to your host's address and tracks the mapping, so replies return to the host and are forwarded in. On the LAN the traffic appears to come from your laptop, and nothing can initiate a connection to the guest unless you configure port forwarding. That is why NAT is the right default for a lab that needs updates but should not be attackable.
-
-**Bridged** makes the guest a full participant: it gets a DHCP lease from your router, appears in the client list, receives ARP and broadcast traffic, and can be reached by any device. A bridged malware VM can attack your real network. **Host-only** creates a private virtual network between host and guests with no route out - the standard choice for an attacker/target pair, which is why the common layout uses two adapters: NAT for updates, host-only for attack traffic. **Internal** connects guests to each other with no host interface at all, right for detonating malware, but then the guest has no internet unless you add a second adapter.
+What each mode means for a lab (which guests can reach which, and what can reach your LAN) is worked through in [Appendix A](./appendix-a-lab-setup.md), along with the modes' security trade-offs. Choose the mode before you install anything.
 
 Also check **promiscuous mode** (whether a guest can sniff traffic not addressed to it) and **MAC spoofing**; both change what an exercise can see, and both are disabled by default on some platforms.
 
@@ -476,7 +475,7 @@ Also check **promiscuous mode** (whether a guest can sniff traffic not addressed
 | --- | --- | --- |
 | VirtualBox | Type 2, free | Beginning lab, quick snapshots |
 | VMware Workstation | Type 2, paid (Player free) | Better networking/performance |
-| VMware ESXi | Type 1, free edition (single host, no vCenter management, no vMotion/HA; unsupported) | Homelab server, realistic enterprise |
+| VMware ESXi | Type 1, single host (no vCenter management, no vMotion/HA); licence terms change, so check Broadcom's current terms | Homelab server, realistic enterprise |
 | Proxmox VE | Type 1, free, Debian-based | Homelab with containers + VMs, clustering |
 | Hyper-V | Type 1, built into Windows Pro | Windows-centric environments |
 | UTM / Parallels | Type 2 | macOS hosts, Apple Silicon |
@@ -485,7 +484,7 @@ Hyper-V confuses people: it is a Type 1 hypervisor that ships with Windows and r
 
 ### Containers are not small VMs
 
-A **container** packages an application with its dependencies and runs it on the host kernel. There is no guest kernel, no virtual hardware, and no boot. Isolation comes from **namespaces** (separate views of PIDs, mounts, network, hostname, IPC, user IDs), **cgroups** (CPU, memory, and I/O limits that stop one container starving the host), and **capabilities, seccomp, and LSM profiles** that restrict syscalls.
+A **container** packages an application with its dependencies and runs it on the host kernel. There is no guest kernel, no virtual hardware, and no boot. Isolation comes from **namespaces** (separate views of PIDs, mounts, network, hostname, IPC (Inter-Process Communication), user IDs), **cgroups** (CPU, memory, and I/O limits that stop one container starving the host), and **capabilities, seccomp, and LSM (Linux Security Module) profiles** that restrict syscalls.
 
 | | VM | Container |
 | --- | --- | --- |
@@ -497,7 +496,7 @@ A **container** packages an application with its dependencies and runs it on the
 
 The security difference is the kernel. A container escape is a kernel vulnerability or a misconfiguration - a privileged container, a mounted Docker socket, a host path bind-mounted in, or `--cap-add SYS_ADMIN` - and once out, the attacker is on the host with whatever privileges the container had. That is why untrusted code (malware, hostile build jobs) belongs in a VM, and why "we use containers, so it is isolated" is a claim to test rather than accept.
 
-See [Appendix A](./appendix-a-lab-setup.md) for a concrete build, including the [network mode](./appendix-a-lab-setup.md#network-modes) choices.
+See [Appendix A](./appendix-a-lab-setup.md) for a concrete build, including the [network mode](./appendix-a-lab-setup.md) choices.
 
 ---
 
@@ -505,11 +504,14 @@ See [Appendix A](./appendix-a-lab-setup.md) for a concrete build, including the 
 
 ### Lab 2.1 - Three-VM lab
 
+*Status: untested. Steps are written from the docs and have not been run.*
+
 1. Install VirtualBox or Proxmox.
 2. Create:
    - **Kali Linux** (attacker), 4 GB RAM, 50 GB disk.
    - **Ubuntu Server** (target), 2 GB RAM, 25 GB disk.
    - **Windows evaluation** (enterprise target), 4 GB RAM, 80 GB disk (Windows 11 requires at least 64 GB).
+   Together these need about 10 GB RAM and 155 GB disk. On an 8 GB host, start one VM at a time; 16 GB is the comfortable size (see [Appendix A](./appendix-a-lab-setup.md)).
 3. For each: enable NAT for internet, add a host-only/inner network for lab traffic.
 4. Take a clean snapshot named `baseline`.
 
@@ -518,6 +520,8 @@ See [Appendix A](./appendix-a-lab-setup.md) for a concrete build, including the 
 **What good looks like:** every VM has two adapters with clearly different addresses (`10.0.2.x` for NAT, `192.168.56.x` for host-only), the table matches what `ip a` and `ipconfig` report, and the snapshot exists before any tool is installed. If you cannot say which adapter carries your attack traffic, you are not ready to run one.
 
 ### Lab 2.2 - Permission experiment
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 On the Linux guest:
 
@@ -530,13 +534,15 @@ chmod 644 secret.txt
 sudo -u nobody cat secret.txt        # should work
 ```
 
-Then on Windows: create a folder, remove inheritance, deny a user, and verify with `whoami`.
+Then on Windows: create a folder, remove inheritance, deny a user, and verify with `icacls <folder>` and `Get-Acl`. `whoami` only shows who you are, not what you can access, so also sign in as the denied user and try to open the folder.
 
 **Deliverable:** explain why each result happened.
 
-**What good looks like:** your explanation names the specific bits or ACEs involved ("other has no read bit, so the open fails with EACCES" rather than "permissions were wrong"), and on Windows you can predict the result before running the command.
+**What good looks like:** your explanation names the specific bits or ACEs involved ("other has no read bit, so the open fails with EACCES (Permission denied)" rather than "permissions were wrong"), and on Windows you can predict the result before running the command.
 
 ### Lab 2.3 - Command relay
+
+*Status: untested. Steps are written from the docs and have not been run.*
 
 For each command in the table above, run the Linux and Windows variant (where it exists) and save the output. You will use this file as a personal cheat sheet.
 
@@ -552,7 +558,7 @@ For each command in the table above, run the Linux and Windows variant (where it
 - Mixing lab and personal browser profiles, credentials, or SSH keys.
 - Assuming a VM is "safe by default" - check network mode, shared folders, and clipboard sharing.
 - Treating a snapshot as a backup. It lives on the same disk and dies with it.
-- Reading `icacls` output as a list of grants and forgetting that a deny earlier in the list overrides them.
+- Reading `icacls` output as a list of grants and forgetting that an explicit deny overrides an allow wherever it sits in the list.
 - Assuming root or SYSTEM means unrestricted access, when SELinux, AppArmor, integrity levels, or SIP may still refuse.
 
 ---
@@ -587,7 +593,7 @@ For each command in the table above, run the Linux and Windows variant (where it
 - [ ] esxi
 - [ ] proxmox
 
-**Troubleshooting tools (first pass; deep dive in [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md#troubleshooting-tools))**
+**Troubleshooting tools (first pass; deep dive in [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md))**
 
 - [ ] Packet Sniffers
 - [ ] Port Scanners
@@ -605,7 +611,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [VirtualBox user manual](https://www.virtualbox.org/manual/)
 
 ---
-
----
-
-**Previous:** [01 Fundamental IT Skills](./01-fundamental-it-skills.md) · **Next:** [03 - Networking Knowledge](./03-networking-knowledge.md)

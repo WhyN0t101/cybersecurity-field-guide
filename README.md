@@ -10,7 +10,7 @@
 
 <p align="center">
   <b>A self-study field guide to cyber security.</b><br>
-  It explains <i>how things work</i>, how they fail, and what stops the failure. 
+  It explains <i>how things work</i>, how they fail, and what stops the failure.
 </p>
 
 <p align="center">
@@ -18,6 +18,7 @@
   <a href="./docs/topic-index.md">Topic index</a> ·
   <a href="./docs/appendix-c-glossary.md">Glossary</a> ·
   <a href="./docs/appendix-e-acronyms.md">Acronyms</a> ·
+  <a href="./docs/appendix-g-self-test.md">Self-test</a> ·
   <a href="./CONTRIBUTING.md">Contribute</a>
 </p>
 
@@ -64,7 +65,6 @@ Labs are **optional**. A topic counts as understood when you can explain it in y
 | 03 | [Networking](./docs/03-networking-knowledge.md) | OSI, IP and subnetting, DNS/DHCP/NAT, protocols, TLS, troubleshooting |
 | 04 | [Certifications & practice](./docs/04-certifications-and-deliberate-practice.md) | Cert paths, CTFs, deliberate practice |
 | 05 | [Security foundations](./docs/05-security-foundations.md) | CIA, authentication, zero trust, risk, backups, frameworks, metrics |
-| 05 P3 | [Cryptography (part 3 of 4)](./docs/05-security-foundations-part-3-cryptography.md) | Hashing, KDFs, modes, key exchange, signatures, certificates |
 | 06 | [Offensive security](./docs/06-offensive-security.md) | Rules of engagement, attack types, web attacks, privilege escalation, malware |
 | 07 | [Defensive security](./docs/07-defensive-security.md) | Detection, logs, SIEM, incident response, forensics, threat intel |
 | 08 | [Cloud security](./docs/08-cloud-security.md) | Shared responsibility, IAM, storage, IaC, AWS / Azure / GCP |
@@ -77,9 +77,10 @@ Labs are **optional**. A topic counts as understood when you can explain it in y
 | D | [Detection query syntax](./docs/appendix-d-query-syntax.md) | SPL and KQL side by side |
 | E | [Acronyms](./docs/appendix-e-acronyms.md) | Every acronym in the guide, expanded |
 | F | [Lab ladder](./docs/appendix-f-lab-ladder.md) | Labs in three levels, by track |
+| G | [Self-test](./docs/appendix-g-self-test.md) | 60 questions with answers, by chapter |
 | – | [Topic index](./docs/topic-index.md) | Every subtopic, mapped to its section |
 
-Chapters 03, 06, 07, 08 and 09 are split into parts, and chapter 05 has a cryptography part. Each chapter page lists its parts.
+Chapters 03, 05, 06, 07, 08 and 09 are split into parts. Each chapter page lists its parts.
 
 ---
 
@@ -87,11 +88,11 @@ Chapters 03, 06, 07, 08 and 09 are split into parts, and chapter 05 has a crypto
 
 | Target role | Read | Then build |
 | --- | --- | --- |
-| SOC analyst / incident responder | [07](./docs/07-defensive-security.md), [05](./docs/05-security-foundations.md) | Home SOC and an IR report ([Capstone 1](./docs/11-capstone-projects.md#capstone-1---home-soc)) |
-| Penetration tester / red team | [06](./docs/06-offensive-security.md), [09](./docs/09-programming-for-security.md) | Web app pentest report ([Capstone 2](./docs/11-capstone-projects.md#capstone-2---web-application-penetration-test)) |
+| SOC analyst / incident responder | [07](./docs/07-defensive-security.md), [05](./docs/05-security-foundations.md) | Home SOC and an IR report ([Capstone 1](./docs/11-capstone-projects.md)) |
+| Penetration tester / red team | [06](./docs/06-offensive-security.md), [09](./docs/09-programming-for-security.md) | Web app pentest report ([Capstone 2](./docs/11-capstone-projects.md)) |
 | Application security | [09](./docs/09-programming-for-security.md), [06](./docs/06-offensive-security.md) | Secure code review and a SAST pipeline |
-| Cloud security | [08](./docs/08-cloud-security.md), [09](./docs/09-programming-for-security.md) | Cloud misconfiguration audit ([Capstone 4](./docs/11-capstone-projects.md#capstone-4---cloud-misconfiguration-audit)) |
-| Malware analyst / forensics | [07](./docs/07-defensive-security.md), [06](./docs/06-offensive-security.md) | Malware analysis report ([Capstone 3](./docs/11-capstone-projects.md#capstone-3---malware-analysis-report)) |
+| Cloud security | [08](./docs/08-cloud-security.md), [09](./docs/09-programming-for-security.md) | Cloud misconfiguration audit ([Capstone 4](./docs/11-capstone-projects.md)) |
+| Malware analyst / forensics | [07](./docs/07-defensive-security.md), [06](./docs/06-offensive-security.md) | Malware analysis report ([Capstone 3](./docs/11-capstone-projects.md)) |
 | GRC / risk / audit | [05](./docs/05-security-foundations.md) | Risk register and control mapping |
 
 ---
@@ -116,7 +117,7 @@ Read one section at a time. Explain it back in two sentences. Write a five-minut
 - `- [x]` you can explain the concept in your own words, including how it works and why it matters
 - Add a `📓` note next to items you have written a note or writeup for
 
-Labs are optional practice. A topic counts as understood once you can explain it; you do not need a lab to tick a box. The [topic index](./docs/topic-index.md) is the flattened checklist (about 336 checkboxes, including group headings).
+Labs are optional practice. A topic counts as understood once you can explain it; you do not need a lab to tick a box. The [topic index](./docs/topic-index.md) is the flattened checklist (about 337 checkboxes, including group headings).
 
 ---
 
@@ -127,30 +128,34 @@ Labs are optional practice. A topic counts as understood once you can explain it
 ├── README.md              this page
 ├── CONTRIBUTING.md        how to change or add content
 ├── CHANGELOG.md           what changed, and when
+├── LICENSE                CC BY-SA 4.0, for the prose
+├── LICENSE-MIT            MIT, for tools/
 ├── assets/                SVG graphics used by this page
 ├── docs/                  the guide: chapters, parts, appendices, topic index
 ├── tools/
-│   └── check_links.py     checks internal links and anchors
-└── .snapshot/             example.com JSON snapshots used for maintenance
+│   ├── check_links.py     checks internal links, anchors, and images
+│   ├── check_terms.py     checks acronym and glossary coverage
+│   └── term-allowlist.txt deliberate exceptions for the term checker
 ```
 
-Check the links before you commit:
+Check the links and terms before you commit:
 
 ```bash
 python tools/check_links.py
+python tools/check_terms.py
 ```
 
 ---
 
 ## Ethics and scope
 
-Everything here assumes **authorized lab environments or systems you own**. The offensive chapters state rules of engagement on purpose: see [06 - Rules of engagement](./docs/06-offensive-security-part-1-attacks-and-web.md#rules-of-engagement). Never scan, probe, or exploit systems you do not own or have written permission to test.
+Everything here assumes **authorized lab environments or systems you own**. The offensive chapters state rules of engagement on purpose: see [06 - Rules of engagement](./docs/06-offensive-security-part-1-attacks-and-web.md). Never scan, probe, or exploit systems you do not own or have written permission to test.
 
 ---
 
 ## Status and maintenance
 
-- **Checked:** internal links and anchors (`tools/check_links.py`). The main factual claims were checked against current vendor sources in late 2026.
+- **Checked:** internal links, anchors, and images (`tools/check_links.py`); acronym and glossary coverage (`tools/check_terms.py`); Markdown lint (`markdownlint-cli2`). Vendor-sourced figures (prices, exam codes, dates, licence terms) are tracked in [the fact register](./docs/facts.md) with a status and a check date; rows marked `unverified` or `blocked` have not been re-checked.
 - **Not yet checked:** lab steps on current OS builds, and the mermaid diagrams in every renderer. The open list is in [CHANGELOG](./CHANGELOG.md).
 
 To update: review each chapter against current products and standards, fix what changed, run the link checker, and add a CHANGELOG entry.
@@ -160,5 +165,9 @@ To update: review each chapter against current products and standards, fix what 
 ## Contributing
 
 Corrections, outdated versions, and clearer explanations are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md) first.
+
+## License
+
+The prose in `docs/` and the root Markdown files is licensed under [CC BY-SA 4.0](./LICENSE). The scripts in `tools/` are licensed under the [MIT License](./LICENSE-MIT). You may reuse and adapt the text with attribution and share-alike; you may reuse the code with attribution.
 
 **Next:** [00 - How to use this guide](./docs/00-how-to-use-this-guide.md)

@@ -10,6 +10,17 @@ You have now seen the whole map. This chapter turns that map into a job target, 
 
 "Cyber security" is not one job. Hiring teams hire for a lane: SOC analyst, penetration tester, cloud security engineer, AppSec engineer, incident responder, GRC analyst. Your preparation should look like that lane.
 
+## Learning outcomes
+
+By the end of this chapter you should be able to:
+
+- Choose a target role and explain why it fits your skills and interests.
+- Score yourself against the skill matrix and set a monthly target.
+- Turn lab work into resume bullets, portfolio artifacts, and STAR stories.
+- Read a job posting and decide which requirements are real must-haves.
+- Ask an interviewer questions that reveal what the job is actually like.
+- Plan your first 90 days in a security role.
+
 ---
 
 <a id="role-tracks"></a>
@@ -18,7 +29,7 @@ You have now seen the whole map. This chapter turns that map into a job target, 
 
 | Role | Day-to-day | Core chapters | First cert | Portfolio proof |
 | --- | --- | --- | --- | --- |
-| SOC Analyst | Alerts, triage, escalation, reports | [05](./05-security-foundations.md), [07](./07-defensive-security.md) | Security+; then BTL1, PSAA or CDSA for practical proof (see [04](./04-certifications-and-deliberate-practice.md#practical-blue-team-certifications-soc-and-detection)) | Home SOC dashboard + IR report |
+| SOC Analyst | Alerts, triage, escalation, reports | [05](./05-security-foundations.md), [07](./07-defensive-security.md) | Security+; then BTL1, PSAA or CDSA for practical proof (see [04](./04-certifications-and-deliberate-practice.md)) | Home SOC dashboard + IR report |
 | Incident Responder | Scoping, containment, forensics | [03](./03-networking-knowledge.md), [07](./07-defensive-security.md) | Security+, GCFA later | Tabletop + memory/disk report |
 | Penetration Tester | Scoped assessments, exploitation, reporting | [06](./06-offensive-security.md), [09](./09-programming-for-security.md) | OSCP (later), Security+ | Pentest report + 10 writeups |
 | Application Security Engineer | Code review, SAST/DAST, threat modeling | [09](./09-programming-for-security.md), [06](./06-offensive-security.md) | GWAPT later | Secure code review + pipeline |
@@ -152,7 +163,7 @@ Every artifact should have a date, an environment section, and what you learned.
 - How do you keep up with new vulnerabilities?
 - Describe a disagreement with a developer about a security finding.
 
-Use your lab notes from [00](./00-how-to-use-this-guide.md#note-template) as STAR stories (Situation, Task, Action, Result).
+Use your lab notes from [00](./00-how-to-use-this-guide.md) as STAR stories (Situation, Task, Action, Result).
 
 ---
 
@@ -168,6 +179,61 @@ Use your lab notes from [00](./00-how-to-use-this-guide.md#note-template) as STA
 | 4 | Reapply to best-fit roles; do mock interviews; negotiate using evidence (portfolio + certs) |
 
 Keep a spreadsheet: company, role, date applied, contact, status, feedback, follow-up date.
+
+---
+
+<a id="reading-a-job-posting"></a>
+
+## 6. How to read a job posting
+
+A posting is a wish list written by a hiring manager, not a contract. Read it in three passes.
+
+**Pass 1: separate the requirements.**
+
+| Bucket | What it looks like | What to do |
+| --- | --- | --- |
+| Must-have | A named technology the team uses daily, a clearance, a degree the employer will not waive | Apply only if you can do most of it, or can show equivalent evidence |
+| Teachable | A tool you have not used but a nearby one you have, a framework you can learn in a week | Apply, and say how you would learn it |
+| Wishlist | "10+ years" for a five-year-old product, every tool in the category, "rockstar" | Ignore the count; apply if the must-haves fit |
+
+If you meet roughly 60% of the must-haves and can demonstrate the rest through projects, apply. A job description is not a gate; it is a summary of the person the manager hopes exists.
+
+**Pass 2: read for the real job.** Named tools tell you what you will touch. "Wear many hats" usually means the team is small and processes are informal. "24/7 coverage" means shifts. "Own the security program" in a non-security company can mean you are the only security person, with no mentor. None of these is automatically bad; each changes what you will learn.
+
+**Pass 3: look for warning signs.** An unpaid multi-day take-home, a request to test a live production system before an offer, a role with no budget or executive sponsor, or a team that cannot describe what it owns are all reasons to ask harder questions.
+
+---
+
+<a id="questions-to-ask"></a>
+
+## 7. Questions to ask the interviewer
+
+The interview is also your chance to evaluate the role. Ask these before you accept.
+
+- What does this team own, and what does it explicitly not own?
+- What does on-call look like: rotation length, escalation path, and how often it pages?
+- What does success look like in six months, and who decides?
+- Which tools are in place today, and what is the biggest gap you want closed?
+- How are findings prioritized and funded when a fix competes with a product deadline?
+- What training, certification, or conference budget exists, and who approves it?
+- Why is this role open: growth, backfill, or a new function?
+- Who would mentor me in my first year?
+
+Write down the answers. A vague answer to "what does the team own" is information, not a failure of the interview.
+
+---
+
+<a id="first-90-days"></a>
+
+## 8. Your first 90 days
+
+**Days 1-30: learn before you change.** Read the policies, the incident runbooks, and the network diagram. Meet the teams you will work with: IT, development, legal, and the business owner of the systems you protect. Ask for read-only access first. Map the assets, data flows, and existing alerts. Resist the urge to prove yourself by changing things in week one.
+
+**Days 31-60: take ownership of one thing.** Pick a recurring task - alert triage, a weekly report, a patching check - and document it as a runbook. Reduce noise in one detection. Build one relationship per adjacent team. Small, visible reliability earns more trust than a dramatic project.
+
+**Days 61-90: deliver one measurable improvement.** Shorten a response step, close a recurring finding, add a detection with a tested false-positive rate, or publish a runbook someone else uses. Then ask for feedback on your first quarter and write down what you will change.
+
+Avoid three traps: heroics that hide a broken process, unexplained changes that surprise the team, and blaming the person who had the job before you. The first 90 days are for earning the right to be trusted with the next 900.
 
 ---
 
@@ -190,6 +256,9 @@ This chapter is a career layer rather than a topic block. Your completion check:
 - [ ] Built a portfolio repo with at least 5 artifacts.
 - [ ] Can answer 10 technical and 3 scenario questions without notes.
 - [ ] Have a 30-day application plan.
+- [ ] Can separate must-haves from wishlist in a job posting.
+- [ ] Have a written list of questions for the interviewer.
+- [ ] Have a first-90-days plan for the role you want.
 
 ## References
 
@@ -199,7 +268,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [CompTIA certifications](https://www.comptia.org/certifications)
 
 ---
-
----
-
-**Previous:** [09 Programming for Security](./09-programming-for-security.md) · **Next:** [11 - Capstone Projects](./11-capstone-projects.md)

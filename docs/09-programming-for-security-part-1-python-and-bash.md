@@ -4,6 +4,15 @@
 
 > Covers sections 1-3: Choosing a language, Python, Bash.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Choose a language based on the task and the target environment.
+- Write a Python script that parses input, handles errors, and sets an exit status.
+- Write a Bash script with strict mode and safe quoting.
+- Explain why a shell pipeline can fail silently and how to detect it.
+
 ---
 
 <a id="which-language"></a>
@@ -150,7 +159,7 @@ pip freeze > requirements.txt
 
 ### A complete port checker
 
-The tutorial version has no arguments, no timeout control, and prints a Python list. This is the version you would keep. Requires Python 3.10 or newer (3.9 reached end of life in October 2025).
+The tutorial version has no arguments, no timeout control, and prints a Python list. This is the version you would keep. Requires Python 3.11 or newer (3.9 reached end of life in October 2025; 3.10 in October 2026).
 
 ```python
 #!/usr/bin/env python3
@@ -161,7 +170,6 @@ import json
 import socket
 import sys
 from concurrent.futures import ThreadPoolExecutor
-
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Check TCP ports on one host.")
@@ -174,7 +182,6 @@ def parse_args() -> argparse.Namespace:
                         help="concurrent workers (default: 100)")
     parser.add_argument("--json", action="store_true", help="emit JSON")
     return parser.parse_args()
-
 
 def parse_ports(spec: str) -> list[int]:
     ports: set[int] = set()
@@ -190,12 +197,10 @@ def parse_ports(spec: str) -> list[int]:
         raise ValueError(f"port out of range: {invalid[0]}")
     return sorted(ports)
 
-
 def check_port(host: str, port: int, timeout: float) -> bool:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         sock.settimeout(timeout)
         return sock.connect_ex((host, port)) == 0
-
 
 def main() -> int:
     args = parse_args()
@@ -219,7 +224,6 @@ def main() -> int:
             print(f"{args.host}:{port} open")
         print(f"{len(open_ports)} open port(s)", file=sys.stderr)
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
@@ -254,7 +258,6 @@ PATTERN = re.compile(
     r"Failed password for (?:invalid user )?(\S+) from (\S+) port \d+"
 )
 
-
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Top failed-login sources.")
     parser.add_argument("logfile", type=Path, help="auth.log or secure")
@@ -262,7 +265,6 @@ def parse_args() -> argparse.Namespace:
                         help="rows to show (default: 10)")
     parser.add_argument("--json", action="store_true", help="emit JSON")
     return parser.parse_args()
-
 
 def main() -> int:
     args = parse_args()
@@ -289,7 +291,6 @@ def main() -> int:
             print(f"{n:6d}  {ip}")
     return 0
 
-
 if __name__ == "__main__":
     raise SystemExit(main())
 ```
@@ -308,14 +309,11 @@ Tests are how you change a script six months later without breaking it. `pip ins
 import pytest
 from scan import parse_ports
 
-
 def test_range_expands():
     assert parse_ports("22,80,8000-8002") == [22, 80, 8000, 8001, 8002]
 
-
 def test_duplicates_collapse():
     assert parse_ports("22,22,22") == [22]
-
 
 def test_out_of_range_rejected():
     with pytest.raises(ValueError):
@@ -390,9 +388,9 @@ grep -F "Failed password" /var/log/auth.log \
 sed -E 's/(password|token|secret)=[^ ]+/\1=REDACTED/g' app.conf > app.conf.redacted
 ```
 
-The `g` flag matters: without it only the first match per line is replaced. Note that GNU `sed -i` and BSD/macOS `sed -i ''` take different arguments.
+The `g` flag matters: without it only the first match per line is replaced. Note that GNU (GNU's Not Unix) `sed -i` and BSD/macOS `sed -i ''` take different arguments.
 
-**awk** - failed logins per hour, which is how you spot a brute-force burst:
+**awk** - failed logins per minute (hour and minute from the log timestamp), which is how you spot a brute-force burst:
 
 ```bash
 awk '/Failed password/ { split($0, t, ":"); print t[1] ":" t[2] }' /var/log/auth.log \
@@ -446,7 +444,7 @@ shift $((OPTIND - 1))
 [[ $# -gt 0 ]] || usage
 [[ "$timeout" =~ ^[0-9]+$ ]] || { echo "error: timeout must be an integer" >&2; exit 2; }
 
-alive=$(mktemp)
+alive=$(mktemp ./alive.XXXXXX)
 trap 'rm -f "$alive"' EXIT
 
 for host in "$@"; do
@@ -476,8 +474,4 @@ The hostname regex is input validation, not decoration: it rejects spaces, `;`, 
 
 `ping -c 1 -W "$timeout" -- "$host"` sends one probe. `--` stops a host beginning with `-` from being parsed as an option. Portability trap: on Linux `-W` is seconds, on macOS and BSD it is milliseconds, so check `man ping` before relying on the number.
 
-`mktemp` creates a unique file and `trap 'rm -f "$alive"' EXIT` removes it whether the script finishes, fails, or is interrupted. Without the trap, every Ctrl-C leaves a file behind. The final `mv` is atomic on the same filesystem, so `alive.txt` is never half-written.
-
----
-
-**Previous:** [Chapter hub](./09-programming-for-security.md) · **Next:** [Part 2](./09-programming-for-security-part-2-powershell-js-go-c.md)
+`mktemp` creates a unique file and `trap 'rm -f "$alive"' EXIT` removes it whether the script finishes, fails, or is interrupted. Without the trap, every Ctrl-C leaves a file behind. The temp file is created in the current directory (`mktemp ./alive.XXXXXX`), so the final `mv` stays on one filesystem and is atomic: `alive.txt` is never half-written. A temp file in `/tmp` can sit on a different filesystem, and then `mv` becomes a copy that is not atomic.

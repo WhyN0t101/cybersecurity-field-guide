@@ -16,6 +16,22 @@ That said, security is a practical craft. If you have the time and a safe enviro
 
 ---
 
+## Reading order
+
+Read in this order the first time. Each chapter assumes the ones before it.
+
+1. [01 Fundamental IT skills](./01-fundamental-it-skills.md): hardware, OS basics, the network in one page.
+2. [02 Operating systems and virtualization](./02-operating-systems-and-virtualization.md): permissions, processes, VMs.
+3. [03 Networking knowledge](./03-networking-knowledge.md): models, addressing, DNS, TLS. Read the five parts in order.
+4. [05 Security foundations](./05-security-foundations.md): CIA, identity, governance, cryptography. Read part 1 and part 2 before part 3.
+5. [04 Certifications and deliberate practice](./04-certifications-and-deliberate-practice.md): choose certs once you know the material.
+6. [07 Defensive security](./07-defensive-security.md): detection, logs, incident response, hunting.
+7. [06 Offensive security](./06-offensive-security.md): read after 07, so you know what the defenders see.
+8. [08 Cloud security](./08-cloud-security.md) and [09 Programming for security](./09-programming-for-security.md): in either order.
+9. [10 Specializations and career](./10-specializations-and-career.md) and [11 Capstone projects](./11-capstone-projects.md) last.
+
+Appendices are reference material: use them while you read, not as chapters.
+
 ## Minimum setup
 
 You do **not** need an expensive machine. You need:
@@ -133,7 +149,9 @@ Every core chapter has the same shape:
 
 Anchors are explicit (e.g. `#rules-of-engagement`) so the [topic index](./topic-index.md) links stay stable.
 
-Very long chapters ([03](./03-networking-knowledge.md), [06](./06-offensive-security.md), [07](./07-defensive-security.md), [08](./08-cloud-security.md), [09](./09-programming-for-security.md)) are split into numbered parts, and [05](./05-security-foundations.md) moves its cryptography section into a part of its own. The chapter page keeps the introduction, the labs, the common mistakes and the checklist, and links to each part in order.
+Very long chapters ([03](./03-networking-knowledge.md), [06](./06-offensive-security.md), [07](./07-defensive-security.md), [08](./08-cloud-security.md), [09](./09-programming-for-security.md)) are split into numbered parts, and [05](./05-security-foundations.md) is split into four parts. The chapter page keeps the introduction, the labs, the common mistakes and the checklist, and links to each part in order.
+
+Every part opens with **learning outcomes** - what you should be able to do when you finish it. When you finish a chapter, answer its questions in [Appendix G - Self-test](./appendix-g-self-test.md) before moving on. Answer first, then open the answer.
 
 ---
 
@@ -145,7 +163,7 @@ Very long chapters ([03](./03-networking-knowledge.md), [06](./06-offensive-secu
 | Tutorial hopping           | Finish a chapter's labs before opening another resource                                              |
 | No notes                   | Write the 5-minute note even when the lab "went fine"                                                |
 | Copy-pasting commands      | Type commands manually twice; read `--help` once                                                     |
-| Testing without permission | Use only your lab or written-scope targets; see [06](./06-offensive-security-part-1-attacks-and-web.md#rules-of-engagement) |
+| Testing without permission | Use only your lab or written-scope targets; see [06](./06-offensive-security-part-1-attacks-and-web.md) |
 | Cert-first ordering        | Take [04](./04-certifications-and-deliberate-practice.md) *alongside* 01-03, not instead of labs     |
 
 ---
@@ -159,14 +177,24 @@ Before you leave this chapter, you should be able to:
 - [ ] Create your notes repository and one note using the template above.
 - [ ] Write down a realistic weekly time budget and protect it.
 
+## Legal boundaries and responsible disclosure
+
+*Concept only: no lab. Read it once, then apply it in your own lab or project.*
+
+Practise only on systems you own or have written permission to test. A lab VM you built, a deliberately vulnerable app such as DVWA (Damn Vulnerable Web Application) or Juice Shop, and a cloud account you pay for and control are all fine. A company's website, a neighbour's Wi-Fi, a stranger's cloud account, and a public service you did not sign up for are not, even if the attack looks harmless. Unauthorised access is a crime in most countries, and "I was only testing" is not a defence.
+
+Before testing anything that is not your own lab, get written scope from the owner: targets, dates, allowed techniques, and a contact if something breaks. Keep that document with your notes.
+
+If you find a real vulnerability in someone else's system, stop testing, do not access more data than you need to prove the issue, and report it through their security contact, a published `security.txt`, or a coordinated-disclosure programme. Give them a reasonable time to fix it before you publish anything. Keep your write-up free of their real data, credentials, and customer details.
+
+Your portfolio should show the method and the fix. It should not contain a working exploit against a live system, a real target's address, or someone else's data.
+
 ## References
 
-Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
+Sources for the study method in this chapter.
 
-- [NIST SP 800-61 Rev. 3, incident response recommendations](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
+- [The Learning Scientists: six evidence-based learning strategies](https://www.learningscientists.org/)
+- [Retrieval Practice: a guide to test-enhanced learning](https://www.retrievalpractice.org/)
+- [OpenStax Psychology 2e, ways to enhance memory](https://openstax.org/books/psychology-2e/pages/8-4-ways-to-enhance-memory)
 
 ---
-
----
-
-**Previous:** [Guide home](../README.md) · **Next:** [01 - Fundamental IT Skills](./01-fundamental-it-skills.md)
