@@ -4,6 +4,15 @@
 
 > Covers sections 1-2: IDS and IPS, hardening concepts, email authentication.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Distinguish signature from anomaly detection and the false-positive trade-off.
+- Explain where a network sensor sees traffic and where it is blind.
+- Apply a hardening baseline to an operating system and verify the result.
+- Explain SPF, DKIM, and DMARC and the limits of each.
+
 **Why it matters.** Detection is only as good as the data behind it and the sensor that sees the traffic. This part explains what each control sees and misses, so you can read an alert critically rather than trust it.
 **Before you start:** [03 part 1](./03-networking-knowledge-part-1-models-and-addressing.md) (addresses, ports) and [03 part 5](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md) (TLS basics) make sections 1 and 3 easier.
 
@@ -237,4 +246,3 @@ _dmarc.example.com.           TXT "v=DMARC1; p=reject; rua=mailto:dmarc@example.
 ```
 
 Roll DMARC out in stages: `p=none` with reports for a few weeks, then `quarantine`, then `reject`, fixing legitimate senders at each step. Spoofed mail against your domain should fail DMARC; that failure is also your detection signal.
-

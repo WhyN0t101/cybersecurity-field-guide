@@ -10,7 +10,7 @@
 
 <p align="center">
   <b>A self-study field guide to cyber security.</b><br>
-  It explains <i>how things work</i>, how they fail, and what stops the failure. 
+  It explains <i>how things work</i>, how they fail, and what stops the failure.
 </p>
 
 <p align="center">
@@ -18,6 +18,7 @@
   <a href="./docs/topic-index.md">Topic index</a> ·
   <a href="./docs/appendix-c-glossary.md">Glossary</a> ·
   <a href="./docs/appendix-e-acronyms.md">Acronyms</a> ·
+  <a href="./docs/appendix-g-self-test.md">Self-test</a> ·
   <a href="./CONTRIBUTING.md">Contribute</a>
 </p>
 
@@ -76,6 +77,7 @@ Labs are **optional**. A topic counts as understood when you can explain it in y
 | D | [Detection query syntax](./docs/appendix-d-query-syntax.md) | SPL and KQL side by side |
 | E | [Acronyms](./docs/appendix-e-acronyms.md) | Every acronym in the guide, expanded |
 | F | [Lab ladder](./docs/appendix-f-lab-ladder.md) | Labs in three levels, by track |
+| G | [Self-test](./docs/appendix-g-self-test.md) | 60 questions with answers, by chapter |
 | – | [Topic index](./docs/topic-index.md) | Every subtopic, mapped to its section |
 
 Chapters 03, 05, 06, 07, 08 and 09 are split into parts. Each chapter page lists its parts.
@@ -131,13 +133,16 @@ Labs are optional practice. A topic counts as understood once you can explain it
 ├── assets/                SVG graphics used by this page
 ├── docs/                  the guide: chapters, parts, appendices, topic index
 ├── tools/
-│   └── check_links.py     checks internal links and anchors
+│   ├── check_links.py     checks internal links, anchors, and images
+│   ├── check_terms.py     checks acronym and glossary coverage
+│   └── term-allowlist.txt deliberate exceptions for the term checker
 ```
 
-Check the links before you commit:
+Check the links and terms before you commit:
 
 ```bash
 python tools/check_links.py
+python tools/check_terms.py
 ```
 
 ---
@@ -150,7 +155,7 @@ Everything here assumes **authorized lab environments or systems you own**. The 
 
 ## Status and maintenance
 
-- **Checked:** internal links and anchors (`tools/check_links.py`). Vendor-sourced figures (prices, exam codes, dates, licence terms) were not re-checked in this revision; verify them before relying on them.
+- **Checked:** internal links, anchors, and images (`tools/check_links.py`); acronym and glossary coverage (`tools/check_terms.py`); Markdown lint (`markdownlint-cli2`). Vendor-sourced figures (prices, exam codes, dates, licence terms) are tracked in [the fact register](./docs/facts.md) with a status and a check date; rows marked `unverified` or `blocked` have not been re-checked.
 - **Not yet checked:** lab steps on current OS builds, and the mermaid diagrams in every renderer. The open list is in [CHANGELOG](./CHANGELOG.md).
 
 To update: review each chapter against current products and standards, fix what changed, run the link checker, and add a CHANGELOG entry.

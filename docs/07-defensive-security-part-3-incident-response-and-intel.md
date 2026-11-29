@@ -4,6 +4,15 @@
 
 > Covers sections 6-9: incident response, tools, triage, threat intel.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Walk through prepare, identify, contain, eradicate, recover, and lessons learned.
+- Preserve evidence and maintain chain of custody.
+- Enrich an indicator and judge its confidence and freshness.
+- Communicate the same incident to responders, executives, and external parties.
+
 ---
 
 <a id="incident-response-process"></a>
@@ -110,6 +119,7 @@ A middle path is common: contain the *outbound* channel (block the C2 domain) wh
 ### Communicating during an incident
 
 Three audiences need three different messages from the same facts:
+
 - **Responders:** timeline, indicators, actions taken, and the owner of each open action.
 - **Executives:** impact, decisions needed from them, and the time of the next update.
 - **External parties (customers, regulators, the public):** what is confirmed, what is not yet known, and what you are doing. Legal reviews these before release.
@@ -205,7 +215,6 @@ This is why "sandbox says clean" is a data point, not a clearance.
 
 **The operational security risk of public submission.** Uploading a file to a public service is a disclosure. The file leaves your control, may contain customer data, credentials, or internal documents, and is typically shared with the service's partners and, depending on terms, other customers. It can also alert the attacker: a paid threat-intelligence account can configure rules that notify them when a matching sample appears, so submitting a unique implant can tell the adversary that you found it. Check your organization's policy, prefer a private scanning tier, strip what you can, and when in doubt, analyze in your own lab first.
 
-
 ---
 
 <a id="threat-intelligence-and-osint"></a>
@@ -256,4 +265,3 @@ You should know what the internet knows about you. This is legitimate, non-intru
 5. **Breach and paste data.** Check whether corporate credentials appear in public breach corpora, which tells you whether to force resets and enforce MFA.
 
 The output is not a list, it is a comparison: **what the internet sees versus what you think you have.** The gap is your attack surface.
-

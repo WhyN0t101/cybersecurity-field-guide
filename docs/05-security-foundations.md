@@ -120,6 +120,8 @@ Map five controls from your lab to NIST CSF functions (Identify/Protect/Detect/R
 - Defensive topics → [07](./07-defensive-security.md)
 - Handshakes → [03](./03-networking-knowledge-part-5-handshakes-storage-troubleshooting.md)
 
+**Self-test:** [Appendix G](./appendix-g-self-test.md) has questions for this chapter.
+
 ## References
 
 Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
@@ -135,4 +137,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [Microsoft Security Development Lifecycle](https://www.microsoft.com/en-us/securityengineering/sdl)
 
 ---
-

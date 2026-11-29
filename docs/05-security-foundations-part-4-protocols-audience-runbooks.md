@@ -4,6 +4,15 @@
 
 > Covers sections 13-15: secure protocols, audience, runbooks.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Name the secure replacement for a plaintext protocol.
+- Tailor the same finding for an engineer, an executive, and a regulator.
+- Write a runbook with preconditions, steps, verification, and rollback.
+- Explain why a runbook is tested, dated, and owned.
+
 ---
 
 <a id="secure-vs-unsecure-protocols"></a>
@@ -74,7 +83,6 @@ Same finding, three units: money and reputation, file and line number, obligatio
 ## 15. Runbooks and standard procedures
 
 Runbooks and playbooks are defined, with an example, in [07 part 4, section 14](./07-defensive-security-part-4-hunting-forensics-malware.md). This section covers how they fit governance: owners, review dates, and links from alerts.
-
 
 ```text
 Runbook: renew an expiring TLS certificate

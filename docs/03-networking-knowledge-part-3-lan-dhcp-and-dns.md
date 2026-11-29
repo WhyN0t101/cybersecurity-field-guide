@@ -4,6 +4,15 @@
 
 > Covers sections 6-7: LAN, MAN, WAN, WLAN, DHCP, DNS, NTP, IPAM.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Walk through the DHCP DORA exchange and say what each message carries.
+- Describe the DNS resolution path and the role of the common record types.
+- Explain why accurate time matters for logs, certificates, and authentication.
+- Identify the main DHCP and DNS attacks and the controls that reduce them.
+
 ---
 
 <a id="lan-wan"></a>
@@ -193,4 +202,3 @@ Time is not housekeeping. It is an input to authentication and to evidence:
 **IPAM** is the process and tooling that tracks which addresses, subnets, and ranges are allocated to what. It integrates with DHCP and DNS so a lease, a name, and a record agree.
 
 Without IPAM you cannot answer "what is `10.20.30.44`?" during an incident, you cannot tell whether a scanner's target range is production or a lab, and you accumulate overlapping ranges after every merger. The minimum viable version is a maintained spreadsheet with an owner per subnet; the mature version is a system that reconciles DHCP leases, DNS records, and switch ARP tables automatically. Attackers benefit from IPAM gaps directly: an unregistered address is an unmonitored address, and a stale DNS record pointing at a decommissioned host is a subdomain takeover waiting to happen.
-

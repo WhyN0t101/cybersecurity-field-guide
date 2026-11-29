@@ -134,6 +134,8 @@ Scan your lab subnet with OpenVAS/Nessus. Take the top 10 findings and rank them
 - [ ] Operating System Hardening (see [02](./02-operating-systems-and-virtualization.md))
 - [ ] Learn how Malware works and Types (see [06](./06-offensive-security-part-2-exploitation-malware-and-ai.md))
 
+**Self-test:** [Appendix G](./appendix-g-self-test.md) has questions for this chapter.
+
 ## References
 
 Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
@@ -151,4 +153,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [MITRE ATT&CK](https://attack.mitre.org)
 
 ---
-

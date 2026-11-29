@@ -4,6 +4,15 @@
 
 > Covers sections 1-3: OSI model, IP terminology, subnetting.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Name the seven OSI layers and place a protocol or device at each layer.
+- Explain encapsulation and identify the header each layer adds.
+- Convert between CIDR notation and a subnet mask, and compute the usable host range.
+- Distinguish public from private addressing and explain why NAT exists.
+
 ---
 
 <a id="osi-model"></a>
@@ -279,4 +288,3 @@ VLSM is where subnetting stops being an exam exercise and becomes design. The se
 **Why security people care:** VLANs, firewall rules, scopes, and incident scoping all depend on knowing which addresses belong together. "Is `10.20.30.44` in the server VLAN or the user VLAN?" is a question you will ask at 2 a.m., and the answer comes from the mask.
 
 **Gotcha:** a /24 has 256 addresses but 254 usable hosts, and the two unusable ones are not "reserved for the router". They are the network address (all host bits 0) and the broadcast (all host bits 1). The gateway is just one of the usable addresses that everyone agreed to point at.
-

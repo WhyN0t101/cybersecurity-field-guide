@@ -4,6 +4,15 @@
 
 > Covers sections 3-5: serverless, deployment flow, provider environments.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Explain what the provider runs and what the function owner still owns.
+- Trace a deployment from commit to running workload.
+- Identify where secrets and permissions enter the pipeline.
+- Compare the major provider environments without assuming portability.
+
 ---
 
 <a id="serverless"></a>
@@ -200,4 +209,3 @@ Learn the mechanism and the detection follows.
 **Security group exposure.** `0.0.0.0/0` on port 22, 3389, or a database port exposes the instance to the whole internet, and scanners find new listeners quickly. Allow inbound only from a load balancer or a specific security group, and use a session manager or bastion instead of open SSH. Detect with config rules for world-open ingress and port-probing findings.
 
 **Confused deputy.** A service acts in your account on someone else's behalf. Typical causes: a role whose trust policy names a service without constraining which resource may assume it, or a third-party role without an `ExternalId` condition, so another customer of that service can point it at your role. Fixes: require `ExternalId`, add `aws:SourceArn` and `aws:SourceAccount` conditions, and constrain by organization ID. Detect with `AssumeRole` events from unexpected accounts.
-

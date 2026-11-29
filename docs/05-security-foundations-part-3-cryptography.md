@@ -4,6 +4,15 @@
 
 > Covers section 12: hashing, encryption, key exchange, signatures, certificates, post-quantum.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Explain the difference between hashing, encryption, and encoding.
+- Choose symmetric or asymmetric cryptography for a given task.
+- Explain how TLS combines key exchange, certificates, and signatures.
+- Describe the post-quantum migration and which algorithms it affects.
+
 ---
 
 <a id="cryptography-basics"></a>
@@ -189,4 +198,3 @@ Most real key incidents come from stages 2 and 4: a key in a repository, or a ke
 A large quantum computer running Shor's algorithm (efficient factoring and discrete logarithms) would break RSA and elliptic-curve key exchange and signatures. Symmetric ciphers and hashes are weakened by Grover's algorithm (a quadratic speedup for brute-force search) but remain usable with larger keys (AES-256, SHA-256 or better). NIST published its first post-quantum standards in August 2024: FIPS (Federal Information Processing Standards) 203 (ML-KEM, key encapsulation), FIPS 204 (ML-DSA, signatures), and FIPS 205 (SLH-DSA, hash-based signatures).
 
 The near-term risk is "harvest now, decrypt later": traffic recorded today with long-lived secrets can be decrypted once a capable machine exists. Actions: inventory where long-lived confidentiality matters, prefer hybrid key exchange (a classical curve plus ML-KEM) where your TLS stack supports it, and track vendor support. Whether a cryptographically relevant quantum computer exists is an empirical question that changes over time; check current expert estimates rather than relying on this guide's date.
-

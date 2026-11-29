@@ -149,6 +149,8 @@ A host-only network has no real gateway, so use two lab VMs as the pair: the **v
 - [ ] Troubleshooting Tools
 - [ ] Common Commands
 
+**Self-test:** [Appendix G](./appendix-g-self-test.md) has questions for this chapter.
+
 ## References
 
 Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
@@ -160,4 +162,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [RFC 8446, TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446)
 
 ---
-

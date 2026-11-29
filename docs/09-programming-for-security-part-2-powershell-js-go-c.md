@@ -4,6 +4,15 @@
 
 > Covers sections 4-7: PowerShell, JavaScript/TypeScript, Go, C/C++.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Read a PowerShell command and identify encoded or obfuscated intent.
+- Explain the JavaScript event loop and where injection enters a Node application.
+- Write a Go program with explicit timeouts and error handling.
+- Explain a stack overflow and the protections that stop it.
+
 ---
 
 <a id="powershell"></a>
@@ -386,4 +395,3 @@ objdump -d ./vuln | grep -c 'fs:0x28'          # non-zero means a canary
 Mitigations are not a fix. They raise the cost of exploitation and turn some bugs into clean crashes, but a logic bug that writes attacker data into a function pointer still wins. The fix is the bounds check.
 
 Study safely: write deliberately buggy programs in a VM and observe crashes, then fix them. Never point these techniques at systems you do not own.
-

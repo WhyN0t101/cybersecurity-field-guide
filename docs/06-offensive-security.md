@@ -135,6 +135,8 @@ Requirements: a Windows Server VM set up as a domain controller, one Windows cli
 - [ ] Learn how Malware works and Types
 - [ ] Basics of Reverse Engineering
 
+**Self-test:** [Appendix G](./appendix-g-self-test.md) has questions for this chapter.
+
 ## References
 
 Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
@@ -150,4 +152,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [NIST SP 800-115, technical security testing guide](https://csrc.nist.gov/pubs/sp/800/115/final)
 
 ---
-

@@ -4,6 +4,15 @@
 
 > Covers sections 1-5: CIA, authentication, MFA, zero trust, defense in depth.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Define confidentiality, integrity, and availability with an example of each failure.
+- Distinguish authentication from authorization and say where each is enforced.
+- Compare authentication factor types and explain why FIDO2 resists phishing.
+- Apply least privilege, defense in depth, and segmentation to a design.
+
 ---
 
 <a id="cia-triad"></a>
@@ -126,6 +135,7 @@ Confusing identity with access is the common thread: a valid user is not automat
 OAuth 2.0 lets an application act on a user's data without the user's password. The user approves **scopes** at the authorization server, the application receives an **authorization code**, and exchanges it for a short-lived **access token** and often a long-lived **refresh token**. OpenID Connect adds an **ID token** that states who the user is. OAuth alone answers "what may this app do?"; OIDC adds "who is this?".
 
 Weak points:
+
 - **Bearer tokens** work for whoever holds them. Nothing proves the presenter is the original client.
 - **Refresh tokens** can outlive a password reset: many providers do not revoke them automatically, so a stolen one stays usable until someone revokes it.
 - **Redirect URI** mismatches let an attacker receive the authorization code.
@@ -342,4 +352,3 @@ Threat modeling asks what can go wrong before the system is built or changed. Dr
 **LINDDUN (Privacy threat model: Linkability, Identifiability, Non-repudiation, Detectability, Disclosure, Unawareness, Non-compliance)** covers privacy threats when personal data flows matter: Linking, Identifying, Non-repudiation, Detecting, Data disclosure, Unawareness, Non-compliance. Use it alongside STRIDE when you handle personal data.
 
 Practice: one diagram per trust boundary, a table of threats with a mitigation and an owner for each, and a review whenever the design changes. The output is a backlog of controls, not a document to file.
-

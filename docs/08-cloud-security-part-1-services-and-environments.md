@@ -4,6 +4,15 @@
 
 > Covers sections 1-2: service models and cloud deployment models.
 
+## Learning outcomes
+
+By the end of this part you should be able to:
+
+- Assign each control to the customer or the provider for SaaS, PaaS, and IaaS.
+- Explain the shared responsibility boundary with a concrete example.
+- Compare private, public, hybrid, and multi-cloud trade-offs.
+- Locate the identity boundary in a cloud design.
+
 ---
 
 <a id="cloud-services"></a>
@@ -129,4 +138,3 @@ Your staff exist in an on-premises directory; the cloud has its own identity sys
 **Cloud vs on-premises:** on-prem you control physical and network layers; in cloud you trade that for APIs, elasticity, and provider-managed infrastructure. Many on-prem habits (flat networks, static IPs, perimeter-only trust) translate badly. The perimeter habit is the worst: in a data center, "inside the network" meant trust. In a cloud VPC, any compromised workload is inside the network, and the only meaningful signal is the identity attached to the request.
 
 **Gotcha:** hybrid rarely means "best of both." It usually means two logging systems, two identity planes, and two change processes, and the gaps between them are where incidents live.
-

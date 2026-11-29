@@ -70,6 +70,7 @@ What good looks like: you can explain why `<script>alert(1)</script>` does nothi
 *Status: untested. Steps are written from the docs and have not been run.*
 
 Choose one:
+
 - Go: a CLI that reads a CSV of IPs and prints sorted unique values.
 - C++: a program with a deliberate buffer overflow, compiled with stack protector off in a lab VM; show the crash, then enable protections.
 
@@ -106,6 +107,8 @@ Put all scripts in a Git repo with a README, examples, and tests. This becomes e
 - [ ] Bash
 - [ ] Power Shell
 
+**Self-test:** [Appendix G](./appendix-g-self-test.md) has questions for this chapter.
+
 ## References
 
 Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
@@ -118,4 +121,3 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [GNU (GNU's Not Unix) Bash manual](https://www.gnu.org/software/bash/manual/)
 
 ---
-

@@ -688,6 +688,7 @@ Every acronym used as a term in the guide, expanded. For what a term means, see 
 | WAN | Wide Area Network |
 | WDAC | Windows Defender Application Control |
 | WEP | Wired Equivalent Privacy |
+| WHOIS | Query protocol for domain registration data (not an acronym) |
 | WIPS | Wireless Intrusion Prevention System |
 | WLAN | Wireless Local Area Network |
 | WMI | Windows Management Instrumentation |
