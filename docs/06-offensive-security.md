@@ -2,7 +2,7 @@
 
 [Previous: 05 Security Foundations](./05-security-foundations.md) · [Guide home](../README.md) · [Next: 07 Defensive Security](./07-defensive-security.md)
 
-> Topics: **Common Distros for hacking**, **Attack Types and Differences**, **Common Attacks**, **Web Based Attacks and OWASP10**, and the offensive half of **Security Skills and Knowledge**
+> Topics: **Common Distros for hacking**, **Attack Types and Differences**, **Common Attacks**, **Web Based Attacks and OWASP Top 10**, and the offensive half of **Security Skills and Knowledge**
 
 Offensive security is the discipline of thinking like an adversary **inside a legal, scoped engagement**. The goal is not "hacking" as spectacle; it is finding and proving risk before someone else does.
 
@@ -116,7 +116,7 @@ Requirements: a Windows Server VM set up as a domain controller, one Windows cli
 - [ ] Understand Common Hacking Tools
 - [ ] Understand Common Exploit Frameworks
 - [ ] Penetration Testing Rules of Engagement
-- [ ] Using tools for Unintended Purposes: LOLBAS, GTFOBINS, WADCOMS
+- [ ] Using tools for Unintended Purposes: LOLBAS, GTFOBins, WADComs
 
 **Threat & attack taxonomy**
 
@@ -130,7 +130,7 @@ Requirements: a Windows Server VM set up as a domain controller, one Windows cli
 - [ ] Evil Twin, VLAN Hopping, Deauth Attack, DNS Poisoning, Replay Attack, Rogue Access Point
 - [ ] Buffer Overflow, Memory Leak, Pass the Hash, Directory Traversal
 - [ ] Zero day
-- [ ] Web Based Attacks and OWASP10
+- [ ] Web Based Attacks and OWASP Top 10
 - [ ] Privilege Escalation
 - [ ] Learn how Malware works and Types
 - [ ] Basics of Reverse Engineering
@@ -142,8 +142,8 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [OWASP Top 10:2025](https://owasp.org/Top10/2025/)
 - [OWASP API Security Top 10](https://owasp.org/API-Security/)
 - [OWASP Top 10 for LLM (Large Language Model) Applications](https://genai.owasp.org/llm-top-10/)
-- [MITRE (MITRE Corporation) ATLAS (AI threats)](https://atlas.mitre.org)
-- [MITRE (MITRE Corporation) ATT&CK](https://attack.mitre.org)
+- [MITRE ATLAS (AI threats)](https://atlas.mitre.org)
+- [MITRE ATT&CK](https://attack.mitre.org)
 - [LOLBAS project](https://lolbas-project.github.io)
 - [GTFOBins](https://gtfobins.github.io)
 - [BloodHound documentation](https://bloodhound.specterops.io)

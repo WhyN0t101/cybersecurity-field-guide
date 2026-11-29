@@ -75,6 +75,4 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 
 ---
 
----
-
 **Guide home:** [README](../README.md) · **Glossary:** [Appendix C](./appendix-c-glossary.md)

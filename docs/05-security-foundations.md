@@ -130,7 +130,7 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 - [RFC 6749, OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749)
 - [RFC 7636, PKCE (Proof Key for Code Exchange)](https://www.rfc-editor.org/rfc/rfc7636)
 - [RFC 5280, X.509 certificates](https://www.rfc-editor.org/rfc/rfc5280)
-- [MITRE (MITRE Corporation) ATT&CK](https://attack.mitre.org)
+- [MITRE ATT&CK](https://attack.mitre.org)
 - [ISO/IEC 27001 (overview)](https://www.iso.org/standard/27001)
 - [Microsoft Security Development Lifecycle](https://www.microsoft.com/en-us/securityengineering/sdl)
 

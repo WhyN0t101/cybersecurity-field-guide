@@ -189,9 +189,11 @@ Your portfolio should show the method and the fix. It should not contain a worki
 
 ## References
 
-Authoritative sources for the main claims in this chapter. Check the current version before citing a number.
+Sources for the study method in this chapter.
 
-- [NIST SP 800-61 Rev. 3, incident response recommendations](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
+- [The Learning Scientists: six evidence-based learning strategies](https://www.learningscientists.org/)
+- [Retrieval Practice: a guide to test-enhanced learning](https://www.retrievalpractice.org/)
+- [OpenStax Psychology 2e, ways to enhance memory](https://openstax.org/books/psychology-2e/pages/8-4-ways-to-enhance-memory)
 
 ---
 

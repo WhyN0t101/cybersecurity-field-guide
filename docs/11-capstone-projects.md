@@ -96,7 +96,7 @@ Every capstone lives in your [portfolio repo](./10-specializations-and-career.md
 4. Dynamic analysis: run in sandbox, capture process tree, network connections, file/registry changes.
 5. Extract IOCs: hashes, IPs, domains, mutexes, paths.
 6. Write a YARA rule and a Sigma rule for observed behavior.
-7. Write the report with a MITRE (MITRE Corporation) ATT&CK mapping.
+7. Write the report with a MITRE ATT&CK mapping.
 
 **Deliverables:** sample hash, behavior timeline, IOC table, YARA/Sigma rules, ATT&CK mapping, report.
 
@@ -110,8 +110,6 @@ Every capstone lives in your [portfolio repo](./10-specializations-and-career.md
 ---
 
 <a id="capstone-4-cloud-misconfiguration-audit"></a>
-
-<a id="capstone-4"></a>
 
 ## Capstone 4 - Cloud Misconfiguration Audit
 
@@ -141,8 +139,6 @@ Every capstone lives in your [portfolio repo](./10-specializations-and-career.md
 ---
 
 <a id="capstone-5-security-automation-toolkit"></a>
-
-<a id="capstone-5"></a>
 
 ## Capstone 5 - Security Automation Toolkit
 
@@ -199,9 +195,7 @@ Authoritative sources for the main claims in this chapter. Check the current ver
 
 - [NIST SP 800-115, technical security testing guide](https://csrc.nist.gov/pubs/sp/800/115/final)
 - [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
-- [MITRE (MITRE Corporation) ATT&CK](https://attack.mitre.org)
-
----
+- [MITRE ATT&CK](https://attack.mitre.org)
 
 ---
 

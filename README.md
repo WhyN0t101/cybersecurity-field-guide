@@ -64,7 +64,6 @@ Labs are **optional**. A topic counts as understood when you can explain it in y
 | 03 | [Networking](./docs/03-networking-knowledge.md) | OSI, IP and subnetting, DNS/DHCP/NAT, protocols, TLS, troubleshooting |
 | 04 | [Certifications & practice](./docs/04-certifications-and-deliberate-practice.md) | Cert paths, CTFs, deliberate practice |
 | 05 | [Security foundations](./docs/05-security-foundations.md) | CIA, authentication, zero trust, risk, backups, frameworks, metrics |
-| 05 P3 | [Cryptography (part 3 of 4)](./docs/05-security-foundations-part-3-cryptography.md) | Hashing, KDFs, modes, key exchange, signatures, certificates |
 | 06 | [Offensive security](./docs/06-offensive-security.md) | Rules of engagement, attack types, web attacks, privilege escalation, malware |
 | 07 | [Defensive security](./docs/07-defensive-security.md) | Detection, logs, SIEM, incident response, forensics, threat intel |
 | 08 | [Cloud security](./docs/08-cloud-security.md) | Shared responsibility, IAM, storage, IaC, AWS / Azure / GCP |
@@ -127,6 +126,8 @@ Labs are optional practice. A topic counts as understood once you can explain it
 ├── README.md              this page
 ├── CONTRIBUTING.md        how to change or add content
 ├── CHANGELOG.md           what changed, and when
+├── LICENSE                CC BY-SA 4.0, for the prose
+├── LICENSE-MIT            MIT, for tools/
 ├── assets/                SVG graphics used by this page
 ├── docs/                  the guide: chapters, parts, appendices, topic index
 ├── tools/
@@ -159,5 +160,9 @@ To update: review each chapter against current products and standards, fix what 
 ## Contributing
 
 Corrections, outdated versions, and clearer explanations are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md) first.
+
+## License
+
+The prose in `docs/` and the root Markdown files is licensed under [CC BY-SA 4.0](./LICENSE). The scripts in `tools/` are licensed under the [MIT License](./LICENSE-MIT). You may reuse and adapt the text with attribution and share-alike; you may reuse the code with attribution.
 
 **Next:** [00 - How to use this guide](./docs/00-how-to-use-this-guide.md)

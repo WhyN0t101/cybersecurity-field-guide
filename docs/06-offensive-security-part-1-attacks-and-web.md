@@ -205,7 +205,7 @@ The [OWASP Top 10](https://owasp.org/Top10/2025/) is the most widely referenced 
 | A09 Security Logging and Alerting Failures | No detection, no forensic trail |
 | A10 Mishandling of Exceptional Conditions | Error paths that fail open, leak stack traces, or leave state half-changed |
 
-Mapping from 2021 for orientation: SSRF moved from its own entry into A01 (OWASP Top 10); Injection and Cryptographic Failures kept their meaning; Security Misconfiguration moved up from A05 (OWASP Top 10) to A02 (OWASP Top 10).
+Mapping from 2021 for orientation: SSRF moved from its own entry into A01; Injection and Cryptographic Failures kept their meaning; Security Misconfiguration moved from A05 to A02.
 
 ### SQL injection - the mental model
 
